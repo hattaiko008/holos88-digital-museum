@@ -1733,8 +1733,88 @@
         "layout": true,
         "links": true
       },
-      "note": "公開OK（ECHO 2026-11-30 GO）。ISSUE 002。テーマ「社会の底が抜けている」。有料版は note メンバーシップ（月888円）。",
+      "note": "公開OK（ECHO 2026-11-30 GO）。ISSUE 002。テーマ「社会の底が抜けている」。有料版は note メンバーシップ。",
       "updated": "2026-11-30T19:00:00+09:00"
+    },
+    {
+      "file": "pages/watch-the-now-2026-11-30-subscriber-01.html",
+      "title": "さらに深くWATCH 01｜ルールを決める人が、売り手にもなるとき — WATCH THE NOW 11月30日号",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-11-30 GO）。今週号の「さらに深くWATCH」を見本として公開。",
+      "updated": "2026-11-30T18:00:00+09:00"
+    },
+    {
+      "file": "pages/watch-the-now-2026-11-30-subscriber-02.html",
+      "title": "さらに深くWATCH 02｜政治のお金は、なぜ一年遅れで見えるのか — WATCH THE NOW 11月30日号",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-11-30 GO）。今週号の「さらに深くWATCH」を見本として公開。",
+      "updated": "2026-11-30T18:00:00+09:00"
+    },
+    {
+      "file": "pages/watch-the-now-2026-11-30-subscriber-03.html",
+      "title": "さらに深くWATCH 03｜うその情報は、亡くなった人まで傷つける — WATCH THE NOW 11月30日号",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-11-30 GO）。今週号の「さらに深くWATCH」を見本として公開。",
+      "updated": "2026-11-30T18:00:00+09:00"
+    },
+    {
+      "file": "pages/watch-the-now-2026-11-30-subscriber-04.html",
+      "title": "さらに深くWATCH 04｜家賃に困った人の票は、なぜ右へ流れたのか — WATCH THE NOW 11月30日号",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-11-30 GO）。今週号の「さらに深くWATCH」を見本として公開。",
+      "updated": "2026-11-30T18:00:00+09:00"
+    },
+    {
+      "file": "pages/watch-the-now-2026-11-30-subscriber.html",
+      "title": "さらに深くWATCH｜WATCH THE NOW 11月30日号",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-11-30 GO）。今週号の「さらに深くWATCH」を見本として公開。",
+      "updated": "2026-11-30T18:00:00+09:00"
     },
     {
       "file": "pages/watch-the-now-preview.html",
