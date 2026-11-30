@@ -1721,6 +1721,22 @@
       "updated": "2026-10-01T03:30:00+09:00"
     },
     {
+      "file": "pages/watch-the-now-2026-11-30.html",
+      "title": "WATCH THE NOW 11月30日号 — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-11-30 GO）。ISSUE 002。テーマ「社会の底が抜けている」。有料版は note メンバーシップ（月888円）。",
+      "updated": "2026-11-30T19:00:00+09:00"
+    },
+    {
       "file": "pages/watch-the-now-preview.html",
       "title": "WATCH THE NOW — HOLOS 88",
       "series": "HOLOS 88",
