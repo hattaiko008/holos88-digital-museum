@@ -160,15 +160,15 @@
       "caption": "Equus caballus",
       "image": {
         "kind": "photograph",
-        "src": "assets/horse.jpg",
-        "creator": "Beersrobert000",
-        "title": "Horse running",
-        "date": "2012-08",
-        "institution": null,
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Horse_running.jpg",
-        "rights": "CC0 1.0",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "alt": "走る馬"
+        "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/The_Horse_in_Motion_high_res.jpg?width=960",
+        "creator": "Eadweard Muybridge",
+        "title": "The Horse in Motion",
+        "date": "1878",
+        "institution": "Library of Congress",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion_high_res.jpg",
+        "rights": "Public Domain",
+        "licenseUrl": null,
+        "alt": "マイブリッジの連続写真に写る、走る馬"
       },
       "status": "prototype"
     },
