@@ -1525,5 +1525,22 @@
     "tags": [
       "HOLOS 88"
     ]
+  },
+  "pages/poor-holos-almanac-2026-12.html": {
+    "worlds": [
+      "life",
+      "earth",
+      "time"
+    ],
+    "fields": [
+      "science",
+      "body",
+      "everyday"
+    ],
+    "tags": [
+      "身体",
+      "季節",
+      "HOLOS 88"
+    ]
   }
 }
