@@ -1847,6 +1847,102 @@
       },
       "note": "公開OK（ECHO 2026-12-05 GO）。No.1 大雪。からだと暮らしの暦。深読みは note メンバーシップ。鍼灸の欄は鍼灸 聖天堂の監修。",
       "updated": "2026-12-05T12:00:00+09:00"
+    },
+    {
+      "file": "pages/poor-holos-almanac-2026-12-subscriber-01.html",
+      "title": "POOR HOLOS ALMANAC No.1 深読み01　七十二候は、書きかえられてきた — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-05「しばらくは有料バージョンを無料で読めるように」）。No.1 大雪の深読み。今号は見本として、だれでも読めます。",
+      "updated": "2026-12-05T11:00:00+09:00"
+    },
+    {
+      "file": "pages/poor-holos-almanac-2026-12-subscriber-02.html",
+      "title": "POOR HOLOS ALMANAC No.1 深読み02　暦から消えた「星座の人」 — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-05「しばらくは有料バージョンを無料で読めるように」）。No.1 大雪の深読み。今号は見本として、だれでも読めます。",
+      "updated": "2026-12-05T11:00:00+09:00"
+    },
+    {
+      "file": "pages/poor-holos-almanac-2026-12-subscriber-03.html",
+      "title": "POOR HOLOS ALMANAC No.1 深読み03　さしも草は、雑草だったかもしれない — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-05「しばらくは有料バージョンを無料で読めるように」）。No.1 大雪の深読み。今号は見本として、だれでも読めます。",
+      "updated": "2026-12-05T11:00:00+09:00"
+    },
+    {
+      "file": "pages/poor-holos-almanac-2026-12-subscriber-04.html",
+      "title": "POOR HOLOS ALMANAC No.1 深読み04　お灸の温度を、測った人がいる — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-05「しばらくは有料バージョンを無料で読めるように」）。No.1 大雪の深読み。今号は見本として、だれでも読めます。",
+      "updated": "2026-12-05T11:00:00+09:00"
+    },
+    {
+      "file": "pages/poor-holos-almanac-2026-12-subscriber-05.html",
+      "title": "POOR HOLOS ALMANAC No.1 深読み05　ツボの住所は、3年の会議で決まった — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-05「しばらくは有料バージョンを無料で読めるように」）。No.1 大雪の深読み。今号は見本として、だれでも読めます。",
+      "updated": "2026-12-05T11:00:00+09:00"
+    },
+    {
+      "file": "pages/poor-holos-almanac-2026-12-subscriber-06.html",
+      "title": "POOR HOLOS ALMANAC No.1 深読み06　「鍼灸師」という免許は、ない — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-05「しばらくは有料バージョンを無料で読めるように」）。No.1 大雪の深読み。今号は見本として、だれでも読めます。",
+      "updated": "2026-12-05T11:00:00+09:00"
     }
   ]
 }
