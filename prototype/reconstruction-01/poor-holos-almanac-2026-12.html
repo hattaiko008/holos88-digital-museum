@@ -268,7 +268,22 @@ body{font-size:clamp(19px,1.46vw,21px)}
 .mast.t li{border-top-color:var(--ln)}
 .mast.t .m-note{color:var(--f);opacity:.85}
 .mast.tA{--g:#e27a3f;--f:#0b0b0b;--a:#fff;--ln:rgba(0,0,0,.3)}
-</style></head><body>
+</style><style>/* メンバーの部分の帯（12/05 v3、見本期間は全文を開く） */
+.mem{grid-column:1/-1;margin:clamp(28px,3vw,44px) 0 clamp(18px,2vw,26px);padding:clamp(18px,2vw,26px) clamp(18px,2.4vw,32px);background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;border-top:4px solid var(--season)}
+.mem .mk{margin:0;font:italic 400 clamp(20px,1.8vw,26px)/1.2 "Bodoni Moda",serif;color:var(--season);letter-spacing:.02em}
+.mem .mt{margin:0;flex:1 1 320px;font-size:16px;line-height:1.75;color:#eee}
+.mem .mt b{display:block;font-weight:400;font-size:clamp(18px,1.5vw,21px);color:#fff}
+.mem>a{flex:0 0 auto;padding:12px 18px;background:var(--season);color:var(--ink);text-decoration:none;font-size:16px;letter-spacing:.04em}
+.mem>a:hover{background:#fff}
+.c-r .mem,.c-a .mem,.c-l .mem{margin-left:0;margin-right:0}
+.memo{margin:18px 0 0;padding:14px 18px;border-left:4px solid var(--season);background:var(--pale);font-size:16px;line-height:1.8}
+.mem .md{flex:1 1 100%;margin:4px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.22);display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16px}
+.mem .md a{flex:0 1 auto;min-width:0;padding:0;background:none;color:#f6b48c;text-decoration:none}
+.mem .md a:hover{background:none;text-decoration:underline}
+.mem .md i{font:italic 400 16px "Bodoni Moda",serif;color:var(--season);margin-right:.3em}
+.memo b{font:italic 400 18px "Bodoni Moda",serif;color:#a14a17;margin-right:.4em}
+</style>
+</head><body>
 <section class="sp cover">
   <!-- 表紙の題字（毎号つかう）。号ごとに変えるのは：No.・年・節気の名前と英字・何番目の節気か・日付 -->
   <header class="mast t tA rv" aria-label="POOR HOLOS ALMANAC 第1号 大雪">
@@ -298,6 +313,7 @@ body{font-size:clamp(19px,1.46vw,21px)}
     <p>月の満ち欠けと天気の見込みのすきまに、ことわざがぎっしり。この便りは、その暦に帽子をとって一礼し、名前を少しだけ拝借して、ホロス版に仕立て直したもの。リチャードの代わりに、ホロス。しがないところは、そのまま。上の題字も、あちらの表紙の組み方に一礼して組んだ。</p>
     <p>季節と、星と、からだのこと。毎号ひとつ、ことわざを取りあげて、本当かどうかを確かめる。</p>
   </div>
+  <p class="memo rv"><b>How to read</b>この号は、だれでも読める部分と、メンバーの部分でできています。黒い帯から先がメンバーの部分です。今号は見本として、全部ひらいています。</p>
   <figure class="rv"><img alt="1743年の『プーア・リチャードの暦』の表紙。活字だけで組まれた扉の頁。" src="https://upload.wikimedia.org/wikipedia/commons/d/da/Title_page_for_Poor_Richard%2C_1743%2C_an_Almanack_..._LCCN2005692066.jpg"><figcaption class="cap">本家。『プーア・リチャードの暦』1743年版の表紙。米議会図書館 / Public Domain</figcaption></figure>
 </section>
 
@@ -347,6 +363,7 @@ body{font-size:clamp(19px,1.46vw,21px)}
     <p>だから、少しだけ。マフラー、手袋、靴下、ペン一本。石なら、カーネリアンの橙や、黄から橙のシトリン。シトリンは、日本の誕生石の表では11月の石。冬の灰色の中に、目が欲しがる色をひとつ置く。効き目は約束しない。目がほっとしたら、それで十分。</p>
     <p class="cap">ゲーテ『色彩論』（1810年）教示篇 第773・776節。誕生石は、全国宝石卸商協同組合の表（2021年改定）。</p></div>
   </div>
+<p class="memo rv" style="grid-column:1/-1"><b>Deep Reading</b>この章の深読み（メンバー）：<a href="poor-holos-almanac-2026-12-subscriber-01.html" style="color:#a14a17">01　七十二候は、書きかえられてきた →</a>　昔の暦の大雪には、虎がいた。</p>
 </section>
 
 <section class="sp">
@@ -357,6 +374,7 @@ body{font-size:clamp(19px,1.46vw,21px)}
     <p>いちばんの見どころは、ふたご座流星群。極大は14日の23時ごろ。国立天文台は、今年の条件を「絶好」と書いている。9日が新月で、14日の夜は21時ごろまでに月が沈むので、そのあとは月明かりがまったくない。</p>
     <p>多いのは、15日の0時から2時ごろ。空の暗い場所なら、1時間に60個ほど。街なかだと、その何分の1かに減る。放射点のまわりだけでなく空のどこにでも流れるので、なるべく広く見渡す。目が暗さに慣れるまで、最低15分はかかる。</p>
     <p>12月の真夜中に、外で15分以上。これは、冬山の装備でいい。ダウン、帽子、手袋、マフラー、厚手の靴下。寝ころぶなら、地面の冷えはシート一枚では止まらないので、厚手の敷物を重ねて、寝袋か毛布にくるまる。カイロもあるとうれしい。国立天文台も「寒さ対策をしっかり」と書いている。寒すぎたら、暖かい部屋の窓から、あかりを消して見るだけでも十分。</p>
+<div class="mem rv"><p class="mk">Members' Edition</p><p class="mt"><b>ここから先は、メンバーの紙面です。</b>惑星と、占星術ふうに読むこの2週間の空模様。今号は見本として、全文をひらいています。</p><a href="https://note.com/holos88_hachico/membership" target="_blank" rel="external noopener">noteでメンバーになる →</a></div>
     <h3>惑星たち</h3>
     <p>夜明け前の南東には、金星。マイナス4.9等からマイナス4.6等の、いわゆる明けの明星。宵の南の空には土星。18日は、上弦の翌日の月のすぐ下に見える。こぶしを縦にして腕をのばすと約10度、その半分ほど下。</p>
     <p>木星と火星は、しし座のあたり。木星は夜半前に東から昇る。13日に「留」になって、そこから西向きに動きはじめる。留のころは、星空の中で止まって見える。急いでいる人ほど、ちょっと見習いたい。</p>
@@ -379,6 +397,7 @@ body{font-size:clamp(19px,1.46vw,21px)}
     <p>暦の255度は、そのまま西洋占星術の目盛りに読みかえられる。占星術の12星座（12宮）は、春分の点から空の通り道を30度ずつ区切ったもの。0度から牡羊座がはじまって、240度から射手座、270度から山羊座。</p>
     <p>だから大雪の太陽は、射手座の15度。ちょうど真ん中。9日の新月も射手座のなか。冬至の瞬間、太陽は山羊座に入る。冬至は、山羊座の入り口でもある。24日の満月は、太陽のちょうど反対側、蟹座のはじめあたりで満ちる。</p>
     <p class="note">ただし、この12宮は、空に見える星座の位置とは少しずれている。地球の軸がゆっくり首をふる「歳差」のせいで、千年単位で目盛りがずれていった。占星術の「射手座」と、天文の「いて座」は、名前が同じ別のもの。</p>
+<div class="mem rv"><p class="mk">Members' Edition</p><p class="mt"><b>ここから先は、メンバーの紙面です。</b>星座の人の図の使い方と、この冬に冷やさないところ。今号は見本として、全文をひらいています。</p><a href="https://note.com/holos88_hachico/membership" target="_blank" rel="external noopener">noteでメンバーになる →</a><p class="md"><a href="poor-holos-almanac-2026-12-subscriber-02.html"><i>深読み 02</i>暦から消えた「星座の人」 →</a></p></div>
     <h3>暦には、星座と、からだの図がついていた</h3>
     <p>フランクリンの暦の1750年版には、右の図がのっている。題は「十二の星座に治められる、人のからだの解剖図」。牡羊座は頭と顔、獅子座は心臓、天秤座は腎（Reins）、射手座はもも、山羊座はひざ、魚座は足。</p>
     <p>使い方も書いてある。暦の5列目でその日の月の星座を見て、図でからだの場所を探す。むかしは、これで瀉血や手当ての日取りを決めていた。いまの医学では、星座とからだのこの対応に根拠はない。</p>
@@ -409,6 +428,7 @@ body{font-size:clamp(19px,1.46vw,21px)}
       <b>必待日光</b><span>かならず、日の光を待って起きる</span>
       <b>去寒就温</b><span>寒さを避けて、暖かいほうへ</span>
     </div>
+<div class="mem rv"><p class="mk">Members' Edition</p><p class="mt"><b>ここから先は、メンバーの紙面です。</b>東西の比べと、睡眠ガイドで確かめた答え、判定。今号は見本として、全文をひらいています。</p><a href="https://note.com/holos88_hachico/membership" target="_blank" rel="external noopener">noteでメンバーになる →</a></div>
     <p>西は早寝早起き。東は、冬にかぎって早寝、遅起き。早寝までは東西で意見がそろっていて、起きる時間でもめている。</p>
     <p>いまの答えは、厚生労働省の「健康づくりのための睡眠ガイド2023」。大人の睡眠は6時間以上が目安。起きたら朝の光を浴びると、体内時計がととのう。日中に1,000ルクス以上の光を浴びると、夜に眠りをうながすメラトニンが増える。メラトニンは寝る2時間ほど前から出はじめるので、そこからはあかりを控える。</p>
     <p class="verdict">Verdict — <span>早寝は、東西とも正解。</span></p>
@@ -429,6 +449,7 @@ body{font-size:clamp(19px,1.46vw,21px)}
     </dl>
     <p class="note">ツボの位置には個人差がある。目安のあたりを指でなでて、少しへこむところ、押すと響くところを探す。</p>
   </div>
+<div class="mem rv"><p class="mk">Members' Edition</p><p class="mt"><b>ここから先は、メンバーの紙面です。</b>養生レシピ4つ、お風呂、鍼灸師の余白4つ。今号は見本として、全文をひらいています。</p><a href="https://note.com/holos88_hachico/membership" target="_blank" rel="external noopener">noteでメンバーになる →</a><p class="md"><a href="poor-holos-almanac-2026-12-subscriber-03.html"><i>深読み 03</i>さしも草は、雑草だったかもしれない →</a><a href="poor-holos-almanac-2026-12-subscriber-04.html"><i>深読み 04</i>お灸の温度を、測った人がいる →</a><a href="poor-holos-almanac-2026-12-subscriber-05.html"><i>深読み 05</i>ツボの住所は、3年の会議で決まった →</a><a href="poor-holos-almanac-2026-12-subscriber-06.html"><i>深読み 06</i>「鍼灸師」という免許は、ない →</a></p></div>
   <div class="recipes">
     <div class="card rv"><span class="k">Recipe 1</span><h3>湧泉に、お灸をひとつ</h3>
       <dl><dt>いつ</dt><dd>寝る前。お風呂の前後は、1時間ずつあける</dd><dt>どこ</dt><dd>湧泉。左右に1個ずつ</dd><dt>使うもの</dt><dd>市販の台座灸（いちばん弱いもの）</dd><dt>時間</dt><dd>熱いと感じたら、そこでおしまい。すぐ外す</dd></dl>
@@ -492,7 +513,7 @@ body{font-size:clamp(19px,1.46vw,21px)}
 
 <section class="sp paid" id="deep">
   <div class="sec-head rv"><span class="num">＋</span><h2 class="ja">深読み</h2><p class="en">Deep Reading</p></div>
-  <p class="dintro rv">無料版の続きを、出典の奥までもう一段。6本の深読みは、ふだんはメンバー限定の読みものです。今号は見本として、だれでも読めます。</p>
+  <p class="dintro rv">出典の奥までもう一段掘る、6本の深読み。メンバーの読みものです。今号は見本として、だれでも読めます。<a href="https://note.com/holos88_hachico/membership" target="_blank" rel="external noopener" style="color:#f6b48c">noteでメンバーになる →</a></p>
   <div class="dcards"><a class="dcard rv" href="poor-holos-almanac-2026-12-subscriber-01.html"><b>01</b><span class="t">七十二候は、書きかえられてきた</span><span class="l">「熊、穴にこもる」。大雪のまんなかの五日間には、そう名前がついている。でもこの言葉、はじめから日本の暦にあったわけではない。昔の暦の大雪には、虎がいた。</span><span class="go">続きを読む →</span></a><a class="dcard rv" href="poor-holos-almanac-2026-12-subscriber-02.html"><b>02</b><span class="t">暦から消えた「星座の人」</span><span class="l">頭に牡羊、ひざに山羊、足もとに魚。からだじゅうに十二の星座をくっつけた人の図が、昔の暦には、毎年あたりまえのようにのっていた。いったい、何に使っていたんやろう。</span><span class="go">続きを読む →</span></a><a class="dcard rv" href="poor-holos-almanac-2026-12-subscriber-03.html"><b>03</b><span class="t">さしも草は、雑草だったかもしれない</span><span class="l">お灸のもぐさは、ヨモギの葉の裏の綿毛を集めてつくる。そのヨモギには「さしも草」という、恋の歌の中で燃えてきた古い名前がある。ところがこの名前、ほんとうにヨモギのことなのか、昔から意見が割れていた。</span><span class="go">続きを読む →</span></a><a class="dcard rv" href="poor-holos-almanac-2026-12-subscriber-04.html"><b>04</b><span class="t">お灸の温度を、測った人がいる</span><span class="l">「熱っ」と思ったら、すぐ外す。無料版にそう書いた。がまんしたほうが効きそうな気がする、という人もいると思う。その気持ちに、数字で答えてくれた人たちがいる。</span><span class="go">続きを読む →</span></a><a class="dcard rv" href="poor-holos-almanac-2026-12-subscriber-05.html"><b>05</b><span class="t">ツボの住所は、3年の会議で決まった</span><span class="l">ツボの場所なんて、どこの国でも同じやと思っていた。ところが、ほんの20年ほど前まで、国によって住所が少しずつちがっていた。それをそろえたのは、三つの国の専門家の、3年がかりの話し合いだった。</span><span class="go">続きを読む →</span></a><a class="dcard rv" href="poor-holos-almanac-2026-12-subscriber-06.html"><b>06</b><span class="t">「鍼灸師」という免許は、ない</span><span class="l">ふだん「鍼灸師さん」と呼んでいる人は、法律の上では、二つの免許を持っている人。免許の決まりと、保険で鍼灸を受けるときのしくみを、法律と国の通知から読んでみる。知っておくと、鍼灸院のドアが少し近くなる。</span><span class="go">続きを読む →</span></a></div>
   
 </section>
