@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ホール・アース・カタログを、いま読み直す　別冊 WHOLE EARTH, NOW?｜HOLOS 88</title>
+<meta name="description" content="1968年にアメリカで出た『ホール・アース・カタログ』（Whole Earth Catalog）を、20の章で読み直す。地球の写真、道具、共同体、そして今のSNSやAI、環境のことまで。あの本が手渡したものと、置いていったものを、出典つきでたどる別冊。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+<style>
+.plate figcaption .lab{display:block;font-size:11px;letter-spacing:.12em;color:#6b747e;margin-bottom:4px}
+/* sound button */
+.bgm{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;padding:10px 18px 10px 14px;background:rgba(8,10,12,.9);color:#eef1f4;border:1px solid rgba(255,255,255,.28);border-radius:999px;font:inherit;font-size:13px;line-height:1.35;letter-spacing:.04em;cursor:pointer;text-align:left;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.bgm small{display:block;font-size:9px;letter-spacing:.1em;color:#8b939c}
+.bgm .dot{width:9px;height:9px;border-radius:50%;background:#8b939c;flex:none}
+.bgm[aria-pressed=true] .dot{background:#9fc3e6;animation:bgmp 2.6s ease-in-out infinite}
+.bgm:hover,.bgm:focus-visible{border-color:rgba(255,255,255,.6)}
+@keyframes bgmp{50%{opacity:.3}}
+.cover .bgm-in{display:inline-flex;align-items:center;gap:8px;margin:0 0 .9em;padding:7px 16px 7px 12px;background:transparent;color:#eef1f4;border:1px solid rgba(255,255,255,.35);border-radius:999px;font:inherit;font-size:12.5px;letter-spacing:.05em;cursor:pointer}
+.cover .bgm-in:hover{border-color:#fff}
+.cover .bgm-in .dot{width:8px;height:8px;border-radius:50%;background:#8b939c}
+.cover .bgm-in[aria-pressed=true] .dot{background:#9fc3e6}
+@media (max-width:600px){.bgm{right:12px;bottom:12px;padding:8px 14px 8px 11px;font-size:12px}.bgm small{display:none}}
+@media (prefers-reduced-motion:reduce){.bgm .dot{animation:none!important}}
+
+/* VOICE: 静かで知的な別冊。ECHO の常体、余白を広く。
+   IDEA: 1968年の大判カタログを受けた「別冊」。表紙は宇宙の黒、中は白と墨のブロドビッチ流。
+   PICTURE: NASA AS17-148-22727 を表紙いっぱいに。中は美術館の版画と地球儀。
+   COLOUR and TYPE: 白・墨・地球の青 #1d4a8a（面は #e6eef8）。Bodoni Moda＋しっぽり明朝。
+   LAYOUT: 入口（表紙→ことば→4章20本）→ 記事01 → 日英 → 準備メモ。 */
+:root{color-scheme:light;--bg:#fff;--ink:#16191c;--sub:#4c5560;--blue:#1d4a8a;--pale:#e6eef8;--line:#cfd6de}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.95 "Shippori Mincho","Hiragino Mincho ProN",serif;overflow-x:clip}
+a{color:var(--blue)}
+.en{font-family:"Bodoni Moda",Didot,serif}
+.memo-top{background:var(--pale);color:var(--ink);font-size:14.5px;line-height:1.7;padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+/* cover */
+.cover{background:#050608;color:#f4f4f2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,64px);padding:clamp(28px,5vw,72px) max(5vw,16px)}
+.cover figure{margin:0}
+.cover img{width:100%;height:auto;display:block}
+.cover figcaption{font-size:13.5px;line-height:1.6;color:#aeb4ba;margin-top:10px}
+.kicker{font-size:15px;letter-spacing:.08em;color:#9fb8dc;margin:0 0 8px}
+.cover h1{font-family:"Bodoni Moda",serif;font-weight:400;font-size:clamp(46px,7.4vw,108px);line-height:.98;margin:0 0 18px;letter-spacing:-.01em}
+.cover h1 i{font-style:italic}
+.cover .ja{font-size:clamp(20px,2.4vw,28px);line-height:1.5;margin:0 0 22px}
+.cover p.lead{color:#d9dcdf;font-size:17px;max-width:34em}.cover p.lead+p.lead{margin-top:.6em}.cover p.verse{margin-top:1.6em!important;font-size:19px;line-height:1.9;color:#fff;letter-spacing:.06em}.cover p.sound{margin-top:3.2em;font-size:11px;line-height:1.7;color:#7f8790;letter-spacing:.03em;max-width:34em}
+/* bands */
+.band{padding:clamp(32px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.narrow{max-width:760px;margin:0 auto}
+h2{font-family:"Bodoni Moda","Shippori Mincho",serif;font-weight:400;font-size:clamp(30px,4vw,48px);line-height:1.08;margin:0 0 6px;text-wrap:balance}
+h2 .j{display:block;font-family:"Shippori Mincho",serif;font-size:clamp(18px,1.8vw,22px);color:var(--blue);margin-top:10px;font-weight:600}
+p{margin:0 0 1.2em}
+.intro{border-top:3px solid var(--ink)}
+.intro .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.pull{font-size:clamp(22px,2.6vw,30px);line-height:1.6;color:var(--blue);margin:0 0 1em}
+/* chapters */
+.chapters{background:var(--pale)}
+.chap{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:clamp(14px,3vw,40px);border-top:1px solid var(--ink);padding:22px 0}
+.chap h3{margin:0;font-family:"Bodoni Moda",serif;font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.15}
+.chap h3 span{display:block;font-family:"Shippori Mincho",serif;font-size:17px;color:var(--blue);margin-top:6px}
+.chap ol{list-style:none;margin:0;padding:0}
+.chap li{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:16.5px;line-height:1.6;align-items:baseline}
+.chap li b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:22px;color:var(--blue)}
+.chap li small{white-space:nowrap;color:var(--sub);font-size:14px}
+.chap li.now{background:#fff;padding-inline:8px}
+/* article */
+.art-head{border-top:3px solid var(--ink)}
+.art-head .no{font-family:"Bodoni Moda",serif;font-size:clamp(70px,10vw,140px);line-height:.9;color:var(--blue);margin:0}
+.art-head .no small{display:block;font-family:"Shippori Mincho",serif;font-size:15px;color:var(--sub);margin-top:8px}
+.art-head h2{font-size:clamp(36px,5.6vw,76px)}
+.byline{font-size:14.5px;letter-spacing:.06em;color:var(--sub);margin-top:14px}
+.body h3{font-size:clamp(21px,2vw,25px);line-height:1.5;margin:2.2em 0 .7em;color:var(--blue);font-weight:600}
+.quote{font-family:"Bodoni Moda",serif;font-style:italic;font-size:clamp(24px,3vw,34px);line-height:1.3;margin:.6em 0 .3em}
+.needle{font-size:clamp(24px,3.2vw,36px);line-height:1.55;color:var(--blue);margin:1.4em 0;padding:18px 0;border-top:1px solid var(--blue);border-bottom:1px solid var(--blue)}
+.plate{margin:2em 0}
+.plate img{width:100%;height:auto;display:block;background:#eee}
+.plate figcaption,.cap{font-size:14.5px;line-height:1.7;color:var(--sub);margin-top:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:end}
+.q{background:var(--pale);padding:22px 24px;margin:2em 0}
+.q p:first-child{font-size:14.5px;color:var(--blue);margin:0 0 6px;font-weight:600}
+.q p:last-child{font-size:clamp(19px,2vw,23px);margin:0}
+.src ol{padding-left:1.4em;font-size:15px;line-height:1.75}
+.src li{margin-bottom:.6em}
+.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;border-top:3px solid var(--ink);padding-top:16px;margin-top:2em}
+.next a{display:block;text-decoration:none;color:var(--ink);padding:14px 0}
+.next span{display:block;font-size:14px;color:var(--sub)}
+.next strong{font-weight:600;font-size:18px;color:var(--blue)}
+/* english */
+.english{background:#050608;color:#e9ebee}
+.english h2,.english h3{color:#fff}
+.english h2 .j{color:#9fb8dc}
+.english p{font-family:"Bodoni Moda",serif;font-size:19px;line-height:1.7}
+/* memo */
+.memo{border-top:6px double var(--ink);font-size:16px;line-height:1.85}
+.memo h2{font-size:clamp(26px,3vw,36px)}
+.memo h3{font-size:20px;color:var(--blue);margin:2em 0 .5em}
+.memo ul,.memo ol{padding-left:1.3em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--pale);font-weight:600;white-space:nowrap}
+td.f{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;overflow-wrap:anywhere}
+.tag{display:inline-block;background:var(--pale);color:var(--blue);padding:0 6px;font-size:13px;white-space:nowrap}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:44px;display:flex;align-items:center}
+.go{background:var(--ink);color:#fff;padding:22px 24px}
+.go h3{color:#9fb8dc;margin-top:0}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--sub);border-top:1px solid var(--line)}
+@media(max-width:820px){.cover,.intro .cols,.chap,.two,.next{grid-template-columns:minmax(0,1fr)}.chap li{grid-template-columns:2.6em minmax(0,1fr)}.chap li small{grid-column:2}}
+@media(max-width:600px){body{font-size:17px}.memo table{font-size:13px}}
+/* covers strip */
+.shelf{background:#e9e6df;color:var(--ink)}
+.shelf h2{color:var(--ink)}.shelf h2 .j{color:var(--blue)}
+.shelf .kicker{margin-bottom:10px;color:var(--blue)}
+.frame{border:1px solid #cfc8ba;padding:clamp(18px,3vw,34px) clamp(12px,2.4vw,30px) 14px;margin-top:22px;background:#f6f4ef}
+.strip{display:flex;align-items:flex-end;overflow-x:auto;scroll-snap-type:x proximity;padding:26px 6px 8px;scrollbar-width:thin;scrollbar-color:#bdb6a8 transparent}
+.cv{flex:0 0 auto;width:clamp(104px,11vw,150px);margin:0 0 0 clamp(-72px,-5.6vw,-40px);padding:0;border:0;background:none;cursor:pointer;position:relative;scroll-snap-align:center;transition:transform .35s ease,filter .35s ease;filter:none;opacity:.88;color:#55606b;font:inherit}
+.cv:first-child{margin-left:0}
+.cv img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;box-shadow:-4px 2px 12px rgba(0,0,0,.28)}
+.cv span{display:block;font-family:"Bodoni Moda",serif;font-size:14px;text-align:left;padding:6px 2px 0;opacity:0;transition:opacity .3s}
+.cv:hover,.cv:focus-visible{opacity:1;transform:translateY(-6px)}
+.cv.on{opacity:1;transform:translateY(-18px);z-index:2}
+.cv.on span,.cv:hover span{opacity:1;color:var(--ink)}
+.cv:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.cvnote{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:clamp(12px,3vw,36px);border-top:1px solid #bdb6a8;margin-top:12px;padding-top:16px;min-height:9.5em}
+.cvnote .y{font-family:"Bodoni Moda",serif;font-size:clamp(30px,3.4vw,44px);line-height:1;color:var(--ink);margin:0}
+.cvnote .t{font-family:"Bodoni Moda",serif;font-style:italic;font-size:19px;color:var(--blue);margin:0 0 6px}
+.cvnote .d{font-size:16.5px;line-height:1.85;margin:0 0 6px;color:var(--ink)}
+.cvnote a{color:var(--blue);font-size:14px}
+.motto{list-style:none;padding:0;margin:clamp(26px,4vw,44px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.motto li{border-top:1px solid var(--blue);padding:12px 14px 0 0}
+.motto b{display:block;font-family:"Bodoni Moda",serif;font-weight:400;font-size:15px;color:var(--blue)}
+.motto i{display:block;font-family:"Bodoni Moda",serif;font-size:clamp(18px,1.9vw,23px);line-height:1.3;color:var(--ink);margin-top:4px}
+.shelf .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:clamp(24px,3vw,36px)}
+.shelf .cols p{font-size:16.5px;line-height:1.95;color:var(--ink)}
+.shelf .cap{color:#5c646d;font-size:13.5px;line-height:1.7;margin-top:18px}
+@media(max-width:820px){.cvnote,.motto,.shelf .cols{grid-template-columns:minmax(0,1fr)}.cvnote{min-height:0}.cv{margin-left:-34px}}
+@media (prefers-reduced-motion:reduce){.cv,.cv span{transition:none}}
+/* fn + timeline */
+.bridge{margin:2.6em 0 1.4em;padding:28px 0 6px;border-top:3px solid var(--ink)}
+.bridge .bk{margin:0 0 10px;font-size:11px;letter-spacing:.16em;color:var(--blue)}
+.bridge .bt{font-size:clamp(15.5px,1.45vw,17px);line-height:1.95;margin:0 0 14px;color:#2b333b}
+.bridge a.bl strong{font-size:15.5px}
+.bridge+.src{margin-top:clamp(64px,8vw,104px)}
+.bridge a.bl{display:inline-block;text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:2px}
+.bridge a.bl span{display:none}
+.bridge a.bl strong{font-weight:600}
+.bridge a.bl strong::after{content:"　→"}
+sup.fn{font-size:.52em;line-height:0;vertical-align:.9em;color:#c3ccd6;margin-left:1px;font-family:"Bodoni Moda",serif;letter-spacing:0}
+.tl{list-style:none;margin:1.6em 0 2em;padding:0;border-top:1px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.7}
+.plate.page{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:end;background:#f4f1ea;padding:18px;border:1px solid #ddd6c8}
+.plate.page img{box-shadow:0 1px 6px rgba(0,0,0,.18)}
+.plate.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:end}
+.plate.side figcaption{margin:0}
+@media(max-width:600px){.plate.side{grid-template-columns:minmax(0,1fr)}.plate.side img{width:70%}}
+.plate.page figcaption{margin:0}
+.plate.page .lab{display:block;font-family:"Bodoni Moda",serif;letter-spacing:.08em;font-size:13px;color:var(--blue);margin-bottom:6px}
+@media(max-width:600px){.plate.page{grid-template-columns:minmax(0,1fr);padding:12px}}
+.prof{background:#050608;color:#e9ebee;padding:clamp(20px,3vw,32px);margin:1.4em 0 2em}
+.prof .pk{font-family:"Bodoni Moda",serif;letter-spacing:.14em;font-size:13px;color:#9fb8dc;margin:0 0 4px}
+.prof .pn{font-family:"Bodoni Moda",serif;font-size:clamp(30px,4vw,44px);line-height:1.05;color:#fff;margin:0 0 14px}
+.prof .pn span{display:block;font-family:"Shippori Mincho",serif;font-size:15px;color:#9fb8dc;margin-top:6px}
+.prof .pq{font-size:clamp(17px,1.9vw,20px);line-height:1.8;color:#fff;border-left:2px solid #9fb8dc;padding-left:14px;margin:0 0 18px}
+.prof .pq span{display:block;font-size:13.5px;color:#aeb4ba;margin-top:6px}
+.prof ol{list-style:none;margin:0;padding:0}
+.ppl{margin:2.2em 0 2.4em;padding:26px 28px 20px;background:#f4f1ea;border-top:3px solid var(--ink)}
+.ppl .pk{margin:0 0 14px;font-size:11px;letter-spacing:.14em;color:#55606b}
+.ppl ol{list-style:none;margin:0;padding:0}
+.ppl li{display:grid;grid-template-columns:4.2em 1fr;gap:14px;padding:11px 0;border-top:1px solid rgba(0,0,0,.12)}
+.ppl li b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:17px;color:#3f5f80}
+.ppl strong{font-weight:600;margin-right:.7em}
+.ppl em{font-style:normal;font-size:.82em;color:#55606b}
+.ppl small{display:block;font-size:.86em;line-height:1.7;color:#3c4550;margin-top:2px}
+.ppl .pc{margin:12px 0 0;font-size:11px;line-height:1.7;color:#6b747e}
+@media (max-width:600px){.ppl{padding:20px 18px 16px}.ppl li{grid-template-columns:3.4em 1fr;gap:10px}}
+.prof li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid #2a3038;font-size:15.5px;line-height:1.65}
+.prof li b{font-family:"Bodoni Moda",serif;font-weight:400;color:#9fb8dc;font-size:17px}
+.prof .ps{font-size:13px;color:#8e959c;margin:12px 0 0}
+.shelf2{margin:clamp(56px,7vw,88px) 0 0;padding:26px 0 0;border-top:3px solid var(--ink)}
+.shelf2 .k,.michi2 .k{margin:0 0 16px;font-family:"Bodoni Moda",serif;font-size:12px;letter-spacing:.16em;color:var(--blue)}
+.shelf2 ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.shelf2 li{background:#f4f1ea;padding:20px 20px 18px;display:flex;flex-direction:column}
+.shelf2 .sn{margin:0 0 6px;font-family:"Bodoni Moda",serif;font-size:11px;letter-spacing:.14em;color:#6b747e}
+.shelf2 .st{margin:0;font-family:"Bodoni Moda","Shippori Mincho",serif;font-size:19px;line-height:1.4;font-weight:600;overflow-wrap:anywhere}
+.shelf2 .sa{margin:4px 0 10px;font-size:14px;color:var(--sub)}
+.shelf2 .sw{margin:0 0 10px;font-size:15.5px;line-height:1.8}
+.shelf2 .sp{margin:auto 0 10px;font-size:12px;color:#6b747e;line-height:1.6}
+.shelf2 li a{font-size:13.5px;text-decoration:none;border-bottom:1px solid var(--blue);align-self:flex-start}
+.shelf2 .ad{margin:12px 0 0;font-size:10px;line-height:1.7;color:#9aa1a8}
+.michi2{margin:clamp(40px,5vw,64px) 0 0;padding:26px 0 0;border-top:1px solid var(--ink)}
+.michi2 .mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.michi2 a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:18px 16px 16px;transition:border-color .2s,background .2s}
+.michi2 a:hover{border-color:var(--blue);background:var(--pale)}
+.michi2 a span{font-size:10.5px;letter-spacing:.12em;color:#6b747e}
+.michi2 a b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:20px;line-height:1.15;color:var(--blue)}
+.michi2 a em{font-style:normal;font-size:15.5px;line-height:1.7}
+.michi2 a small{font-size:13px;line-height:1.7;color:var(--sub)}
+@media(max-width:760px){.shelf2 ol,.michi2 .mg{grid-template-columns:minmax(0,1fr)}}
+.tl b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:21px;color:var(--blue);line-height:1.3}
+/* site */
+.topbar{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px max(5vw,16px);font:13px/1.4 "Bodoni Moda",serif;letter-spacing:.12em;border-bottom:1px solid var(--line);background:#fff}
+.topbar a{text-decoration:none;color:var(--ink)}.topbar a b{font-weight:600}
+.iri{max-width:760px;margin:0 auto}.iri h3{font-size:20px;margin:0 0 .6em}.iri ul{margin:0;padding-left:1.2em;font-size:16px;line-height:1.9}
+.credit{max-width:760px;margin:0 auto;font-size:13.5px;line-height:1.8;color:var(--sub)}
+.chap li .soon{color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/prototype/index.html"><b>HOLOS 88</b></a><a href="/prototype/whole-earth-now.html">別冊 WHOLE EARTH, NOW?</a></div>
+<main>
+<header class="cover" id="entrance">
+  <figure>
+    <img alt="1972年12月7日、アポロ17号の乗組員が月へ向かう途中に撮った地球" src="/prototype/assets/whole-earth-now/blue-marble.jpg">
+    <figcaption>NASA, Apollo 17, AS17-148-22727, 1972年12月7日。月へ向かう乗組員が撮影。NASA Johnson Space Center。NASAの画像は原則として米国の著作権の対象外（NASA Images and Media Guidelines）。</figcaption>
+  </figure>
+  <div>
+    <p class="kicker">HOLOS 88 別冊 ／ 全20章</p>
+    <h1>Whole Earth,<br><i>Now?</i></h1>
+    <p class="ja">ホール・アース・カタログを、いま読み直す</p>
+    <p class="lead">1968年、アメリカで一冊の大きな本が生まれた。およそ縦37センチ、横28センチ。広げると、机がいっぱいになる。</p>
+    <p class="lead">ドームの建て方も、宇宙から見た地球の写真も、ひとつの紙面に並んでいた。道具と知恵の一覧で、世界をつなごうとした本だ。</p>
+    <p class="lead">HOLOS と WHOLE は、どちらも「全体」を指す言葉。ばらばらに見えるものを、ひとつながりのものとして見る。HOLOS がいつもしていることを、半世紀前に、大きな紙の上でやっていた本がある。その本を、HOLOS の目で、いま読み直してみたい。そう思って、この別冊をつくった。</p>
+    <p class="lead">あの本が手渡したものは、いま、誰の手もとにあるのか。</p>
+    <p class="lead verse">地球は、まだ丸い。<br>道具は、まだ私たちの手の中にある。</p>
+    <div class="sound-row"><p class="sound"><button type="button" class="bgm-in" id="bgm-in" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span id="bgm-in-l">音を聴く</span></button><br>宇宙の電波の音が流れます。NASAの衛星が、地球をとりまく宇宙でとらえた電波を、耳で聴ける音にしたものです。右下のボタンでも止められます。</p></div>
+  </div>
+</header>
+<section class="band intro">
+  <div class="wrap cols">
+    <div>
+      <p class="pull">道具は、本当に私たちの手もとに来た。けれど、その道具を並べて値段と順番を決めているのは、ごく少ない大きな会社になった。</p>
+    </div>
+    <div>
+      <p>『Whole Earth Catalog』は、遠くの大きな仕組みに任せてきたことを、一人ひとりの手もとへ取り戻すための本だった。学ぶことも、住む場所をつくることも、仲間を見つけることも。</p>
+      <p>その本の近くにいた人たちの考えは、のちのパソコンやインターネットの文化へ流れこんだ。そして今、同じ言葉が、世界でいちばん大きな会社たちの言葉としても聞こえてくる。これは、あの本をつくった人たちが望んだ未来だったのだろうか。</p>
+      <p>この別冊では、20の章の記事で、その道のりをたどり直す。光だけでなく、置き去りにされたものも同じ棚に並べる。そして最後に、もう少し平らで、もう少し穏やかな未来へ、つなぎ直す道を探す。どの章から読んでも、一本で読める。</p>
+    </div>
+  </div>
+</section>
+<section class="band shelf" id="covers" aria-labelledby="covers-h">
+  <div class="wrap">
+    <p class="kicker en">COVERS 1968–2002</p>
+    <h2 id="covers-h">表紙でたどる、34年<span class="j">地球は大きくなり、小さくなり、消えて、また戻ってきた</span></h2>
+    <div class="frame">
+      <div class="strip" role="group" aria-label="表紙を選ぶ">
+        <button type="button" class="cv on" data-i="0" aria-pressed="true" aria-label="1968 秋『Whole Earth Catalog』"><img alt="1968 秋『Whole Earth Catalog』の表紙" src="https://archive.org/download/wholeearthcatalo00unse_8/page/n0_medium.jpg" loading="lazy"><span>1968</span></button>
+        <button type="button" class="cv" data-i="1" aria-pressed="false" aria-label="1969 春『Whole Earth Catalog』"><img alt="1969 春『Whole Earth Catalog』の表紙" src="https://archive.org/download/wholeearthcatalo00unse_10/page/n0_medium.jpg" loading="lazy"><span>1969</span></button>
+        <button type="button" class="cv" data-i="2" aria-pressed="false" aria-label="1969 秋『Whole Earth Catalog』"><img alt="1969 秋『Whole Earth Catalog』の表紙" src="https://archive.org/download/wholeearthcatalo00unse_7/page/n0_medium.jpg" loading="lazy"><span>1969</span></button>
+        <button type="button" class="cv" data-i="3" aria-pressed="false" aria-label="1970 秋『Whole Earth Catalog』"><img alt="1970 秋『Whole Earth Catalog』の表紙" src="https://archive.org/download/wholeearthcatalo00unse_0/page/n0_medium.jpg" loading="lazy"><span>1970</span></button>
+        <button type="button" class="cv" data-i="4" aria-pressed="false" aria-label="1971『The Last Whole Earth Catalog』"><img alt="1971『The Last Whole Earth Catalog』の表紙" src="https://archive.org/download/lastwholeearthca00unse/page/n0_medium.jpg" loading="lazy"><span>1971</span></button>
+        <button type="button" class="cv" data-i="5" aria-pressed="false" aria-label="1974 春『CoEvolution Quarterly』"><img alt="1974 春『CoEvolution Quarterly』の表紙" src="https://archive.org/download/coevolutionquart00unse_41/page/n0_medium.jpg" loading="lazy"><span>1974</span></button>
+        <button type="button" class="cv" data-i="6" aria-pressed="false" aria-label="1974『Whole Earth Epilog』"><img alt="1974『Whole Earth Epilog』の表紙" src="https://archive.org/download/wholeearthepilog00unse/page/n0_medium.jpg" loading="lazy"><span>1974</span></button>
+        <button type="button" class="cv" data-i="7" aria-pressed="false" aria-label="1980『The Next Whole Earth Catalog』"><img alt="1980『The Next Whole Earth Catalog』の表紙" src="https://archive.org/download/nextwholeearthca00unse/page/n0_medium.jpg" loading="lazy"><span>1980</span></button>
+        <button type="button" class="cv" data-i="8" aria-pressed="false" aria-label="1984 夏『Whole Earth Software Review』"><img alt="1984 夏『Whole Earth Software Review』の表紙" src="https://archive.org/download/wholeearthsoftwa00unse_4/page/n0_medium.jpg" loading="lazy"><span>1984</span></button>
+        <button type="button" class="cv" data-i="9" aria-pressed="false" aria-label="1985 1月『Whole Earth Review』"><img alt="1985 1月『Whole Earth Review』の表紙" src="https://archive.org/download/wholeearthreview00unse/page/n0_medium.jpg" loading="lazy"><span>1985</span></button>
+        <button type="button" class="cv" data-i="10" aria-pressed="false" aria-label="1994『The Millennium Whole Earth Catalog』"><img alt="1994『The Millennium Whole Earth Catalog』の表紙" src="https://archive.org/download/millenniumwholee00unse/page/n0_medium.jpg" loading="lazy"><span>1994</span></button>
+        <button type="button" class="cv" data-i="11" aria-pressed="false" aria-label="1998 冬『Whole Earth（30周年）』"><img alt="1998 冬『Whole Earth（30周年）』の表紙" src="https://archive.org/download/wholeearthcatalo00unse/page/n0_medium.jpg" loading="lazy"><span>1998</span></button>
+        <button type="button" class="cv" data-i="12" aria-pressed="false" aria-label="2002 冬『Whole Earth』"><img alt="2002 冬『Whole Earth』の表紙" src="https://archive.org/download/wholeearthwinter00unse_3/page/n0_medium.jpg" loading="lazy"><span>2002</span></button>
+      </div>
+      <div class="cvnote" aria-live="polite">
+        <p class="y" id="cv-y"></p>
+        <div><p class="t" id="cv-t"></p><p class="d" id="cv-d"></p><a id="cv-u" href="#" target="_blank" rel="noopener">アーカイブでこの号を開く</a></div>
+      </div>
+    </div>
+    <ol class="motto" aria-label="表紙の合言葉の移り変わり">
+      <li><b>1968–1980</b><i>access to tools</i></li>
+      <li><b>1994</b><i>access to tools &amp; ideas</i></li>
+      <li><b>2002</b><i>access to tools, ideas, and practices</i></li>
+    </ol>
+    <div class="cols">
+      <p>はじめの4年、表紙はいつも黒い宇宙と地球だった。大きな地球が、次の号では月の向こうに昇り、その次は点のように小さくなる。1970年には、地球から空を見上げた写真になった。外から見る地球と、内から見る宇宙。</p>
+      <p>1974年、地球は表紙から消える。かわりに、たくさんの生きもので描いた顔。10年後の表紙にはコンピュータが来た。それも、体の不自由な書き手が、自分の言葉を自分のものにするための道具として。翌年の表紙には、大きく「毒にもなる」と書かれていた。</p>
+      <p>合言葉も少しずつ伸びた。道具へ。道具と考えへ。道具と考えと、暮らしの実践へ。表紙を並べると、作った人たちが、自分たちの道具を疑うことをやめなかったことが見えてくる。</p>
+    </div>
+    <p class="cap">表紙：インターネット・アーカイブ「Whole Earth」コレクション（スチュアート・ブランドとケヴィン・ケリーの許可で公開）。著作権は各号の発行元（Portola Institute／Point Foundation ほか）にある。写真の出どころは各号の表紙の説明による（1971年号＝アポロ4号、1974年 Epilog＝アポロ12号）。表紙は、インターネット・アーカイブから直接表示している。</p>
+  </div>
+</section>
+<section class="band chapters" aria-label="全20章"><div class="wrap" id="chapters"><div class="chap"><h3>Part I<span>地球が見えた日</span><span style="color:var(--sub);font-size:15px">1968年、何が始まったのか</span></h3><ol><li class="now"><b>01</b><span><a href="/prototype/whole-earth-now-01.html">インターネットより前に、世界をつないだ本</a></span><small>12/9(水)</small></li><li><b>02</b><span class="soon">地球は、いつ「ひとつ」に見えたのか</span><small>12/10(木)</small></li><li><b>03</b><span class="soon">Whole Earth CatalogとMother of All Demos</span><small>12/11(金)</small></li><li><b>04</b><span class="soon">Lois Jenningsと、創業神話から消える共同制作者</span><small>12/12(土)</small></li><li><b>05</b><span class="soon">理想郷の台所を、誰が支えたのか</span><small>12/13(日)</small></li></ol></div><div class="chap"><h3>Part II<span>道具と自由</span><span style="color:var(--sub);font-size:15px">手もとに来た道具は、誰に開かれていたか</span></h3><ol><li><b>06</b><span class="soon">紙のGoogleだったのか</span><small>12/14(月)</small></li><li><b>07</b><span class="soon">誰が道具を選ぶのか</span><small>12/15(火)</small></li><li><b>08</b><span class="soon">「道具へのアクセス」は、誰に開かれていたのか</span><small>12/16(水)</small></li><li><b>09</b><span class="soon">適正技術は、誰にとって「ちょうどいい」のか</span><small>12/17(木)</small></li><li><b>10</b><span class="soon">オンラインの井戸端には、料金があった</span><small>12/18(金)</small></li></ol></div><div class="chap"><h3>Part III<span>引き継いだのは誰か</span><span style="color:var(--sub);font-size:15px">テックの巨人たちと、あの日の言葉</span></h3><ol><li><b>11</b><span class="soon">個人を自由にする道具は、なぜ巨大になったのか</span><small>12/19(土)</small></li><li><b>12</b><span class="soon">分散、自律、自己組織化は、なぜ新しい経済と相性がよかったのか</span><small>12/20(日)</small></li><li><b>13</b><span class="soon">無料の場所で、私たちは何を渡しているのか</span><small>12/21(月)</small></li><li><b>14</b><span class="soon">次に見るものを、誰が並べているのか</span><small>12/22(火)</small></li><li><b>15</b><span class="soon">画面の向こうで、何が使われているのか</span><small>12/23(水)</small></li></ol></div><div class="chap"><h3>Part IV<span>もう一つの未来へ</span><span style="color:var(--sub);font-size:15px">平等と平和の側へ、つなぎ直す</span></h3><ol><li><b>16</b><span class="soon">地球は、ブランドマークではない</span><small>12/24(木)</small></li><li><b>17</b><span class="soon">人間を、中心から少しずらす</span><small>12/25(金)</small></li><li><b>18</b><span class="soon">川を、判断の当事者にできるか</span><small>12/26(土)</small></li><li><b>19</b><span class="soon">去る自由まで、共同体に含められるか</span><small>12/27(日)</small></li><li><b>20</b><span class="soon">長い未来には、今日の手入れがいる</span><small>12/28(月)</small></li></ol></div></div></section>
+</main>
+<section class="band"><div class="iri">
+<h3>HOLOSの入口</h3>
+<ul>
+<li>ウェブサイト：<a href="https://holos88.com/" target="_blank" rel="external noopener">holos88.com</a>（記事と WATCH THE NOW）</li>
+<li>毎週届く無料版：<a href="https://holos88.substack.com/subscribe" target="_blank" rel="external noopener">Substack</a></li>
+<li>更新のお知らせ：<a href="https://www.instagram.com/holos88_hachico/" target="_blank" rel="external noopener">Instagram @holos88_hachico</a>・<a href="https://www.threads.com/@holos88_hachico" target="_blank" rel="external noopener">Threads</a>・<a href="https://x.com/88Holos" target="_blank" rel="external noopener">X @88Holos</a></li>
+<li>ほかの入口をまとめたページ：<a href="https://lit.link/holos_8channel" target="_blank" rel="external noopener">lit.link</a></li>
+</ul></div></section>
+<footer class="band"><div class="credit"><p>音：NASA / University of Iowa「Chorus Waves」（ヴァン・アレン探査機の EMFISIS が、地球のまわりで記録した電波「コーラス」を音にしたもの）。<a href="https://www.nasa.gov/missions/mms/nasa-listens-in-as-electrons-whistle-while-they-work/" target="_blank" rel="external noopener">nasa.gov ↗</a> 10秒の録音を、速さを3分の2と2分の1に落として二つ重ね、長い響きでにじませて、くり返し流している。</p><p>WRITTEN BY ECHO ／ HOLOS 88 別冊</p></div></footer>
+<button type="button" class="bgm" id="bgm" aria-pressed="false" title="音：NASA/University of Iowa「Chorus Waves」"><span class="dot" aria-hidden="true"></span><span><span id="bgm-l">宇宙の電波の音を聴く</span><small>NASAの衛星がとらえた電波</small></span></button>
+<script>
+(()=>{const C=[{"y": "1968 秋", "t": "Whole Earth Catalog", "d": "最初の号。黒い地に、丸い地球がひとつ。合言葉は「access to tools」。5ドル。", "u": "https://archive.org/details/wholeearthcatalo00unse_8"}, {"y": "1969 春", "t": "Whole Earth Catalog", "d": "月の地平から、地球が昇る。題字と合言葉は最初の号と同じ形。4ドル。", "u": "https://archive.org/details/wholeearthcatalo00unse_10"}, {"y": "1969 秋", "t": "Whole Earth Catalog", "d": "黒い紙面のまんなかに、小さな地球がひとつだけ。4ドル。", "u": "https://archive.org/details/wholeearthcatalo00unse_7"}, {"y": "1970 秋", "t": "Whole Earth Catalog", "d": "題字が太い小文字まじりになる。丸い写真は地球ではなく、添え書きは「晴れた日に、地球から見た宇宙」。見る向きが逆になった。3ドル。", "u": "https://archive.org/details/wholeearthcatalo00unse_0"}, {"y": "1971", "t": "The Last Whole Earth Catalog", "d": "「最後の」カタログ。欠けた地球はアポロ4号の写真（1967年11月9日）。下に小さく「Evening. Thanks again.（こんばんは。あらためて、ありがとう）」。翌年、全米図書賞。5ドル。", "u": "https://archive.org/details/lastwholeearthca00unse"}, {"y": "1974 春", "t": "CoEvolution Quarterly", "d": "「カタログの付録」として始まった季刊誌。地球の写真が消え、たくさんの生きもので描いた顔になる。2ドル。", "u": "https://archive.org/details/coevolutionquart00unse_41"}, {"y": "1974", "t": "Whole Earth Epilog", "d": "月の地面の向こうに地球（アポロ12号）。最後のページには「Stay hungry. Stay foolish.」の一行。4ドル。", "u": "https://archive.org/details/wholeearthepilog00unse"}, {"y": "1980", "t": "The Next Whole Earth Catalog", "d": "地球が表紙いっぱいに広がり、題字は虹の色に。表紙に「編集 スチュアート・ブランド」の名前が入る。", "u": "https://archive.org/details/nextwholeearthca00unse"}, {"y": "1984 夏", "t": "Whole Earth Software Review", "d": "地球が消えて、コンピュータ。「ENABLING COMPUTERS（できることを広げるコンピュータ）」。口にくわえた棒でキーを打つ書評者マーク・オブライエンさんの言葉が添えてある。はじめて、書くものを自分だけのものにできる、と。", "u": "https://archive.org/details/wholeearthsoftwa00unse_4"}, {"y": "1985 1月", "t": "Whole Earth Review", "d": "「All panaceas become poison（万能薬は、みな毒になる）」、そして大きく「COMPUTERS AS POISON」。コンピュータを広めた側が、毒にもなると表紙に書いた。", "u": "https://archive.org/details/wholeearthreview00unse"}, {"y": "1994", "t": "The Millennium Whole Earth Catalog", "d": "白い地に細い文字。地球はWHOLEの「O」になった。合言葉は「ACCESS to TOOLS &amp; IDEAS for the TWENTY-FIRST CENTURY」。編集はハワード・ラインゴールド。", "u": "https://archive.org/details/millenniumwholee00unse"}, {"y": "1998 冬", "t": "Whole Earth（30周年）", "d": "30周年の号。1968年の最初のカタログを、まるごと復刻した。", "u": "https://archive.org/details/wholeearthcatalo00unse"}, {"y": "2002 冬", "t": "Whole Earth", "d": "合言葉は「Access to Tools, Ideas, and Practices」。額にバーコードを押された赤ちゃんに「Better Naked Than Packaged（包まれるより、はだかがいい）」。Whole Earthの名前の雑誌は、この年まで続いた。", "u": "https://archive.org/details/wholeearthwinter00unse_3"}];
+const b=[...document.querySelectorAll('.cv')],Y=document.getElementById('cv-y'),T=document.getElementById('cv-t'),D=document.getElementById('cv-d'),U=document.getElementById('cv-u');
+function show(i){const c=C[i];Y.textContent=c.y;T.textContent=c.t;D.innerHTML=c.d;U.href=c.u;b.forEach((x,j)=>{x.classList.toggle('on',j==i);x.setAttribute('aria-pressed',j==i)})}
+b.forEach((x,i)=>{x.addEventListener('click',()=>show(i));x.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)show(i)})});
+show(0);})();
+</script>
+<script>
+(()=>{const B=document.getElementById('bgm'),L=document.getElementById('bgm-l'),PK={hidden:true,querySelectorAll:()=>[]};let ctx,out,bus,hiss,cho,on=false,srcs=[],mode='c';
+function seamless(b,sec){const sr=b.sampleRate,x=Math.floor(sr*sec),n=b.length-x,o=ctx.createBuffer(b.numberOfChannels,n,sr);
+ for(let c=0;c<b.numberOfChannels;c++){const i=b.getChannelData(c),d=o.getChannelData(c);for(let k=0;k<n;k++)d[k]=i[k];
+  for(let k=0;k<x;k++){const t=k/x;d[k]=i[k]*Math.sqrt(t)+i[n+k]*Math.sqrt(1-t)}}return o}
+async function load(u,sec){const r=await fetch(u);return seamless(await ctx.decodeAudioData(await r.arrayBuffer()),sec)}
+function smear(){const d1=ctx.createDelay(2),d2=ctx.createDelay(2),f1=ctx.createGain(),f2=ctx.createGain(),lp=ctx.createBiquadFilter(),o=ctx.createGain();
+ d1.delayTime.value=.83;d2.delayTime.value=1.37;f1.gain.value=.4;f2.gain.value=.3;lp.type='lowpass';lp.frequency.value=3200;o.gain.value=.5;
+ d1.connect(f1);f1.connect(lp);lp.connect(d1);lp.connect(d2);d2.connect(f2);f2.connect(d1);d1.connect(o);d2.connect(o);return {in:d1,out:o}}
+function play(buf,rate,gain,off,dest){const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;s.playbackRate.value=rate;const g=ctx.createGain();g.gain.value=gain;s.connect(g);g.connect(dest);s.start(0,off%buf.duration);srcs.push(s);return g}
+async function build(){
+ if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();out=ctx.createGain();out.gain.value=0;const lim=ctx.createDynamicsCompressor();lim.threshold.value=-26;lim.knee.value=10;lim.ratio.value=8;lim.attack.value=.03;lim.release.value=1.5;out.connect(lim);lim.connect(ctx.destination);
+  cho=await load('https://www.nasa.gov/wp-content/uploads/2017/07/chorus.mp3',1);}
+ await ctx.resume();
+ bus=ctx.createGain();bus.connect(out);
+ const hs=ctx.createBiquadFilter();hs.type='highshelf';hs.frequency.value=2500;hs.gain.value=5;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=9000;hs.connect(lp);lp.connect(bus);
+ if(mode!=='c'){play(hiss,1.22,.45,0,hs);play(hiss,1.22,.45,1.27,hs)}
+ if(mode!=='a'){const sm=smear();sm.out.connect(bus);const dry=ctx.createGain();dry.gain.value=mode==='b'?.25:.38;const air=ctx.createBiquadFilter();air.type='highshelf';air.frequency.value=2000;air.gain.value=0;air.connect(bus);dry.disconnect();dry.connect(air);
+  const g=mode==='b'?.10:.26;[[.66,0],[.5,4.1]].forEach(([r,o])=>{const x=play(cho,r,g,o,sm.in);x.connect(dry)});}
+ const t=ctx.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(.45,t+6);}
+function halt(fade){const t=ctx.currentTime,old=srcs,ob=bus;srcs=[];if(fade){out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(0,t+1.5)}
+ setTimeout(()=>{old.forEach(s=>{try{s.stop()}catch(e){}});try{ob&&ob.disconnect()}catch(e){}},fade?1600:0)}
+const BI=document.getElementById('bgm-in'),LI=document.getElementById('bgm-in-l');if(BI)BI.addEventListener('click',()=>B.click());const sync=()=>{if(BI){BI.setAttribute('aria-pressed',on);LI.textContent=on?'音を止める':'音を聴く'}};
+B.addEventListener('click',async()=>{on=!on;B.setAttribute('aria-pressed',on);L.textContent=on?'音を止める':'宇宙の電波の音を聴く';sync();PK.hidden=!on;try{on?await build():halt(true)}catch(e){on=false;B.setAttribute('aria-pressed',false);sync();L.textContent='音を読みこめませんでした'}});
+PK.querySelectorAll('button').forEach(b=>b.addEventListener('click',async()=>{mode=b.dataset.m;PK.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(on){halt(false);out.gain.setValueAtTime(0,ctx.currentTime);await build()}}));
+})();
+</script>
+</body></html>

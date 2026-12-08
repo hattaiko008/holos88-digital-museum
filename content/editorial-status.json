@@ -1943,6 +1943,38 @@
       },
       "note": "公開OK（ECHO 2026-12-05「しばらくは有料バージョンを無料で読めるように」）。No.1 大雪の深読み。今号は見本として、だれでも読めます。",
       "updated": "2026-12-05T11:00:00+09:00"
+    },
+    {
+      "file": "pages/whole-earth-now.html",
+      "title": "別冊 WHOLE EARTH, NOW? — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開の準備（ECHO 2026-12-07「掲載準備して」）。公開は GO のあと。",
+      "updated": "2026-12-15T09:10:00+09:00"
+    },
+    {
+      "file": "pages/whole-earth-now-01.html",
+      "title": "別冊 WHOLE EARTH, NOW? 01　インターネットより前に、世界をつないだ本 — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開の準備（ECHO 2026-12-07「掲載準備して」）。公開は GO のあと。",
+      "updated": "2026-12-15T09:00:00+09:00"
     }
   ]
 }

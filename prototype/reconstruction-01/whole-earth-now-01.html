@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ホール・アース・カタログとは何だったのか　インターネットより前に、世界をつないだ本（別冊 WHOLE EARTH, NOW? 01）｜HOLOS 88</title>
+<meta name="description" content="ホール・アース・カタログ（Whole Earth Catalog）は、どんな本だったのか。1968年、スチュアート・ブランドがガレージで作った64ページの始まり、載せる道具の五つの決まり、フラーやカーソンとのつながりを、はじめての人にも分かるようにたどる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+<style>
+.plate figcaption .lab{display:block;font-size:11px;letter-spacing:.12em;color:#6b747e;margin-bottom:4px}
+/* sound button */
+.bgm{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;padding:10px 18px 10px 14px;background:rgba(8,10,12,.9);color:#eef1f4;border:1px solid rgba(255,255,255,.28);border-radius:999px;font:inherit;font-size:13px;line-height:1.35;letter-spacing:.04em;cursor:pointer;text-align:left;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.bgm small{display:block;font-size:9px;letter-spacing:.1em;color:#8b939c}
+.bgm .dot{width:9px;height:9px;border-radius:50%;background:#8b939c;flex:none}
+.bgm[aria-pressed=true] .dot{background:#9fc3e6;animation:bgmp 2.6s ease-in-out infinite}
+.bgm:hover,.bgm:focus-visible{border-color:rgba(255,255,255,.6)}
+@keyframes bgmp{50%{opacity:.3}}
+.cover .bgm-in{display:inline-flex;align-items:center;gap:8px;margin:0 0 .9em;padding:7px 16px 7px 12px;background:transparent;color:#eef1f4;border:1px solid rgba(255,255,255,.35);border-radius:999px;font:inherit;font-size:12.5px;letter-spacing:.05em;cursor:pointer}
+.cover .bgm-in:hover{border-color:#fff}
+.cover .bgm-in .dot{width:8px;height:8px;border-radius:50%;background:#8b939c}
+.cover .bgm-in[aria-pressed=true] .dot{background:#9fc3e6}
+@media (max-width:600px){.bgm{right:12px;bottom:12px;padding:8px 14px 8px 11px;font-size:12px}.bgm small{display:none}}
+@media (prefers-reduced-motion:reduce){.bgm .dot{animation:none!important}}
+
+/* VOICE: 静かで知的な別冊。ECHO の常体、余白を広く。
+   IDEA: 1968年の大判カタログを受けた「別冊」。表紙は宇宙の黒、中は白と墨のブロドビッチ流。
+   PICTURE: NASA AS17-148-22727 を表紙いっぱいに。中は美術館の版画と地球儀。
+   COLOUR and TYPE: 白・墨・地球の青 #1d4a8a（面は #e6eef8）。Bodoni Moda＋しっぽり明朝。
+   LAYOUT: 入口（表紙→ことば→4章20本）→ 記事01 → 日英 → 準備メモ。 */
+:root{color-scheme:light;--bg:#fff;--ink:#16191c;--sub:#4c5560;--blue:#1d4a8a;--pale:#e6eef8;--line:#cfd6de}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.95 "Shippori Mincho","Hiragino Mincho ProN",serif;overflow-x:clip}
+a{color:var(--blue)}
+.en{font-family:"Bodoni Moda",Didot,serif}
+.memo-top{background:var(--pale);color:var(--ink);font-size:14.5px;line-height:1.7;padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+/* cover */
+.cover{background:#050608;color:#f4f4f2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,64px);padding:clamp(28px,5vw,72px) max(5vw,16px)}
+.cover figure{margin:0}
+.cover img{width:100%;height:auto;display:block}
+.cover figcaption{font-size:13.5px;line-height:1.6;color:#aeb4ba;margin-top:10px}
+.kicker{font-size:15px;letter-spacing:.08em;color:#9fb8dc;margin:0 0 8px}
+.cover h1{font-family:"Bodoni Moda",serif;font-weight:400;font-size:clamp(46px,7.4vw,108px);line-height:.98;margin:0 0 18px;letter-spacing:-.01em}
+.cover h1 i{font-style:italic}
+.cover .ja{font-size:clamp(20px,2.4vw,28px);line-height:1.5;margin:0 0 22px}
+.cover p.lead{color:#d9dcdf;font-size:17px;max-width:34em}.cover p.lead+p.lead{margin-top:.6em}.cover p.verse{margin-top:1.6em!important;font-size:19px;line-height:1.9;color:#fff;letter-spacing:.06em}.cover p.sound{margin-top:3.2em;font-size:11px;line-height:1.7;color:#7f8790;letter-spacing:.03em;max-width:34em}
+/* bands */
+.band{padding:clamp(32px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.narrow{max-width:760px;margin:0 auto}
+h2{font-family:"Bodoni Moda","Shippori Mincho",serif;font-weight:400;font-size:clamp(30px,4vw,48px);line-height:1.08;margin:0 0 6px;text-wrap:balance}
+h2 .j{display:block;font-family:"Shippori Mincho",serif;font-size:clamp(18px,1.8vw,22px);color:var(--blue);margin-top:10px;font-weight:600}
+p{margin:0 0 1.2em}
+.intro{border-top:3px solid var(--ink)}
+.intro .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.pull{font-size:clamp(22px,2.6vw,30px);line-height:1.6;color:var(--blue);margin:0 0 1em}
+/* chapters */
+.chapters{background:var(--pale)}
+.chap{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:clamp(14px,3vw,40px);border-top:1px solid var(--ink);padding:22px 0}
+.chap h3{margin:0;font-family:"Bodoni Moda",serif;font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.15}
+.chap h3 span{display:block;font-family:"Shippori Mincho",serif;font-size:17px;color:var(--blue);margin-top:6px}
+.chap ol{list-style:none;margin:0;padding:0}
+.chap li{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:16.5px;line-height:1.6;align-items:baseline}
+.chap li b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:22px;color:var(--blue)}
+.chap li small{white-space:nowrap;color:var(--sub);font-size:14px}
+.chap li.now{background:#fff;padding-inline:8px}
+/* article */
+.art-head{border-top:3px solid var(--ink)}
+.art-head .no{font-family:"Bodoni Moda",serif;font-size:clamp(70px,10vw,140px);line-height:.9;color:var(--blue);margin:0}
+.art-head .no small{display:block;font-family:"Shippori Mincho",serif;font-size:15px;color:var(--sub);margin-top:8px}
+.art-head h2{font-size:clamp(36px,5.6vw,76px)}
+.byline{font-size:14.5px;letter-spacing:.06em;color:var(--sub);margin-top:14px}
+.body h3{font-size:clamp(21px,2vw,25px);line-height:1.5;margin:2.2em 0 .7em;color:var(--blue);font-weight:600}
+.quote{font-family:"Bodoni Moda",serif;font-style:italic;font-size:clamp(24px,3vw,34px);line-height:1.3;margin:.6em 0 .3em}
+.needle{font-size:clamp(24px,3.2vw,36px);line-height:1.55;color:var(--blue);margin:1.4em 0;padding:18px 0;border-top:1px solid var(--blue);border-bottom:1px solid var(--blue)}
+.plate{margin:2em 0}
+.plate img{width:100%;height:auto;display:block;background:#eee}
+.plate figcaption,.cap{font-size:14.5px;line-height:1.7;color:var(--sub);margin-top:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:end}
+.q{background:var(--pale);padding:22px 24px;margin:2em 0}
+.q p:first-child{font-size:14.5px;color:var(--blue);margin:0 0 6px;font-weight:600}
+.q p:last-child{font-size:clamp(19px,2vw,23px);margin:0}
+.src ol{padding-left:1.4em;font-size:15px;line-height:1.75}
+.src li{margin-bottom:.6em}
+.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;border-top:3px solid var(--ink);padding-top:16px;margin-top:2em}
+.next a{display:block;text-decoration:none;color:var(--ink);padding:14px 0}
+.next span{display:block;font-size:14px;color:var(--sub)}
+.next strong{font-weight:600;font-size:18px;color:var(--blue)}
+/* english */
+.english{background:#050608;color:#e9ebee}
+.english h2,.english h3{color:#fff}
+.english h2 .j{color:#9fb8dc}
+.english p{font-family:"Bodoni Moda",serif;font-size:19px;line-height:1.7}
+/* memo */
+.memo{border-top:6px double var(--ink);font-size:16px;line-height:1.85}
+.memo h2{font-size:clamp(26px,3vw,36px)}
+.memo h3{font-size:20px;color:var(--blue);margin:2em 0 .5em}
+.memo ul,.memo ol{padding-left:1.3em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--pale);font-weight:600;white-space:nowrap}
+td.f{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;overflow-wrap:anywhere}
+.tag{display:inline-block;background:var(--pale);color:var(--blue);padding:0 6px;font-size:13px;white-space:nowrap}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:44px;display:flex;align-items:center}
+.go{background:var(--ink);color:#fff;padding:22px 24px}
+.go h3{color:#9fb8dc;margin-top:0}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--sub);border-top:1px solid var(--line)}
+@media(max-width:820px){.cover,.intro .cols,.chap,.two,.next{grid-template-columns:minmax(0,1fr)}.chap li{grid-template-columns:2.6em minmax(0,1fr)}.chap li small{grid-column:2}}
+@media(max-width:600px){body{font-size:17px}.memo table{font-size:13px}}
+/* covers strip */
+.shelf{background:#e9e6df;color:var(--ink)}
+.shelf h2{color:var(--ink)}.shelf h2 .j{color:var(--blue)}
+.shelf .kicker{margin-bottom:10px;color:var(--blue)}
+.frame{border:1px solid #cfc8ba;padding:clamp(18px,3vw,34px) clamp(12px,2.4vw,30px) 14px;margin-top:22px;background:#f6f4ef}
+.strip{display:flex;align-items:flex-end;overflow-x:auto;scroll-snap-type:x proximity;padding:26px 6px 8px;scrollbar-width:thin;scrollbar-color:#bdb6a8 transparent}
+.cv{flex:0 0 auto;width:clamp(104px,11vw,150px);margin:0 0 0 clamp(-72px,-5.6vw,-40px);padding:0;border:0;background:none;cursor:pointer;position:relative;scroll-snap-align:center;transition:transform .35s ease,filter .35s ease;filter:none;opacity:.88;color:#55606b;font:inherit}
+.cv:first-child{margin-left:0}
+.cv img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;box-shadow:-4px 2px 12px rgba(0,0,0,.28)}
+.cv span{display:block;font-family:"Bodoni Moda",serif;font-size:14px;text-align:left;padding:6px 2px 0;opacity:0;transition:opacity .3s}
+.cv:hover,.cv:focus-visible{opacity:1;transform:translateY(-6px)}
+.cv.on{opacity:1;transform:translateY(-18px);z-index:2}
+.cv.on span,.cv:hover span{opacity:1;color:var(--ink)}
+.cv:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.cvnote{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:clamp(12px,3vw,36px);border-top:1px solid #bdb6a8;margin-top:12px;padding-top:16px;min-height:9.5em}
+.cvnote .y{font-family:"Bodoni Moda",serif;font-size:clamp(30px,3.4vw,44px);line-height:1;color:var(--ink);margin:0}
+.cvnote .t{font-family:"Bodoni Moda",serif;font-style:italic;font-size:19px;color:var(--blue);margin:0 0 6px}
+.cvnote .d{font-size:16.5px;line-height:1.85;margin:0 0 6px;color:var(--ink)}
+.cvnote a{color:var(--blue);font-size:14px}
+.motto{list-style:none;padding:0;margin:clamp(26px,4vw,44px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.motto li{border-top:1px solid var(--blue);padding:12px 14px 0 0}
+.motto b{display:block;font-family:"Bodoni Moda",serif;font-weight:400;font-size:15px;color:var(--blue)}
+.motto i{display:block;font-family:"Bodoni Moda",serif;font-size:clamp(18px,1.9vw,23px);line-height:1.3;color:var(--ink);margin-top:4px}
+.shelf .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:clamp(24px,3vw,36px)}
+.shelf .cols p{font-size:16.5px;line-height:1.95;color:var(--ink)}
+.shelf .cap{color:#5c646d;font-size:13.5px;line-height:1.7;margin-top:18px}
+@media(max-width:820px){.cvnote,.motto,.shelf .cols{grid-template-columns:minmax(0,1fr)}.cvnote{min-height:0}.cv{margin-left:-34px}}
+@media (prefers-reduced-motion:reduce){.cv,.cv span{transition:none}}
+/* fn + timeline */
+.bridge{margin:2.6em 0 1.4em;padding:28px 0 6px;border-top:3px solid var(--ink)}
+.bridge .bk{margin:0 0 10px;font-size:11px;letter-spacing:.16em;color:var(--blue)}
+.bridge .bt{font-size:clamp(15.5px,1.45vw,17px);line-height:1.95;margin:0 0 14px;color:#2b333b}
+.bridge a.bl strong{font-size:15.5px}
+.bridge+.src{margin-top:clamp(64px,8vw,104px)}
+.bridge a.bl{display:inline-block;text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:2px}
+.bridge a.bl span{display:none}
+.bridge a.bl strong{font-weight:600}
+.bridge a.bl strong::after{content:"　→"}
+sup.fn{font-size:.52em;line-height:0;vertical-align:.9em;color:#c3ccd6;margin-left:1px;font-family:"Bodoni Moda",serif;letter-spacing:0}
+.tl{list-style:none;margin:1.6em 0 2em;padding:0;border-top:1px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.7}
+.plate.page{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:end;background:#f4f1ea;padding:18px;border:1px solid #ddd6c8}
+.plate.page img{box-shadow:0 1px 6px rgba(0,0,0,.18)}
+.plate.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:end}
+.plate.side figcaption{margin:0}
+@media(max-width:600px){.plate.side{grid-template-columns:minmax(0,1fr)}.plate.side img{width:70%}}
+.plate.page figcaption{margin:0}
+.plate.page .lab{display:block;font-family:"Bodoni Moda",serif;letter-spacing:.08em;font-size:13px;color:var(--blue);margin-bottom:6px}
+@media(max-width:600px){.plate.page{grid-template-columns:minmax(0,1fr);padding:12px}}
+.prof{background:#050608;color:#e9ebee;padding:clamp(20px,3vw,32px);margin:1.4em 0 2em}
+.prof .pk{font-family:"Bodoni Moda",serif;letter-spacing:.14em;font-size:13px;color:#9fb8dc;margin:0 0 4px}
+.prof .pn{font-family:"Bodoni Moda",serif;font-size:clamp(30px,4vw,44px);line-height:1.05;color:#fff;margin:0 0 14px}
+.prof .pn span{display:block;font-family:"Shippori Mincho",serif;font-size:15px;color:#9fb8dc;margin-top:6px}
+.prof .pq{font-size:clamp(17px,1.9vw,20px);line-height:1.8;color:#fff;border-left:2px solid #9fb8dc;padding-left:14px;margin:0 0 18px}
+.prof .pq span{display:block;font-size:13.5px;color:#aeb4ba;margin-top:6px}
+.prof ol{list-style:none;margin:0;padding:0}
+.ppl{margin:2.2em 0 2.4em;padding:26px 28px 20px;background:#f4f1ea;border-top:3px solid var(--ink)}
+.ppl .pk{margin:0 0 14px;font-size:11px;letter-spacing:.14em;color:#55606b}
+.ppl ol{list-style:none;margin:0;padding:0}
+.ppl li{display:grid;grid-template-columns:4.2em 1fr;gap:14px;padding:11px 0;border-top:1px solid rgba(0,0,0,.12)}
+.ppl li b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:17px;color:#3f5f80}
+.ppl strong{font-weight:600;margin-right:.7em}
+.ppl em{font-style:normal;font-size:.82em;color:#55606b}
+.ppl small{display:block;font-size:.86em;line-height:1.7;color:#3c4550;margin-top:2px}
+.ppl .pc{margin:12px 0 0;font-size:11px;line-height:1.7;color:#6b747e}
+@media (max-width:600px){.ppl{padding:20px 18px 16px}.ppl li{grid-template-columns:3.4em 1fr;gap:10px}}
+.prof li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid #2a3038;font-size:15.5px;line-height:1.65}
+.prof li b{font-family:"Bodoni Moda",serif;font-weight:400;color:#9fb8dc;font-size:17px}
+.prof .ps{font-size:13px;color:#8e959c;margin:12px 0 0}
+.shelf2{margin:clamp(56px,7vw,88px) 0 0;padding:26px 0 0;border-top:3px solid var(--ink)}
+.shelf2 .k,.michi2 .k{margin:0 0 16px;font-family:"Bodoni Moda",serif;font-size:12px;letter-spacing:.16em;color:var(--blue)}
+.shelf2 ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.shelf2 li{background:#f4f1ea;padding:20px 20px 18px;display:flex;flex-direction:column}
+.shelf2 .sn{margin:0 0 6px;font-family:"Bodoni Moda",serif;font-size:11px;letter-spacing:.14em;color:#6b747e}
+.shelf2 .st{margin:0;font-family:"Bodoni Moda","Shippori Mincho",serif;font-size:19px;line-height:1.4;font-weight:600;overflow-wrap:anywhere}
+.shelf2 .sa{margin:4px 0 10px;font-size:14px;color:var(--sub)}
+.shelf2 .sw{margin:0 0 10px;font-size:15.5px;line-height:1.8}
+.shelf2 .sp{margin:auto 0 10px;font-size:12px;color:#6b747e;line-height:1.6}
+.shelf2 li a{font-size:13.5px;text-decoration:none;border-bottom:1px solid var(--blue);align-self:flex-start}
+.shelf2 .ad{margin:12px 0 0;font-size:10px;line-height:1.7;color:#9aa1a8}
+.michi2{margin:clamp(40px,5vw,64px) 0 0;padding:26px 0 0;border-top:1px solid var(--ink)}
+.michi2 .mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.michi2 a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:18px 16px 16px;transition:border-color .2s,background .2s}
+.michi2 a:hover{border-color:var(--blue);background:var(--pale)}
+.michi2 a span{font-size:10.5px;letter-spacing:.12em;color:#6b747e}
+.michi2 a b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:20px;line-height:1.15;color:var(--blue)}
+.michi2 a em{font-style:normal;font-size:15.5px;line-height:1.7}
+.michi2 a small{font-size:13px;line-height:1.7;color:var(--sub)}
+@media(max-width:760px){.shelf2 ol,.michi2 .mg{grid-template-columns:minmax(0,1fr)}}
+.tl b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:21px;color:var(--blue);line-height:1.3}
+/* site */
+.topbar{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px max(5vw,16px);font:13px/1.4 "Bodoni Moda",serif;letter-spacing:.12em;border-bottom:1px solid var(--line);background:#fff}
+.topbar a{text-decoration:none;color:var(--ink)}.topbar a b{font-weight:600}
+.iri{max-width:760px;margin:0 auto}.iri h3{font-size:20px;margin:0 0 .6em}.iri ul{margin:0;padding-left:1.2em;font-size:16px;line-height:1.9}
+.credit{max-width:760px;margin:0 auto;font-size:13.5px;line-height:1.8;color:var(--sub)}
+.chap li .soon{color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/prototype/index.html"><b>HOLOS 88</b></a><a href="/prototype/whole-earth-now.html">別冊 WHOLE EARTH, NOW?</a></div>
+<main>
+<article class="band" id="article-01">
+  <div class="narrow art-head"><p class="no">01<small>別冊 WHOLE EARTH, NOW? ／ 第1部 地球が見えた日</small></p>
+  <h2>The Catalog Before the Internet<span class="j">インターネットより前に、世界をつないだ本</span></h2><p class="byline">WRITTEN BY ECHO</p></div>
+  <div class="narrow body"><p>1968年の秋、アメリカで一冊の大きな本が出た。題は『Whole Earth Catalog』（ホール・アース・カタログ）。表紙は黒。そのまんなかに、宇宙から見た丸い地球がある。題の下には小さく「access to tools」（道具へのアクセス）。値段は5ドル。<sup class="fn">1</sup></p>
+<p>カタログという名前なのに、この本は何も売っていない。載っているのは、本や道具の紹介だ。一つひとつに、短い紹介と値段と、どこに頼めば手に入るかが書いてある。本の言い方を借りれば、「評価し、たどり着くための道具」。何が手に入れる価値があり、どこで、どうやって手に入れるか。それを読む人が知るための本だった。<sup class="fn">1</sup></p>
+<p>道具といっても、金づちやテントだけではない。家の建て方の本、畑の土の本、計算機、カメラ、地図、心理学の本、宇宙の写真。役に立つ知恵なら、何でも同じ棚に並んでいた。</p>
+<p>インターネットも、パソコンも、まだない時代だ。調べものをするには、図書館へ行くか、詳しい人をさがすしかなかった。この本は、その「さがす」を一冊にまとめた。のちにスティーブ・ジョブズは、この本を「ペーパーバックの形をしたGoogle」と呼んでいる。Googleが生まれる35年前の、と。<sup class="fn">8</sup></p>
+<p>この本は、なぜ、この年に生まれたのか。少し時間を巻き戻してみる。</p>
+<h3>1968年という年</h3>
+<p>1968年は、アメリカが大きく揺れた年だった。</p>
+<p>ベトナムでは戦争が続き、若い男性は徴兵される可能性があった。4月、黒人の権利のために闘ってきたキング牧師が撃たれて亡くなる。6月には、大統領選に出ていたロバート・ケネディも撃たれた。パリでは5月に、学生と労働者が街に出た。</p>
+<p>同じ年の12月、アポロ8号が初めて人を乗せて月をまわり、月の地平線から昇る地球を写真に撮った。地上は荒れているのに、宇宙から見た地球は静かで、青かった。</p>
+<p>戦争、暗殺、街のデモ、そして宇宙。大人たちの社会は、この先どこへ向かうのか。若い人たちの多くが、それを信じられなくなっていた。</p>
+<ol class="tl" aria-label="年表 1957〜1971"><li><b>1957</b><span>ソ連が人工衛星スプートニクを打ち上げる</span></li><li><b>1962</b><span>ビッグサーにエサレン研究所。レイチェル・カーソン『沈黙の春』</span></li><li><b>1964</b><span>バークレーで学生の言論の自由運動。キージーたちのバスがアメリカを横断</span></li><li><b>1966</b><span>1月、サンフランシスコでトリップス・フェスティバル。2月、ブランドが地球の写真を求めるボタンを作る</span></li><li><b>1967</b><span>夏、ヘイト・アシュベリーに若者が集まる</span></li><li><b>1968</b><span>4月、キング牧師が撃たれる。5月、パリで学生と労働者が街へ。秋、『Whole Earth Catalog』創刊。12月、エンゲルバートの実演、アポロ8号が月をまわる</span></li><li><b>1969</b><span>7月、アポロ11号が月に着陸。8月、ウッドストックの野外コンサート。10月、ARPANET の最初の通信</span></li><li><b>1970</b><span>4月22日、最初のアースデイ</span></li><li><b>1971</b><span>『The Last Whole Earth Catalog』。翌年、全米図書賞</span></li></ol>
+<h3>サンフランシスコの空気</h3>
+<p>その空気が、いちばん濃く集まっていたのが、アメリカ西海岸のサンフランシスコと、その周りだった。</p>
+<p>1964年、カリフォルニア大学バークレー校で、学生たちが大学の中で政治の話をする自由を求めて立ち上がった。同じ年、作家ケン・キージーと仲間たち「メリー・プランクスターズ」は、絵の具で塗りたくったバスでアメリカを横断した。</p>
+<p>1966年1月、サンフランシスコの港湾労働者の会館で、3日間の「トリップス・フェスティバル」が開かれる。ロックバンドの音、壁いっぱいに映す光と映像、踊る人たち。のちにグレイトフル・デッドと呼ばれるバンドも演奏した。<sup class="fn">12</sup> この催しを企画したのが、のちにカタログを作るスチュアート・ブランドだった。<sup class="fn">6</sup></p>
+<p>1967年1月14日、サンフランシスコのゴールデンゲート・パークの広い芝生に、2万人をこえる人が集まった。「ヒューマン・ビーイン」と呼ばれた一日だ。舞台は、トラックの荷台と、アンプが一つ。詩人のアレン・ギンズバーグ、のちにラム・ダスと名のる元ハーバード大学の心理学者リチャード・アルパート、LSDをすすめていた心理学者ティモシー・リアリーが、集まった人に語りかけた。リアリーが「ターン・オン、チューン・イン、ドロップ・アウト（感覚をひらき、波長を合わせ、社会の外へ出よう）」という言葉を初めて人前で口にしたのは、この日だったと伝えられている。グレイトフル・デッドたちが演奏した。<sup class="fn">18</sup></p>
+<p>1967年の夏には、全米から若者がサンフランシスコのヘイト・アシュベリー地区に集まった。長い髪、花、手作りの服。「ヒッピー」と呼ばれた若者たちだ。音楽、ポスター、光のショー。今もロックの歴史や、グラフィックデザインの本に出てくる絵や音の多くが、この数年に生まれている。</p>
+<p>同じ年の6月には、サンフランシスコの南の海辺の町モントレーで、3日間の「モントレー・ポップ・フェスティバル」が開かれた。ジミ・ヘンドリックス、ジャニス・ジョプリン、ザ・フー、グレイトフル・デッド。インドのシタール奏者ラヴィ・シャンカルや、ソウルの歌い手オーティス・レディングも、ここで初めて、白人の多い大勢の若者の前に立った。<sup class="fn">19</sup> 2年後の1969年8月には、ニューヨーク州でウッドストックの野外コンサートが開かれる。音楽の大きな集まりが、若者の時代の合図になっていった。</p>
+<p>ヒッピーの文化には、薬も深く入りこんでいた。幻覚を起こす薬LSDは、1960年代のはじめにはまだ研究の場で合法に使われていた。ブランドも1962年、その研究の試験に参加したと自分の年譜に書いている。<sup class="fn">6</sup> 心の内側を広げれば、世界の見え方も変わる。そう信じた人たちがいた。危うさも、同じだけあった。</p>
+<p>カタログも、この人たちのすぐそばにあった。1971年の『最後のカタログ』は、幻覚剤の研究誌『サイケデリック・レビュー』が復刊したことを、「名付け親のティム・リアリーと同じく、元気に生きている」と紹介している。ラム・ダスが自分の歩みを書いた本『ビー・ヒア・ナウ』も、同じ号で取り上げた。ブランド自身も、カタログのお金の出入りを明かしたページで、アルパートの言葉を引いている。こういう仕事を支えるのは、いつも「愛のお金」だ、と。<sup class="fn">20</sup></p>
+<p>薬についての問いは、科学の場にも届いていた。1968年12月、医師のアンドルー・ワイルたちは、マリファナが人の体と心にどう効くかを、人で確かめた研究を、科学誌『サイエンス』に発表している。のちにワイルは、1994年にアリゾナ大学で統合医療のセンターを立ち上げ、体と心をあわせて見る医療を広める一人になる。<sup class="fn">21</sup></p>
+<h3>町を出た人たち、心の内側へ向かった人たち</h3>
+<p>大きな社会を変えられないなら、自分たちで小さな社会を作ればいい。そう考えた若者たちは、町を出た。</p>
+<p>山や砂漠に土地を借り、仲間と住む。畑を耕し、家を自分で建てる。「コミューン」と呼ばれる共同体が、この時代、アメリカ中にできていった。</p>
+<p>ただ、町で育った若者は、家の建て方も、井戸の掘り方も、ヤギの飼い方も知らない。そこで必要になったのが、道具と知恵の一覧だった。カタログの最初の章「全体の仕組みを知る」は、建築家で思想家のバックミンスター・フラーから始まる。木の棒とビニールで建てられる丸い屋根「ジオデシック・ドーム」の作り方も載っている。カタログには、こう書いてある。「バックミンスター・フラーの洞察が、このカタログを始めさせた」。<sup class="fn">1</sup></p>
+<figure class="plate page"><img alt="1968年秋号、バックミンスター・フラーの本を紹介するページ" src="https://archive.org/download/wholeearthcatalo00unse_8/page/n4_w560.jpg" loading="lazy"><figcaption><span class="lab">FROM THE CATALOG ／ 1968 FALL</span>「全体の仕組みを知る」の最初の見開き。フラーの本と、ドームの写真。 Internet Archive「Whole Earth」コレクション（ブランドとケヴィン・ケリーの許可で公開。著作権は発行元）。archive.org から直接表示。 <a href="https://archive.org/details/wholeearthcatalo00unse_8">この号を開く ↗</a></figcaption></figure>
+<p>もう一つの流れは、心の内側へ向かった。1962年、カリフォルニアの海辺のビッグサーに「エサレン研究所」ができる。心理学、東洋の思想、瞑想、体を使うワーク。人が本来持っている力を伸ばそうという「人間の可能性」の運動の拠点になった。<sup class="fn">7</sup></p>
+<p>心の持ち方が体や暮らしを変える、という考えには、もっと古い根もある。19世紀のアメリカに生まれた「ニューソート」と呼ばれる考え方だ。その流れはこの時代に東洋の思想と混ざり合い、1970年代、80年代には「ニューエイジ」と呼ばれるようになる。今、ヨガや瞑想の教室、自分を高めるための本の棚でよく見る言葉の多くも、この流れとどこかでつながっている。</p>
+<p>外へ出て、土の上で暮らす人。内へ向かって、自分の心を見つめる人。カタログは、その両方のための本だった。</p>
+<h3>カタログの中の、先輩たち</h3>
+<p>カタログは道具の本であると同時に、本の一覧でもあった。ページをめくると、その時代に読まれた考え手の名前が次々に出てくる。数学者も、医師も、教育者も、農民の作家も、建築家もいる。その人たちの本が、道具と同じ紙面に並んでいた。<sup class="fn">1</sup><sup class="fn">16</sup><sup class="fn">14</sup></p>
+<aside class="ppl" aria-label="カタログに名前が出てくる人"><p class="pk">IN THE CATALOG ／ たとえば、こんな人たち</p><ol><li><b>1968</b><span><strong>バックミンスター・フラー</strong><em>建築家・思想家</em><small>最初の章の先頭に。「このカタログを始めさせた」</small></span></li><li><b>1968</b><span><strong>ノーバート・ウィーナー</strong><em>数学者</em><small>『人間機械論』。機械と生きものの「仕組み」を考えた人</small></span></li><li><b>1968</b><span><strong>ジョン・C・リリー</strong><em>医師</em><small>感覚を遮った意識の研究『Human Biocomputer』</small></span></li><li><b>1968</b><span><strong>マーシャル・マクルーハン</strong><em>メディアの思想家</em><small>誌面の言葉の中に、二度その名前が引かれる</small></span></li><li><b>1969</b><span><strong>ジョン・ホルト</strong><em>教育者</em><small>『How Children Fail』の著者。「カタログのいつもの情報源」</small></span></li><li><b>1969</b><span><strong>ウェンデル・ベリー</strong><em>農民・作家</em><small>1969年春号の作り手の一人。本の推薦と紹介も</small></span></li><li><b>1971</b><span><strong>レイチェル・カーソン</strong><em>生物学者</em><small>マクハーグの本の紹介に、マンフォードの言葉で</small></span></li><li><b>1971</b><span><strong>パオロ・ソレリ</strong><em>建築家</em><small>未来の町を描いたスケッチブックを紹介</small></span></li><li><b>1971</b><span><strong>ケン・キージー</strong><em>作家</em><small>薪ストーブにひとこと。彼の農場のコミューンの記録も</small></span></li><li><b>1974</b><span><strong>グレゴリー・ベイトソン</strong><em>人類学者</em><small>エピローグ。「ベイトソンの洞察が、この号の奥にある」</small></span></li></ol><p class="pc">名前の横の年は、その人がカタログに出てくる号。ほかにも大勢いる。出典：各号の原本（Internet Archive）。</p></aside>
+<p>この別冊では、章ごとに、こうした人たちを紹介していく。今の私たちにつながる考えを残した人たちだ。</p>
+<p>1章では、その中から二人を取り上げる。カタログが自分で「始まり」として名前を挙げたフラーと、この時代に自然を見る目を開いたカーソンだ。カタログの中には、二つの向きがある。「道具」と「地球」。二人は、その二つをそれぞれよく表している。</p>
+<h3>道具の人、フラー</h3>
+<p>バックミンスター・フラーは、1895年生まれの建築家だ。少ない材料で広い空間を覆うドームを考え、地球を一つの「宇宙船」にたとえた。限られた資源でも、設計を工夫すれば、もっと多くの人に行き渡る。技術は、使い方しだいで人を自由にする。この考えが、カタログの「道具」の見方のもとになった。</p>
+<p>ブランドは、フラーの講演をこう紹介している。同じ話がくり返されるのに、聞くたびにちがって聞こえる。インドの音楽ラーガのように、終わりのない即興が続く。<sup class="fn">1</sup> 1971年の最後のカタログでも、フラーの項は最初の章の先頭にあり、「フラーの洞察が、このカタログを始めさせた」という一文もそのまま残っていた。<sup class="fn">14</sup></p>
+<h3>地球の人、カーソン</h3>
+<p>レイチェル・カーソンは生物学者だ。1962年の『沈黙の春』で、畑にまいた農薬が、鳥や魚、そして人の体にまで回っていくことを書いた。自然はつながっていて、どこかを傷つければ、めぐって自分に返ってくる。この本は大きな議論を呼び、環境を守る運動の出発点の一つと言われている。</p>
+<p>最後のカタログの「土地の使い方」のページには、イアン・マクハーグの『デザイン・ウィズ・ネイチャー』（1969年）が載っている。水や地質、生きものを先に調べてから、どこに何を建てるかを決める本だ。紹介には思想家ルイス・マンフォードの言葉が引かれ、この本を、森の中の暮らしを書いたソローや、カーソンの仕事と同じ棚に置きたい、と書かれている。<sup class="fn">14</sup></p>
+<figure class="plate page"><img alt="1971年『最後のカタログ』、マクハーグ『デザイン・ウィズ・ネイチャー』を紹介するページ" src="https://archive.org/download/lastwholeearthca00unse/page/n83_w560.jpg" loading="lazy"><figcaption><span class="lab">FROM THE CATALOG ／ 1971 THE LAST, p.82</span>「Land Use（土地の使い方）」のページ。左上が『Design with Nature』の紹介、右上にマンフォードの言葉。カーソンの名前もここにある。 Internet Archive「Whole Earth」コレクション（ブランドとケヴィン・ケリーの許可で公開。著作権は発行元）。archive.org から直接表示。 <a href="https://archive.org/details/lastwholeearthca00unse">この号を開く ↗</a></figcaption></figure>
+<p>技術で暮らしを広げようとするフラー。自然の限りに耳を澄ませるカーソン。向きのちがう二つの流れが、一冊の中に一緒にあった。大まかに言えば、そのあとフラーの側の流れはコンピュータとシリコンバレーへ、カーソンの側の流れは環境の運動へと、別々の道を太くしていく。</p>
+<p>先輩たちの顔ぶれは、号を重ねるごとに入れ替わり、つながっていった。1974年に出た続編『Whole Earth Epilog』で、ブランドはこう書いている。フラーの洞察がカタログを始めた。そして、人類学者グレゴリー・ベイトソンの洞察が、このエピローグのほとんどの奥にある。<sup class="fn">17</sup></p>
+<h3>作った人　スチュアート・ブランド</h3>
+<aside class="prof" aria-label="スチュアート・ブランドの年譜"><p class="pk">PROFILE</p><p class="pn">Stewart Brand<span>スチュアート・ブランド</span></p><p class="pq">「風車はどこで買えるのか。養蜂のいい情報はどこにあるのか。自由を手放さずにコンピュータに触れるには、どうすればいいのか」<span>— 1968年3月、カタログを思いついた夜の問い（1971年の本人の文から）</span></p><ol><li><b>1938</b><span>イリノイ州ロックフォードに生まれる</span></li><li><b>1960</b><span>スタンフォード大学で生物学を学び、卒業</span></li><li><b>1960–62</b><span>陸軍の将校。落下傘の資格、報道写真</span></li><li><b>1962</b><span>サンフランシスコでデザインと写真を学ぶ</span></li><li><b>1963–66</b><span>先住民の居留地をたずね、作品を上演</span></li><li><b>1966</b><span>トリップス・フェスティバル。地球の写真のボタン。ロイスと結婚</span></li><li><b>1968</b><span>『Whole Earth Catalog』を始める</span></li><li><b>1972</b><span>『最後のカタログ』で全米図書賞</span></li><li><b>1984</b><span>WELL とハッカーズ・カンファレンス</span></li><li><b>1988〜</b><span>大企業や国の機関に未来の見通しを示す会社を仲間と始める</span></li></ol><p class="ps">出典：本人の年譜（sb.longnow.org）と『The Last Whole Earth Catalog』の「History」。</p></aside>
+<p>スチュアート・ブランドは1938年12月、イリノイ州ロックフォードに生まれた。東部の名門の寄宿学校を出て、スタンフォード大学で生物学を学ぶ。卒業は1960年。<sup class="fn">6</sup></p>
+<p>そのあとの2年間は、陸軍の将校だった。落下傘の資格をとり、新兵に歩兵の基本を教え、国防総省を拠点に報道写真も撮った。<sup class="fn">6</sup> 長い髪のヒッピーの印象からは遠い、規律の中の2年間だ。</p>
+<p>除隊すると、サンフランシスコの美術学校でデザインを、州立大学で写真を学ぶ。同じ1962年、サンフランシスコの南の町メンローパークの研究所で、当時はまだ合法だったLSDの研究の試験に参加した。<sup class="fn">6</sup></p>
+<p>1963年から3年間は、アメリカ先住民の居留地をたずね歩いた。ウォームスプリングス、ブラックフット、ナバホ、ホピ。その暮らしを、写真と映像と音で伝える作品「アメリカにはインディアンが必要だ」を作り、自分で上演した。<sup class="fn">6</sup> ニューヨークのプラネタリウムでは、天文学の歴史の展示のために資料を集め、文章を書いた。芸術家と技術者の集まり「USCO」の展覧会では、音と入口の仕掛けを受け持っている。<sup class="fn">6</sup></p>
+<p>そして、作家ケン・キージーと「メリー・プランクスターズ」の輪に入る。1966年1月のトリップス・フェスティバルを企画し、2月には地球の写真を求めるボタンを売り歩いた。同じ年、ロイス・ジェニングスと結婚する。<sup class="fn">6</sup></p>
+<figure class="plate page"><img alt="1971年『最後のカタログ』の「Credits」のページ。トラック・ストアの前の集合写真" src="https://archive.org/download/lastwholeearthca00unse/page/n435_w560.jpg" loading="lazy"><figcaption><span class="lab">FROM THE CATALOG ／ 1971 THE LAST, p.434</span>1970年の春、メンローパークのトラック・ストアの前で。働く人たちと一緒に、スチュアート・ブランドとロイス・ブランドも写っている（写真の説明に名前の並び。撮影 Sam Falk）。 Internet Archive「Whole Earth」コレクション（ブランドとケヴィン・ケリーの許可で公開。著作権は発行元）。archive.org から直接表示。 <a href="https://archive.org/details/lastwholeearthca00unse">この号を開く ↗</a></figcaption></figure>
+<p>生物学者で、軍人で、写真家で、芸術家で、ヒッピー。ふつうなら交わらない世界を、ブランドは一人で行き来していた。科学者と芸術家、先住民と技術者、大学とコミューン。あいだに立って、人と人、知恵と知恵をつなぐ。カタログを作る前から、彼はもう「編集者」のような生き方をしていた。</p>
+<p>ロイス・ジェニングスは、先住民オタワ（オダワ）族の血を引き、海軍のための複雑な計算を手で受け持つ仕事をしていた人だ。<sup class="fn">6</sup> 帳簿やお金の流れを支えたのはロイスだった。そのことは、この別冊の4章で書く。</p>
+<h3>ネブラスカ上空の思いつき</h3>
+<p>カタログが生まれた夜のことは、ブランド本人が1971年の最後の号に書き残している。<sup class="fn">13</sup></p>
+<p>1968年3月、彼は飛行機でカリフォルニアへ戻るところだった。イリノイで、長く病んでいた父を見送り、その朝が葬儀だった。窓の外では日が沈み、彼は経済学者バーバラ・ウォードの本『宇宙船地球号』を読んでいた。</p>
+<p>章と章のあいだに暗い窓の外を見ながら、山の中で自分たちの暮らしを始めた友だちのことを考えた。どうしたら役に立てるだろう。頭に浮かんだのは、アウトドア用品の通信販売で知られるL.L.ビーンのカタログだった。</p>
+<p>友だちの困りごとの多くは、「どこで手に入るか」に行き着いた。風車はどこで買えるのか。養蜂のいい情報はどこにあるのか。自由を手放さずにコンピュータに触れるには、どうすればいいのか。<sup class="fn">13</sup></p>
+<p>思いついたら10分以内に動け、というフラーの教えを思い出し、彼は読みかけの本の見返しに書きつけはじめた。その本は、結局最後まで読まなかったそうだ。<sup class="fn">13</sup></p>
+<p>ポートラ研究所は、1966年にメンローパークにできた非営利の団体だ。新しい教育の試みを、財団や公の資金で形にするための小さな組織だった。<sup class="fn">13</sup> ブランドはその半年ほど前から、代表のディック・レイモンドの下で働いていた。けれど、手がけた「教育の見本市」は開く前に立ち消えになり、もう一つの計画も行き詰まっていた。<sup class="fn">13</sup></p>
+<p>翌朝、そのレイモンドに話す。誰に向けた本か。1年目にいくらかかるか。何を載せるか。どの質問にも、ブランドは答えられなかった。それでもレイモンドは、事務所と電話と便せんを使っていい、と言った。そのお金は、レイモンドの個人の貯金で、どんどん減っていた。<sup class="fn">13</sup></p>
+<p>何週間かして、レイモンドが名前を聞いた。ブランドの頭にあったのは、1966年に始めた地球の写真のボタンのことだった。「さあ、ホール・アース・カタログとか、何か」。<sup class="fn">13</sup></p>
+<figure class="plate page"><img alt="1971年『最後のカタログ』の「History」のページ" src="https://archive.org/download/lastwholeearthca00unse/page/n440_w560.jpg" loading="lazy"><figcaption><span class="lab">FROM THE CATALOG ／ 1971 THE LAST, p.439</span>ブランドが書いた「History」。カタログの始まりと、ロイスのこと。手書きのメモは、ウォードの本の見返しに書いた最初の構想。 Internet Archive「Whole Earth」コレクション（ブランドとケヴィン・ケリーの許可で公開。著作権は発行元）。archive.org から直接表示。 <a href="https://archive.org/details/lastwholeearthca00unse">この号を開く ↗</a></figcaption></figure>
+<h3>ガレージで作った64ページ</h3>
+<p>はじめのころ、ブランドの仕事はほとんど、本屋をまわって本を見ることだった。出版社から1冊ずつ本を取り寄せるため、25ドルを払って書店の組合に入った。60ドルの事務用の便せんを注文するときは、息を止めるような気持ちだったという。給料はなし。働いた時間だけを記録しておき、もうかったら時給5ドルで自分に払うことにした。<sup class="fn">13</sup></p>
+<p>1968年7月、約120品目を並べた6ページの謄写版刷りの一覧ができる。見本をトラックに積んで、ブランドとロイスはニューメキシコとコロラドのコミューンを回った。1か月の売り上げは200ドル。もうけはなかった。<sup class="fn">13</sup></p>
+<p>9月、二人は、研究所が教師のための研修所として借りた70エーカーの土地の屋敷に移る。ロイスが家の切り盛りをし、ブランドが管理人をつとめた。がらんとした屋敷での、ぜいたくな時間だったと書いている。<sup class="fn">13</sup></p>
+<p>10月、その屋敷のガレージで、最初の号の制作が始まる。10代の絵描きジョー・ボナーは、サンフランシスコのデザイン事務所で「10分間のレイアウト講座」を受けただけで、レイアウトを受け持った。廃材の合板で、下から光を当てる作業台も作った。タイプを打ったのはサンドラ・チェレプニン。ブランドは調べ、紹介を書き、編集し、写真を撮った。<sup class="fn">13</sup>タイプライター、電気ストーブ、撮影用のライト、ろうを溶かすフライパン。全部を一度につけると、電気が落ちた。<sup class="fn">13</sup></p>
+<p>中身は近所の新聞の印刷所で、表紙はサンフランシスコの別の印刷所で刷り、製本はまた別の場所。そのあいだを自分たちで運んだ。表紙の地球は、前に作ったポスターの写真を使った。<sup class="fn">13</sup></p>
+<p>刷ったのは1,000部。大きさは、およそ縦37センチ、横28センチ。新聞を半分に折ったくらいの、大きな本だった。<sup class="fn">15</sup> 定期購読者は50人ほど。本屋に持っていくと、「大きすぎる。高すぎる。これは何だ」と、委託でさえ断られた。<sup class="fn">13</sup></p>
+<p>12月、店はメンローパークのサンタクルス通り558番地に移る。前は兵士の慰問所、そのあとは救世軍の店、印刷所だった建物だ。5年の約束で、家賃は月450ドル。運びこんだのは、椅子一つと本だけだった。ジョーが廃材で机を作り、壁は役所のような緑色のままだった。1月の開店パーティーには新聞社をみんな招いたが、どこも来なかった。<sup class="fn">13</sup></p>
+<p>郵便局とももめた。表紙に「カタログ」と書いてあるから、定期刊行物の安い料金にはできない、と言われたのだ。レイモンドは咳ばらいをして答えた。「『Rolling Stone』誌は、石ではありませんよ」。<sup class="fn">13</sup></p>
+<p>広まり方も、この時代らしい。いちばん効いたのは、大きな雑誌の記事ではなかった。デトロイトの新聞の小さな相談欄で、「農場はどうやって始めるの」という質問に、カタログの住所が載った。それだけで、何百もの申し込みが届いた。<sup class="fn">13</sup></p>
+<h3>載せる決まりは、五つ</h3>
+<p>巻頭には、品物を載せる決まりが五つ並んでいる。</p>
+<figure class="plate page"><img alt="1968年秋号の巻頭、FUNCTIONとPURPOSEのページ" src="https://archive.org/download/wholeearthcatalo00unse_8/page/n1_w560.jpg" loading="lazy"><figcaption><span class="lab">FROM THE CATALOG ／ 1968 FALL</span>巻頭の「FUNCTION（働き）」と「PURPOSE（目的）」。五つの決まりと「We are as gods」の一文が、白い紙面にこれだけ。 Internet Archive「Whole Earth」コレクション（ブランドとケヴィン・ケリーの許可で公開。著作権は発行元）。archive.org から直接表示。 <a href="https://archive.org/details/wholeearthcatalo00unse_8">この号を開く ↗</a></figcaption></figure>
+<p>道具として役に立つこと。自分で学ぶことにつながること。質が高いか、安いこと。まだよく知られていないこと。郵便で手に入りやすいこと。<sup class="fn">1</sup></p>
+<p>五つめが大事だ。町から遠い山の中のコミューンにも、郵便なら届く。読む人がどこに住んでいても、同じ道具にたどり着ける。そのための決まりだった。</p>
+<p>章の名前も変わっている。「全体の仕組みを知る」から始まり、「工業と手仕事」「通信」「共同体」「移動して暮らす」と続く。<sup class="fn">1</sup> 分類はあるけれど、読む人は好きなところから入っていい。</p>
+<h3>「私たちは神々のようなもの」</h3>
+<p>同じ巻頭に、「目的」と題した短い文がある。最初の一行はこうだ。</p>
+<p class="quote">We are as gods and might as well get good at it.</p>
+<p>（私たちは神々のようなものだ。それなら、うまくやれるようになったほうがいい。）<sup class="fn">1</sup></p>
+<p>ずいぶん大きく出た言い方だ。人間はもう、地球を作り変えるほどの力を持ってしまった。だったら、その力を上手に使えるようになろう。そういう意味に読める。</p>
+<p>文はそのあと、政府、大企業、学校、教会のように、遠くで行われてきた力のことへ進む。そして、一人ひとりが自分で学び、自分の環境を形づくる力が育ってきている、と書く。<sup class="fn">1</sup> 大きな仕組みに任せてきたことを、自分の手もとへ取り戻す。そのための道具の一覧が、このカタログだった。</p>
+<h3>読む人が、直していく本</h3>
+<p>この本は、出したら終わりではなかった。中身は、使った人と編集する人の経験と提案で、いつも書き直されると書いてある。<sup class="fn">1</sup></p>
+<p>今より良い紹介を書いてくれた人には、一品につき10ドルを払った。<sup class="fn">1</sup> 「提案」の欄には、大文字でこう書いてある。あなたの経験から、このカタログを、この章を、この紹介を、どう変えますか。<sup class="fn">1</sup></p>
+<figure class="plate page"><img alt="1968年秋号、CATALOG procedure のページ" src="https://archive.org/download/wholeearthcatalo00unse_8/page/n3_w560.jpg" loading="lazy"><figcaption><span class="lab">FROM THE CATALOG ／ 1968 FALL</span>「CATALOG procedure」。注文のしかた、紹介の書き方、そして「提案」の欄。 Internet Archive「Whole Earth」コレクション（ブランドとケヴィン・ケリーの許可で公開。著作権は発行元）。archive.org から直接表示。 <a href="https://archive.org/details/wholeearthcatalo00unse_8">この号を開く ↗</a></figcaption></figure>
+<p>読む人が、書く人にもなる。今のインターネットのレビューや、みんなで書く百科事典に近い考え方が、紙の上で始まっていた。</p>
+<p>一冊の本を、何人もが囲んで読む。そういう場面は、16世紀のイタリアの版画にも残っている。広げた本を指さす人、天球儀をかかげる人。本は昔から、人が集まる場所でもあった。</p>
+<figure class="plate side"><img alt="広げた本を囲む学者たちを描いた16世紀の銅版画" src="/prototype/assets/whole-earth-now/dente-book.jpg" loading="lazy"><figcaption>Marco Dente《Assembly of male and female scholars gathered around an open book》1515〜27年ごろ。銅版画。イタリア。The Metropolitan Museum of Art, 17.50.16-105 / Public Domain。</figcaption></figure>
+<h3>予算が削られなかった衛星</h3>
+<p>カタログには、地球そのものも載っていた。</p>
+<p>「Full Earth」という項目がある。1967年11月、予算がなぜか削られずに残ったNASAの実験用の衛星ATSが、ホームムービーを撮った。南米の上空およそ2万3000マイルから、回る地球を早回しで写した映像だ、と紹介されている。<sup class="fn">1</sup> まるごとの地球を見ることも、ここでは道具の一つだった。</p>
+<p>それから5年後の1972年12月7日、月へ向かうアポロ17号の乗組員が、丸ごと光の当たった地球を撮った。<sup class="fn">2</sup> 今は「ブルー・マーブル」と呼ばれる一枚である。</p>
+<p>地球はひとつで、限りがある。宇宙から見た地球の写真は、1970年に始まったアースデイ（地球の日）のころから、環境を守る運動の目じるしとして使われるようになった。</p>
+<h3>その後の枝分かれ</h3>
+<p>カタログは版を重ね、1971年の『The Last Whole Earth Catalog』（最後のホール・アース・カタログ）で、いったん終わる。その号は150万部売れ、翌年、全米図書賞を受けた。<sup class="fn">3</sup><sup class="fn">6</sup></p>
+<p>終わりの日には、サンフランシスコの科学館に1,500人が集まって「さよならパーティー」が開かれた。ブランドは2万ドルの現金を会場の人たちに渡し、良いことに使ってほしいと言った。何に使うかの話し合いは、夜明けまで続いた。<sup class="fn">6</sup></p>
+<p>そこから、流れはいくつにも分かれていく。</p>
+<p>一つは、環境と暮らしの流れ。1974年からは季刊誌『CoEvolution Quarterly』が出て、生きものと環境、暮らしの技術の話を続けた。同じ年の『Whole Earth Epilog』の最後のページには、「Stay hungry. Stay foolish.」の一行がある。<sup class="fn">9</sup></p>
+<p>もう一つは、コンピュータの流れ。ブランドは1974年の本で、早い時期に「パーソナル・コンピュータ」という言葉を活字にした一人になった。1984年には、コンピュータの腕ききたちを集めた「ハッカーズ・カンファレンス」を開き、同じころ、電話回線でつながる会話の場「WELL」を始めた。今のSNSやネットの掲示板の、ずっと前の形だ。<sup class="fn">6</sup></p>
+<p>Whole Earth の名前の出版は、雑誌に形を変えながら2002年まで続いた。<sup class="fn">4</sup></p>
+<p>カタログの近くにいた人たちの考えが、のちのパソコンとインターネットの文化へどう流れこんだかは、歴史家フレッド・ターナーがくわしく追っている。<sup class="fn">5</sup></p>
+<p>2005年、Appleの創業者スティーブ・ジョブズは、スタンフォード大学の卒業式でこのカタログの話をした。最後の号の裏表紙には、早朝の田舎道の写真と「Stay hungry. Stay foolish.」の言葉があった、と。そして、同じ言葉を卒業生に贈って話を終えた。<sup class="fn">8</sup></p>
+<h3>神々は、誰になったのか</h3>
+<p>そして道具は、本当に人の手もとに来た。調べものも、地図も、録音も、遠くの人と話すことも、今はポケットの中のスマホでできる。</p>
+<p>ただ、その道具をつくり、並べ、値段と順番を決めているのは、ごく少ない大きな会社になった。</p>
+<p>GAFAM（ガーファム）という言葉がある。Google（親会社はAlphabet）、Apple、Facebook（今のMeta）、Amazon、Microsoft。この5つの会社の頭文字だ。</p>
+<p>2026年12月、アメリカを代表する500社の株の値打ち（S&amp;P 500）のうち、この5社だけで約4分の1を占めている。5社の値打ちを足すと、16兆ドルを超える。<sup class="fn">11</sup></p>
+<p>今は、この5つの名前だけでは足りない。AIの計算に使う半導体を作るNvidiaと、電気自動車のTesla。この2社を加えた7社で、S&amp;P 500の値打ちのおよそ3分の1になる。合わせて22兆ドルを超える。<sup class="fn">11</sup></p>
+<p>そこへ、AIを作る会社が加わった。ChatGPTを作るOpenAIは、2026年11月の資金集めで、会社の値打ちを1兆2500億ドルとされた。Claudeを作るAnthropicは、同じ11月19日に株を公開し、公開の値段で、およそ1兆5000億ドルの値打ちがついた。<sup class="fn">22</sup> 64ページの紙の本から、半世紀あまり。道具をつくる会社の大きさは、兆の単位で語られるようになった。</p>
+<p>お金は、人にも集まっている。2025年11月の終わり、世界の億万長者は初めて3,000人を超え、その財産は合わせて18兆3000億ドルになった。世界の富の43.8%を、いちばん豊かな1%の人が持っている。下の半分の人たちが持っているのは、0.52%。いちばん豊かな12人が、40億人を超える下の半分の人たちより多くの富を持っている。<sup class="fn">10</sup> その中には、テクノロジーの会社を作った人が何人もいる。</p>
+<p>「アクセス」「ツール」「ネットワーク」「個人の力」。あの紙面の言葉は、今、巨大な会社の広告の言葉としても聞こえてくる。</p>
+<p>ブランド自身も、1988年からは仲間と会社を作り、石油会社Shellやフォード、国防総省の研究機関DARPAなどに、未来の見通しを示す仕事をしてきた。<sup class="fn">6</sup> 反抗の文化から生まれた人たちが、大きな会社のすぐそばに立つ。それも、この50年の一つの姿だ。</p>
+<figure class="plate two"><img alt="1828年、ジェームズ・ウィルソンの地球儀" src="/prototype/assets/whole-earth-now/wilson-globe.jpg" loading="lazy"><figcaption>James Wilson《Terrestrial Globe》1828年。マホガニー、しっくい、紙、真鍮。アメリカ。The Metropolitan Museum of Art, 69.50 / Public Domain。地球を手もとで回す道具は、200年前からあった。</figcaption></figure>
+<p>神々のようになったのは、私たちだったのか。それとも、遠くにいる誰かだったのか。</p>
+<p class="needle">カタログが道具を選んだ五つの決まりに、「いちばん大きな会社になる」は入っていなかった。</p>
+<h3>あなたなら、どう変えるか</h3>
+<p>1968年のカタログは、読む人に書き直しを頼んだ。紹介を書いた人には10ドルを払い、どう変えるかを尋ねた。道具を選ぶ目を、編集部だけのものにしなかった。</p>
+<p>今の私たちの道具は、こちらに何を変えたいかをあまり尋ねない。選ぶのは向こうで、私たちは受け取るほうに回りがちだ。それでも、選ぶ目まで手放す必要はない。</p>
+<p>今日、手もとの道具をひとつ選んで、あの五つの決まりに当ててみる。役に立っているか。自分で学ぶことにつながっているか。質が高いか、安いか。まだ知らなかったものを見せてくれるか。誰にでも手に入るか。</p>
+<p>当てはまらないところが見つかったら、それが、あなたがこのカタログに書き送る一行になる。道具を選ぶ目を一人ひとりが持っていることは、力が一か所に集まりすぎないための、いちばん手前の支えになる。</p>
+<p>1968年、一人の若者が、64ページの大きな本をガレージで作った。給料も出せず、本屋には断られ、開店のパーティーには新聞が一社も来なかった。それでも、本は人の手から手へ渡っていった。山の上のコミューンへ、町の小さな部屋へ、そして、のちにコンピュータを作る若者たちの本棚へ。</p>
+<p>半世紀たって、あの紙面の言葉は、世界でいちばん大きな会社たちの言葉にもなった。けれど、最初の号のいちばん初めに刷られていた一文は、今も同じだ。私たちは神々のようなもの。だったら、うまくやったほうがいい。</p>
+<p>うまくやる、とはどういうことか。その答えは、いま道具を手にしている、私たち一人ひとりの側にある。</p>
+<p>道具は、手の中にある。<br>選ぶ目も、まだ、手の中にある。</p>
+  <div class="q"><p>今日の問い</p><p>あなたなら、いま使っている道具のカタログに、どんな一行を書き足しますか。</p></div>
+  <div class="bridge"><p class="bk">NEXT ／ 02</p><p class="bt">すべての始まりには、屋根の上の、一つの問いがあった。なぜ私たちは、まだ地球全体の写真を見ていないのか。次の章では、地球が「ひとつ」に見えた日へ。</p><a class="bl" href="/prototype/whole-earth-now.html#chapters" ><span>02 ／ 次の章</span><strong>地球は、いつ「ひとつ」に見えたのか</strong></a></div>
+  <div class="src"><h3>SOURCE DESK／出典（2026年12月閲覧）</h3><ol><li><i>Whole Earth Catalog</i>, Fall 1968（Internet Archive の原本の文字起こし）。<a href="https://archive.org/details/wholeearthcatalo00unse_8">archive.org ↗</a> FUNCTION（五つの決まり）、PURPOSE、章の名前、「Suggesting」「Reviewing」の欄、値段、「Full Earth」の項、フラーの項、ポートラ研究所の住所。</li><li>NASA Image and Video Library, AS17-148-22727, 1972-12-07。<a href="https://images.nasa.gov/details/as17-148-22727">images.nasa.gov ↗</a></li><li>National Book Foundation, <i>The Last Whole Earth Catalog</i>, National Book Awards 1972, Contemporary Affairs。<a href="https://www.nationalbook.org/books/the-last-whole-earth-catalog/">nationalbook.org ↗</a></li><li>Whole Earth Index, Information（1968〜2002年の出版物）。<a href="https://wholeearth.info/information">wholeearth.info ↗</a></li><li>Fred Turner, <i>From Counterculture to Cyberculture</i>, University of Chicago Press, 2006（ISBN 978-0-226-81741-5）。<a href="https://press.uchicago.edu/ucp/books/book/chicago/F/bo3773600.html">press.uchicago.edu ↗</a></li><li>Stewart Brand, “Bio”（本人の年譜、2013年更新）。<a href="https://sb.longnow.org/SB_homepage/Bio.html">sb.longnow.org ↗</a> 生年、学業、陸軍、LSDの研究への参加、居留地での作品、プランクスターズ、トリップス・フェスティバル、結婚、さよならパーティー、150万部、1974年の本、ハッカーズ・カンファレンス、WELL、1988年からの仕事。</li><li>Esalen Institute, “About Esalen”（1962年、マイケル・マーフィーとリチャード・プライスが創設）。<a href="https://www.esalen.org/page/our-story">esalen.org ↗</a></li><li>Steve Jobs, Stanford University Commencement Address, 2005年6月12日。書き起こし：<a href="https://www.rev.com/blog/transcripts/steve-jobs-stanford-commencement-speech-transcript-2005">Rev ↗</a>／<a href="https://jamesclear.com/great-speeches/2005-stanford-commencement-address-by-steve-jobs">James Clear（Stanford の公開原稿の転載） ↗</a>。</li><li><i>Whole Earth Epilog</i>, 1974年（最後のページの「Stay hungry. Stay foolish.」）。<a href="https://archive.org/details/wholeearthepilog00unse">archive.org ↗</a></li><li>Oxfam International, <i>Resisting the Rule of the Rich</i>, 2026年1月19日。億万長者3,000人超・18.3兆ドル（2025年11月末）、上位1%が43.8%・下の半分が0.52%、上位12人と下の半分。<a href="https://www.oxfam.org/en/research/resisting-rule-rich">oxfam.org ↗</a></li><li>The Motley Fool, “Magnificent Seven Stocks: Percentage of S&amp;P 500”（2026年12月7日更新、12月8日の値）。5社の比率と時価総額は表の数字を足した（Apple7.5%・Alphabet5.3%・Microsoft5.2%・Amazon4.2%・Meta2.4%、計24.6%／16.5兆ドル）。7社（Nvidia5.4%・Tesla2.5%を加える）で32.6%、22.1兆ドル。<a href="https://www.fool.com/research/magnificent-seven-sp-500/">fool.com ↗</a></li><li>Fine Arts Museums of San Francisco, Trips Festival のプログラム（1966年1月21〜23日、ロングショアメンズ・ホール。出演者にグレイトフル・デッドの名）。<a href="https://www.famsf.org/artworks/program-for-trips-festival-ken-keasey-merry-pranksters-allen-ginsberg-stewart-brand-grateful-dead-big-brother-the-holding-company-and-many-many-others-january-21-23-longshoremens-hall">famsf.org ↗</a></li><li><i>The Last Whole Earth Catalog</i>, 1971年, 「History」pp.439–441（ブランドの文、1971年5月31日）。<a href="https://archive.org/details/lastwholeearthca00unse">archive.org ↗</a> ネブラスカ上空の思いつき、ウォードの本、L.L.ビーン、レイモンド、名前、一覧と200ドル、ガレージの制作、1,000部、郵便局、デトロイトの新聞。</li><li><i>The Last Whole Earth Catalog</i>, 1971年（Internet Archive の原本）。最初の章のフラーの項、p.82「Land Use」のイアン・マクハーグ『Design with Nature』の紹介とルイス・マンフォードの言葉。<a href="https://archive.org/details/lastwholeearthca00unse">archive.org ↗</a></li><li>Victoria and Albert Museum, <i>Whole earth catalog: access to tools</i>, 1969（O1803256）。高さ370mm・幅278mm（閉じた状態）。1968年の号と同じ判型。<a href="https://collections.vam.ac.uk/item/O1803256/whole-earth-catalog-access-to-periodical/">vam.ac.uk ↗</a></li><li><i>Whole Earth Catalog</i>, Spring 1969（Internet Archive の原本）。ジョン・ホルトの一覧、作り手の名前（Wendell Berry）とベリーの推薦。<a href="https://archive.org/details/wholeearthcatalo00unse_10">archive.org ↗</a></li><li><i>Whole Earth Epilog</i>, 1974年（Internet Archive の原本）。ベイトソン『Steps to an Ecology of Mind』の項。<a href="https://archive.org/details/wholeearthepilog00unse">archive.org ↗</a></li><li>HISTORY.com, “The Human Be-In is held in San Francisco”（This Day in History, 1月14日）。1967年1月14日、ゴールデンゲート・パークのポロ競技場に2万〜3万人、トラックの荷台とアンプ、リアリー・ラム・ダス・ギンズバーグ、「turn on, tune in, drop out」を初めて人前で、グレイトフル・デッドなど。<a href="https://www.history.com/this-day-in-history/january-14/the-human-be-in-san-francisco-1967-summer-of-love">history.com ↗</a></li><li>HISTORY.com, “The Monterey Pop Festival reaches its climax”（This Day in History, 6月18日）。3日間、ヘンドリックス、ジョプリン、ザ・フー、グレイトフル・デッド、ラヴィ・シャンカル、オーティス・レディングが白人の多い聴衆の前に初めて大きく出たこと。<a href="https://www.history.com/this-day-in-history/june-18/the-monterey-pop-festival-reaches-its-climax">history.com ↗</a></li><li><i>The Last Whole Earth Catalog</i>, 1971年（Internet Archive の原本）。p.413『The Psychedelic Review』の紹介（「like its godfather Tim Leary — it is alive and well」）、p.426 ラム・ダス『Be Here Now』の紹介、p.438「Money」（ブランドがお金の出入りを書いたページ）の中のアルパートの言葉（love money）、p.434「Credits」の写真。<a href="https://archive.org/details/lastwholeearthca00unse">archive.org ↗</a></li><li>Weil AT, Zinberg NE, Nelsen JM. Clinical and psychological effects of marihuana in man. <i>Science</i>, 1968年12月13日（PubMed 4880784）。<a href="https://pubmed.ncbi.nlm.nih.gov/4880784/">pubmed ↗</a>／The University of Arizona, “Weil Commits $15M to Name UA Center for Integrative Medicine”（1994年に統合医療のセンターを創設）。<a href="https://news.arizona.edu/news/weil-commits-15m-name-ua-center-integrative-medicine">news.arizona.edu ↗</a></li><li>CNBC, “Anthropic's stock has been a clunker post-IPO. Why that matters for the AI trade”, 2026年11月25日。Anthropicは11月19日にNasdaqで取引開始、公開価格83ドルで完全希薄化ベース約1.5兆ドル。OpenAIは直近の資金集めで1.25兆ドル（CNBC、11月12日の報道）。<a href="https://www.cnbc.com/investingclub/2026/11/25/anthropics-stock-has-been-a-clunker-post-ipo-why-that-matters-for-the-ai-trade.html">cnbc.com ↗</a></li></ol><p class="cap">図版は切り抜き・加筆・文字の重ね書きをしていない。</p></div>
+  <aside class="shelf2" aria-label="本の棚"><p class="k">READING SHELF ／ この章から、本へ</p><ol><li><p class="sn">BOOK 1</p><p class="st">地球の論点　現実的な環境主義者のマニフェスト</p><p class="sa">スチュアート・ブランド／仙名紀 訳</p><p class="sw">1968年の「うまくやったほうがいい」を、2009年に「うまくやらなければならない」と書き直した、ブランド本人の本（原書2009年）。都市、原子力、遺伝子の技術をめぐって、今も意見が分かれる。</p><p class="sp">英治出版、2011年、ISBN 9784862761057</p><a href="https://www.amazon.co.jp/dp/4862761054?tag=holos88-22" target="_blank" rel="sponsored nofollow external">Amazonでこの版を見る（広告） ↗</a></li><li><p class="sn">BOOK 2</p><p class="st">Whole Earth: The Many Lives of Stewart Brand</p><p class="sa">John Markoff</p><p class="sw">カタログを作った人の、長い一生をたどる伝記。</p><p class="sp">Penguin Press、2022年、ISBN 9780735223943</p><a href="https://www.amazon.co.jp/dp/0735223947?tag=holos88-22" target="_blank" rel="sponsored nofollow external">Amazonでこの版を見る（広告） ↗</a></li><li><p class="sn">BOOK 3</p><p class="st">From Counterculture to Cyberculture</p><p class="sa">Fred Turner</p><p class="sw">カタログの言葉が、のちのデジタルの夢へどうつながったかを追う研究書。</p><p class="sp">University of Chicago Press、2006年、ISBN 9780226817415</p><a href="https://www.amazon.co.jp/dp/0226817415?tag=holos88-22" target="_blank" rel="sponsored nofollow external">Amazonでこの版を見る（広告） ↗</a></li></ol><p class="ad">広告 ／ Amazonアソシエイト　Amazonのアソシエイトとして、HOLOS 88は適格販売により収入を得ています。</p></aside><section class="michi2" aria-label="MICHIKUSA"><p class="k">MICHIKUSA ／ 問いから枝分かれする道草</p><div class="mg"><a href="/prototype/articles/kaleidoscope.html"><span>MICHIKUSA ／ 次の好奇心へ</span><b>KALEIDOSCOPE</b><em>ばらばらの欠片は、どうつながる？</em><small>道具を並べた本から、HOLOS 88の読み方へ。</small></a><a href="/prototype/articles/wild-mind.html"><span>MICHIKUSA ／ 次の好奇心へ</span><b>THE WILD MIND</b><em>ありあわせのもので、考えられる？</em><small>道具の目録から、手もとのもので考える力へ。</small></a><a href="/prototype/whole-earth-now.html#chapters"><span>MICHIKUSA ／ 次の好奇心へ</span><b>11 WHO INHERITED THE WORDS?</b><em>個人の道具は、なぜ巨大になった？</em><small>この別冊の11章へ。カタログの言葉の行き先を読む。</small></a></div></section>
+  <nav class="next" aria-label="前後"><a href="/prototype/whole-earth-now.html"><span>別冊の入口へ</span><strong>全20章の目次</strong></a><a href="/prototype/whole-earth-now.html#chapters" ><span>02 ／ 次の章</span><strong>地球は、いつ「ひとつ」に見えたのか</strong></a></nav>
+  </div></article>
+<section class="band english" id="english">
+  <div class="narrow">
+    <h2>The Catalog Before the Internet<span class="j">English edition</span></h2>
+    <p>In the fall of 1968 a large book appeared in the United States: the <i>Whole Earth Catalog</i>, five dollars, with “access to tools” printed on the cover. It sold nothing. It reviewed books and tools and told you where to get them — “an evaluation and access device,” in its own words.</p>
+    <p>Its first page set five rules for listing an item: useful as a tool; relevant to independent education; high quality or low cost; not already common knowledge; easily available by mail. Its purpose began with a line that still startles: “We are as gods and might as well get good at it.”</p>
+    <p>The catalog asked its readers to rewrite it. It paid ten dollars for a better review, and asked in capitals how you would alter this catalog, this section, this review. It even listed the Earth itself: a 1967 time-lapse film from an ATS satellite “whose funds phenomenally had not been cut.”</p>
+    <p>Half a century later the tools did reach our hands. But a very few companies now make them, rank them and price them, often in the catalog’s own vocabulary of access, tools and networks. None of the five rules said “become the biggest.”</p>
+    <p>Today, take one tool you use and hold it up to those five rules. Where it fails is the line you would mail in. Keeping the power to choose our tools in many hands is a small, real practice of a fairer, calmer world.</p>
+  </div>
+</section>
+</main>
+<section class="band"><div class="iri">
+<h3>HOLOSの入口</h3>
+<ul>
+<li>ウェブサイト：<a href="https://holos88.com/" target="_blank" rel="external noopener">holos88.com</a>（記事と WATCH THE NOW）</li>
+<li>毎週届く無料版：<a href="https://holos88.substack.com/subscribe" target="_blank" rel="external noopener">Substack</a></li>
+<li>更新のお知らせ：<a href="https://www.instagram.com/holos88_hachico/" target="_blank" rel="external noopener">Instagram @holos88_hachico</a>・<a href="https://www.threads.com/@holos88_hachico" target="_blank" rel="external noopener">Threads</a>・<a href="https://x.com/88Holos" target="_blank" rel="external noopener">X @88Holos</a></li>
+<li>ほかの入口をまとめたページ：<a href="https://lit.link/holos_8channel" target="_blank" rel="external noopener">lit.link</a></li>
+</ul></div></section>
+<footer class="band"><div class="credit"><p>音：NASA / University of Iowa「Chorus Waves」（ヴァン・アレン探査機の EMFISIS が、地球のまわりで記録した電波「コーラス」を音にしたもの）。<a href="https://www.nasa.gov/missions/mms/nasa-listens-in-as-electrons-whistle-while-they-work/" target="_blank" rel="external noopener">nasa.gov ↗</a> 10秒の録音を、速さを3分の2と2分の1に落として二つ重ね、長い響きでにじませて、くり返し流している。</p><p>WRITTEN BY ECHO ／ HOLOS 88 別冊</p></div></footer>
+<button type="button" class="bgm" id="bgm" aria-pressed="false" title="音：NASA/University of Iowa「Chorus Waves」"><span class="dot" aria-hidden="true"></span><span><span id="bgm-l">宇宙の電波の音を聴く</span><small>NASAの衛星がとらえた電波</small></span></button>
+<script>
+(()=>{const B=document.getElementById('bgm'),L=document.getElementById('bgm-l'),PK={hidden:true,querySelectorAll:()=>[]};let ctx,out,bus,hiss,cho,on=false,srcs=[],mode='c';
+function seamless(b,sec){const sr=b.sampleRate,x=Math.floor(sr*sec),n=b.length-x,o=ctx.createBuffer(b.numberOfChannels,n,sr);
+ for(let c=0;c<b.numberOfChannels;c++){const i=b.getChannelData(c),d=o.getChannelData(c);for(let k=0;k<n;k++)d[k]=i[k];
+  for(let k=0;k<x;k++){const t=k/x;d[k]=i[k]*Math.sqrt(t)+i[n+k]*Math.sqrt(1-t)}}return o}
+async function load(u,sec){const r=await fetch(u);return seamless(await ctx.decodeAudioData(await r.arrayBuffer()),sec)}
+function smear(){const d1=ctx.createDelay(2),d2=ctx.createDelay(2),f1=ctx.createGain(),f2=ctx.createGain(),lp=ctx.createBiquadFilter(),o=ctx.createGain();
+ d1.delayTime.value=.83;d2.delayTime.value=1.37;f1.gain.value=.4;f2.gain.value=.3;lp.type='lowpass';lp.frequency.value=3200;o.gain.value=.5;
+ d1.connect(f1);f1.connect(lp);lp.connect(d1);lp.connect(d2);d2.connect(f2);f2.connect(d1);d1.connect(o);d2.connect(o);return {in:d1,out:o}}
+function play(buf,rate,gain,off,dest){const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;s.playbackRate.value=rate;const g=ctx.createGain();g.gain.value=gain;s.connect(g);g.connect(dest);s.start(0,off%buf.duration);srcs.push(s);return g}
+async function build(){
+ if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();out=ctx.createGain();out.gain.value=0;const lim=ctx.createDynamicsCompressor();lim.threshold.value=-26;lim.knee.value=10;lim.ratio.value=8;lim.attack.value=.03;lim.release.value=1.5;out.connect(lim);lim.connect(ctx.destination);
+  cho=await load('https://www.nasa.gov/wp-content/uploads/2017/07/chorus.mp3',1);}
+ await ctx.resume();
+ bus=ctx.createGain();bus.connect(out);
+ const hs=ctx.createBiquadFilter();hs.type='highshelf';hs.frequency.value=2500;hs.gain.value=5;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=9000;hs.connect(lp);lp.connect(bus);
+ if(mode!=='c'){play(hiss,1.22,.45,0,hs);play(hiss,1.22,.45,1.27,hs)}
+ if(mode!=='a'){const sm=smear();sm.out.connect(bus);const dry=ctx.createGain();dry.gain.value=mode==='b'?.25:.38;const air=ctx.createBiquadFilter();air.type='highshelf';air.frequency.value=2000;air.gain.value=0;air.connect(bus);dry.disconnect();dry.connect(air);
+  const g=mode==='b'?.10:.26;[[.66,0],[.5,4.1]].forEach(([r,o])=>{const x=play(cho,r,g,o,sm.in);x.connect(dry)});}
+ const t=ctx.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(.45,t+6);}
+function halt(fade){const t=ctx.currentTime,old=srcs,ob=bus;srcs=[];if(fade){out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(0,t+1.5)}
+ setTimeout(()=>{old.forEach(s=>{try{s.stop()}catch(e){}});try{ob&&ob.disconnect()}catch(e){}},fade?1600:0)}
+const BI=null,LI=document.getElementById('bgm-in-l');if(BI)BI.addEventListener('click',()=>B.click());const sync=()=>{if(BI){BI.setAttribute('aria-pressed',on);LI.textContent=on?'音を止める':'音を聴く'}};
+B.addEventListener('click',async()=>{on=!on;B.setAttribute('aria-pressed',on);L.textContent=on?'音を止める':'宇宙の電波の音を聴く';sync();PK.hidden=!on;try{on?await build():halt(true)}catch(e){on=false;B.setAttribute('aria-pressed',false);sync();L.textContent='音を読みこめませんでした'}});
+PK.querySelectorAll('button').forEach(b=>b.addEventListener('click',async()=>{mode=b.dataset.m;PK.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(on){halt(false);out.gain.setValueAtTime(0,ctx.currentTime);await build()}}));
+})();
+</script>
+</body></html>
