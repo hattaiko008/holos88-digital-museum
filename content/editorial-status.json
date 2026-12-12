@@ -2039,6 +2039,102 @@
       },
       "note": "公開の準備（ECHO 2026-12-07「掲載準備して」）。公開は GO のあと。",
       "updated": "2026-12-15T09:04:00+09:00"
+    },
+    {
+      "file": "pages/watch-the-now-2026-12-13.html",
+      "title": "WATCH THE NOW 12月13日号 — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-13「公開GO」）。ISSUE 003。高市内閣の一年・定数削減・G20・物価高・財源。",
+      "updated": "2026-12-13T09:00:00+09:00"
+    },
+    {
+      "file": "pages/watch-the-now-2026-12-13-subscriber.html",
+      "title": "さらに深くWATCH｜WATCH THE NOW 12月13日号 — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-13「公開GO」）。今週号の「さらに深くWATCH」を見本として公開。",
+      "updated": "2026-12-13T08:00:00+09:00"
+    },
+    {
+      "file": "pages/watch-the-now-2026-12-13-subscriber-01.html",
+      "title": "さらに深くWATCH 01｜誰の声を、先に聞く政府か — WATCH THE NOW 12月13日号",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-13「公開GO」）。今週号の「さらに深くWATCH」を見本として公開。",
+      "updated": "2026-12-13T08:00:00+09:00"
+    },
+    {
+      "file": "pages/watch-the-now-2026-12-13-subscriber-02.html",
+      "title": "さらに深くWATCH 02｜説明しない首相 — WATCH THE NOW 12月13日号",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-13「公開GO」）。今週号の「さらに深くWATCH」を見本として公開。",
+      "updated": "2026-12-13T08:00:00+09:00"
+    },
+    {
+      "file": "pages/watch-the-now-2026-12-13-subscriber-03.html",
+      "title": "さらに深くWATCH 03｜会えない、ではない。相手にされていない — WATCH THE NOW 12月13日号",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-13「公開GO」）。今週号の「さらに深くWATCH」を見本として公開。",
+      "updated": "2026-12-13T08:00:00+09:00"
+    },
+    {
+      "file": "pages/watch-the-now-2026-12-13-subscriber-04.html",
+      "title": "さらに深くWATCH 04｜伝えないことの罪 — WATCH THE NOW 12月13日号",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-13「公開GO」）。今週号の「さらに深くWATCH」を見本として公開。",
+      "updated": "2026-12-13T08:00:00+09:00"
     }
   ]
 }

@@ -1746,5 +1746,71 @@
       "別冊",
       "HOLOS 88"
     ]
+  },
+  "pages/watch-the-now-2026-12-13.html": {
+    "worlds": [
+      "human"
+    ],
+    "fields": [
+      "culture"
+    ],
+    "tags": [
+      "HOLOS 88"
+    ]
+  },
+  "pages/watch-the-now-2026-12-13-subscriber.html": {
+    "worlds": [
+      "human"
+    ],
+    "fields": [
+      "culture"
+    ],
+    "tags": [
+      "HOLOS 88"
+    ]
+  },
+  "pages/watch-the-now-2026-12-13-subscriber-01.html": {
+    "worlds": [
+      "human"
+    ],
+    "fields": [
+      "culture"
+    ],
+    "tags": [
+      "HOLOS 88"
+    ]
+  },
+  "pages/watch-the-now-2026-12-13-subscriber-02.html": {
+    "worlds": [
+      "human"
+    ],
+    "fields": [
+      "culture"
+    ],
+    "tags": [
+      "HOLOS 88"
+    ]
+  },
+  "pages/watch-the-now-2026-12-13-subscriber-03.html": {
+    "worlds": [
+      "human"
+    ],
+    "fields": [
+      "culture"
+    ],
+    "tags": [
+      "HOLOS 88"
+    ]
+  },
+  "pages/watch-the-now-2026-12-13-subscriber-04.html": {
+    "worlds": [
+      "human"
+    ],
+    "fields": [
+      "culture"
+    ],
+    "tags": [
+      "HOLOS 88"
+    ]
   }
 }
