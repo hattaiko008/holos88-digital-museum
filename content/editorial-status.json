@@ -2023,6 +2023,22 @@
       },
       "note": "公開の準備（ECHO 2026-12-07「掲載準備して」）。公開は GO のあと。",
       "updated": "2026-12-15T09:03:00+09:00"
+    },
+    {
+      "file": "pages/whole-earth-now-05.html",
+      "title": "別冊 WHOLE EARTH, NOW? 05　理想郷の台所を、誰が支えたのか — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開の準備（ECHO 2026-12-07「掲載準備して」）。公開は GO のあと。",
+      "updated": "2026-12-15T09:04:00+09:00"
     }
   ]
 }
