@@ -2167,6 +2167,22 @@
       },
       "note": "公開の準備（12/15 公開予定、ECHO の GO のあと）。",
       "updated": "2026-12-16T09:05:00+09:00"
+    },
+    {
+      "file": "pages/whole-earth-now-08.html",
+      "title": "別冊 WHOLE EARTH, NOW? 08　「道具へのアクセス」は、誰に開かれていたのか — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開の準備（12/16 公開予定、ECHO の GO のあと）。",
+      "updated": "2026-12-17T09:05:00+09:00"
     }
   ]
 }
