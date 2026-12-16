@@ -2183,6 +2183,22 @@
       },
       "note": "公開の準備（12/16 公開予定、ECHO の GO のあと）。",
       "updated": "2026-12-17T09:05:00+09:00"
+    },
+    {
+      "file": "pages/whole-earth-now-09.html",
+      "title": "別冊 WHOLE EARTH, NOW? 09　適正技術は、誰にとって「ちょうどいい」のか — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開の準備（12/17 公開予定、ECHO の GO のあと）。",
+      "updated": "2026-12-18T09:05:00+09:00"
     }
   ]
 }
