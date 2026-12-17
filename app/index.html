@@ -176,6 +176,8 @@ nav.top a.l{font:700 14px/1 var(--g);text-decoration:none}
 .plan .yen{margin:12px 0 0;font:500 14px/1.3 var(--g)}
 .plan .yen b{font:400 clamp(30px,2.8vw,38px)/1 var(--b);letter-spacing:.01em;margin-right:2px}
 .plan .yen small{font-size:12px}
+.plan li.sub{list-style:none;position:relative;margin:0 0 2px 1.1em;font-size:15px;line-height:1.7}
+.plan li.sub::before{content:'';position:absolute;left:-1em;top:.8em;width:.55em;border-top:1px solid currentColor}
 .plan .free{font:800 13px/1 var(--h);display:inline-block;margin-top:10px;background:#15213f;color:var(--sun);padding:5px 8px}
 .plan .pbtn{justify-self:start;margin-top:6px;font:700 14px/1 var(--g);color:var(--cream);background:var(--ink);padding:12px 18px;text-decoration:none;border-radius:999px}
 .plan .pbtn:hover{background:var(--night)}
@@ -183,6 +185,11 @@ nav.top a.l{font:700 14px/1 var(--g);text-decoration:none}
 .plan li{margin:0 0 4px;font-size:16px;line-height:1.8}
 .plans .join{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:18px}
 .plans .join p{margin:0;font:700 14.5px/1.7 var(--g);max-width:28em}
+.plans .join{display:block}
+.plans .join p+p{margin-top:10px}
+.plans .join .yu{display:flex;flex-wrap:wrap;gap:4px 28px;font:500 14px/1.4 var(--g)}
+.plans .join .yu b{font:400 clamp(26px,2.4vw,32px)/1 var(--b);margin:0 2px}
+.plans .join .nt{font:500 13.5px/1.8 var(--g)}
 .key{margin-top:34px;padding:20px 22px;background:#15213f;color:var(--cream);font-size:15.5px}
 
 .faq{padding:clamp(72px,9vw,120px) 0}
@@ -392,7 +399,7 @@ nav.top a.l{font:700 14px/1 var(--g);text-decoration:none}
     <h2 class="rv">3つのプラン</h2>
     <p class="lead rv">暮らしの暦も星の記録も、今日の暦と毎日の記録はずっと無料です。<br>夜のメッセージや、前の月までの星図・年輪のふりかえりは月読プランから。ダウンロードはいりません。holos88.com のページをひらけば、そのまま使えます。月の満ち欠けにあわせてもう少し深く読みたい人には月読。毎月、自分のための便りを受けとりたい人には玉章。申し込みは PayPal から（準備中）。</p>
     <div id="plansList"></div>
-    <div class="join rv"><p>大切な方をご招待いただくと、お二人ともご優待価格でお使いいただけます。<br>ご継続中は、ずっとこの価格のままです。一度ご解約のうえ、あらためてご加入いただく場合は、通常の価格となります。</p></div>
+    <div class="join rv"><p><span class="ib">大切な方をご招待いただくと、</span><span class="ib">お二人とも</span><span class="ib">ご優待価格でお使いいただけます。</span></p><p class="yu"><span class="ib">月読　月額 <b>666</b>円（税込）</span><span class="ib">玉章　月額 <b>2,222</b>円（税込）</span></p><p class="nt"><span class="ib">ご継続中は、</span><span class="ib">ずっとこの価格のままです。</span><br><span class="ib">一度ご解約のうえ、</span><span class="ib">あらためてご加入いただく場合は、</span><span class="ib">通常の価格となります。</span></p></div>
     
   </div>
 </div>
@@ -464,8 +471,8 @@ $('#starMeta').innerHTML=li([
 const PL=[
  ['朔','SAKU',1,'<p class="yen"><b>0</b>円</p>',['今日の暦と、毎日かわる絵','毎日の記録','予定のカレンダー']],
  ['月読','TSUKUYOMI',0,'<p class="yen">月額 <b>888</b>円<small>（税込）</small></p>',['朔のすべてと、POOR HOLOS ALMANAC の深読み','夜9時のメッセージと、今日のしるし','前の月までの星図と年輪のふりかえり、からだのカルテ','新月ごとの「今月の提言」と、あなたの今月の読み','「気になっていること」への読み']],
- ['玉章','TAMAZUSA',0,'<p class="yen">月額 <b>3,333</b>円<small>（税込）</small></p>',['月読のすべてと、WATCH THE NOW の有料版','毎月、8つの柱の便り。表紙はあなたの今月の星図、hachico の手紙、1か月のふりかえり、来月の養生と星まわり ほか','月に1度、メンバーの集まり（オンライン・準備中）']]];
-$('#plansList').innerHTML=PL.map(p=>`<div class="plan rv"><div><div class="kan">${esc(p[0])}</div><div class="ro">${esc(p[1])}</div>${p[2]?'<span class="free">FREE</span>':''}${p[3]}</div><ul>${p[4].map(x=>`<li${x.includes('のすべて')?' class="inh"':''}>${esc(x)}</li>`).join('')}</ul><a class="pbtn" href="${p[2]?'open/':'#plans'}">${p[2]?'無料でひらく':esc(p[0])+'に申し込む（PayPal・準備中）'}</a></div>`).join('');
+ ['玉章','TAMAZUSA',0,'<p class="yen">月額 <b>3,333</b>円<small>（税込）</small></p>',['月読のすべてと、WATCH THE NOW の有料版','毎月、あなたへの便り。8つの柱でお届けします','>表紙は、あなたの今月の星図','>hachico からの手紙','>送っていただいた記録の控えをもとにした、1か月のふりかえり','>東洋の見方で読む、来月の養生','>来月の星まわり','>「気になっていること」へのひとこと','>暦のカード','>はじめの月だけ、星霊図の成分表','月に1度、メンバーの集まり（オンライン・準備中）']]];
+$('#plansList').innerHTML=PL.map(p=>`<div class="plan rv"><div><div class="kan">${esc(p[0])}</div><div class="ro">${esc(p[1])}</div>${p[2]?'<span class="free">FREE</span>':''}${p[3]}</div><ul>${p[4].map(x=>x[0]==='>'?`<li class="sub">${esc(x.slice(1))}</li>`:`<li${x.includes('のすべて')?' class="inh"':''}>${esc(x)}</li>`).join('')}</ul><a class="pbtn" href="${p[2]?'open/':'#plans'}">${p[2]?'無料でひらく':esc(p[0])+'に申し込む（PayPal・準備中）'}</a></div>`).join('');
 
 const F=[
  ['どんなことに役立ちますか','朝ひらいて今日の暦と絵を見るだけでも、季節に目が向いて、1日の始まりに少し立ちどまれます。毎日の記録を残しておくと、眠りや食事、忙しさと体調のつながりなど、ふだんは気づきにくい自分の傾向が見えてきます。病院で体調を伝えるときの手がかりにもなります。'],
