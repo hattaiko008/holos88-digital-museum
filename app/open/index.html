@@ -20,8 +20,9 @@ iframe.on{display:block}
 </head>
 <body>
 <script>
-// 冬至の朝（2026-12-22 5:50 JST）より前は、お知らせだけ出す（?preview=1 で中を確かめられる）
-if(Date.now()<Date.UTC(2026,11,21,20,50)&&!/[?&]preview=1/.test(location.search)){document.write('<p style="margin:auto;padding:40px 24px;text-align:center;line-height:2;font-size:17px">暦のアプリは、<br>12月22日 冬至の朝にひらきます。<br><a href="../" style="color:inherit">アプリの紹介へ →</a></p><style>nav,main{display:none}</style>');}
+// 冬至の朝（2026-12-22 5:50 JST）より前は、お知らせだけ出す（確かめ用の合言葉のときだけ中をひらく）
+function HK(){return location.search.slice(1).split('&').some(function(p){var h=0x811c9dc5,b=new TextEncoder().encode(p);for(var i=0;i<b.length;i++){h^=b[i];h=Math.imul(h,0x01000193)>>>0}return h===0x2c385f0c})}
+if(Date.now()<Date.UTC(2026,11,21,20,50)&&!HK()){document.write('<p style="margin:auto;padding:40px 24px;text-align:center;line-height:2;font-size:17px">暦のアプリは、<br>12月22日 冬至の朝にひらきます。<br><a href="../" style="color:inherit">アプリの紹介へ →</a></p><style>nav,main{display:none}</style>');}
 </script>
 <nav role="tablist" aria-label="アプリの切りかえ">
   <button role="tab" id="t-life" aria-controls="f-life" aria-selected="true" data-app="life">暮らしの暦</button>
