@@ -1880,5 +1880,22 @@
       "別冊",
       "HOLOS 88"
     ]
+  },
+  "pages/whole-earth-now-10.html": {
+    "worlds": [
+      "earth",
+      "human",
+      "time"
+    ],
+    "fields": [
+      "technology",
+      "history",
+      "culture"
+    ],
+    "tags": [
+      "Whole Earth Catalog",
+      "別冊",
+      "HOLOS 88"
+    ]
   }
 }
