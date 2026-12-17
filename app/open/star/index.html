@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>HOLOS 星の記録</title>
+<style>
+/* HOLOS star-01: one question a day, one star placed. Paper by day, ink-green sky by night.
+   Animations use transform/opacity only; paused when hidden; stopped under reduced motion. */
+:root{
+  --serif:Didot,"Bodoni 72","Bodoni Moda","Times New Roman",serif;
+  --jp:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --ease:cubic-bezier(.22,.68,.18,1);
+  --fire:#b4532a;--air:#4f73a3;--water:#2d7470;--earth:#a27a2a;
+  --bg:#ffffff;--bg2:#f2f2f2;--ink:#151817;--soft:#5b5f5d;--line:rgba(21,24,23,.18);
+  --card:rgba(255,255,255,.92);--star:#151817;--glow:rgba(185,138,53,.0);--accent:#72293e;--btn:#151817;--btnink:#ffffff;
+}
+body.night{
+  --bg:#0f1a17;--bg2:#16251f;--ink:#efe8d6;--soft:#b4b09f;--line:rgba(239,232,214,.2);
+  --card:rgba(22,37,31,.72);--star:#f3dfa6;--accent:#e2b866;--btn:#e2c27a;--btnink:#14201c;
+  --fire:#ef8a5c;--air:#8fb1e0;--water:#6cc3b8;--earth:#e6c063;
+}
+*{box-sizing:border-box}
+
+/* evening: pale blue-grey (17:00-5:00), the colour moves slowly */
+body.dusk{--bg:#e4e9ef;--card:rgba(255,255,255,.74);--line:rgba(21,30,40,.18)}
+body.black{--bg:#08090b;--ink:#eee8da;--soft:#a9a597;--line:rgba(238,232,218,.18);--card:rgba(20,22,26,.78);--accent:#e2b866;--btn:#e2c27a;--btnink:#0b0c0e;--fire:#ef8a5c;--air:#8fb1e0;--water:#6cc3b8;--earth:#e6c063}
+body.black .dust-far{background-image:radial-gradient(circle,rgba(238,232,218,.6) 0 .8px,transparent 1.4px),radial-gradient(circle,rgba(230,192,99,.6) 0 .8px,transparent 1.4px)}
+body.black .dust-near{background-image:radial-gradient(circle,rgba(243,223,166,.95) 0 1.2px,rgba(243,223,166,.22) 2.3px,transparent 3px),radial-gradient(circle,rgba(238,232,218,.6) 0 1px,transparent 1.7px)}
+body.black .sky .moon{opacity:.7}
+.head-r{display:flex;align-items:center;gap:8px}
+.month-msg{margin:10px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);font-size:14.5px}
+.month-msg b{display:block;font-weight:400;font-size:12.5px;letter-spacing:.1em;color:var(--accent);margin-bottom:2px}
+.wx{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.wx h2{font:400 16px/1.5 var(--jp);margin:0 0 6px}
+.wx .chips{display:flex;flex-wrap:wrap;gap:6px}
+.wx .chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:2px 16px;font-size:14px}
+.wx .chips button[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.wx .row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;font-size:14px}
+.wx input{width:5em;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);font:16px var(--jp);padding:2px}
+.wx select{font:14px var(--jp);border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:4px}
+.wx .auto{font-size:12px;color:var(--soft);margin:6px 0 0}
+
+
+/* tarot fan: seven face-down cards, choose one */
+.fan{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:18px 14px 20px;text-align:center}
+.fan p{margin:0 0 4px;font-size:14px;color:var(--soft)}
+.fan h3{font:400 19px/1.4 var(--jp);margin:0 0 10px}
+.fan .row{position:relative;height:190px;margin:6px auto 0;max-width:340px}
+.fan .row button{position:absolute;left:50%;bottom:46px;width:62px;height:108px;margin-left:-31px;border-radius:7px;border:1px solid rgba(226,184,102,.8);background:linear-gradient(160deg,#22362d,#101b17);box-shadow:0 6px 14px rgba(0,0,0,.18);transform-origin:50% 300%;cursor:pointer;padding:0;transition:transform .35s var(--ease);animation:deal .6s var(--ease) both}
+.fan .row button::after{content:"H";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:italic 20px var(--serif);color:rgba(226,184,102,.75)}
+.fan .row button:hover,.fan .row button:focus-visible{z-index:2}
+@keyframes deal{from{transform:rotate(0) translateY(20px);opacity:0}}
+.sign-front.reveal{animation:reveal .9s var(--ease) both}
+@keyframes reveal{from{transform:perspective(900px) rotateY(80deg);opacity:0}to{transform:none;opacity:1}}
+/* night message + self word */
+.reading .tag{font:italic 13px var(--serif);letter-spacing:.14em}
+.reading .tmr{border-top:1px solid rgba(239,232,214,.18);padding-top:12px;margin-top:12px}
+.reading .tmr b{display:block;font-weight:400;font-size:12.5px;letter-spacing:.1em;color:#e2b866;margin-bottom:2px}
+.aff{margin-top:14px;border-top:1px solid rgba(239,232,214,.18);padding-top:12px}
+.aff label{display:block;font-size:13px;color:#e2b866;letter-spacing:.08em;margin-bottom:6px}
+.aff .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.aff .chips button{border:1px solid rgba(239,232,214,.3);background:transparent;color:#efe8d6;border-radius:999px;min-height:34px;padding:2px 12px;font-size:13px}
+.aff input{width:100%;border:0;border-bottom:1px solid rgba(239,232,214,.5);background:transparent;color:#efe8d6;font:16px/1.7 var(--jp);padding:4px 2px}
+.aff input::placeholder{color:rgba(239,232,214,.45)}
+.aff .ct{display:flex;align-items:baseline;gap:8px;margin-top:10px;font:italic 18px var(--serif)}
+.aff .ct input{flex:1;font:italic 18px var(--serif)}
+.aff .save{margin-top:12px;border:0;border-radius:999px;background:#e2c27a;color:#14201c;min-height:42px;padding:2px 20px;font-size:14px}
+.aff .kept{font-size:15px;color:#efe8d6;margin:0}
+.aff .kept em{font:italic 18px var(--serif);display:block;margin-top:4px}
+.aff .cnt{font-size:12px;color:#b4b09f;margin:6px 0 0}
+/* simple two-ring chart */
+.wheel{display:block;width:100%;max-width:260px;margin:4px auto 6px}
+.wheel text{font-family:"Segoe UI Symbol","Apple Symbols",var(--serif)}
+.wheel-key{font-size:12px;color:var(--soft);text-align:center;margin:0 0 12px}
+
+.skies button{padding:8px 8px 10px!important;align-items:stretch!important;min-width:0;overflow:hidden}
+.skies .pl{display:block;width:100%;height:auto;aspect-ratio:9/4;object-fit:cover;border-radius:10px;filter:grayscale(.15);transition:filter .3s,opacity .3s;opacity:.9}
+.skies button[aria-pressed=true] .pl{filter:none;opacity:1}
+.skies .lab{display:flex;align-items:baseline;gap:8px;justify-content:center;margin-top:6px}
+@media(max-width:460px){.skies button{flex-direction:column!important;min-height:0!important;gap:0!important}}
+.plate-src{font-size:11px;color:var(--soft);margin:6px 0 0}
+.fortune{margin-top:16px;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:20px}
+.fortune h3{font:400 20px/1.4 var(--jp);margin:0 0 2px}
+.fortune .en{font:italic 12px var(--serif);letter-spacing:.12em;color:var(--soft);margin:0 0 12px}
+.fortune dl{margin:0;display:grid;gap:12px}
+.fortune dt{font-size:12.5px;color:var(--soft);letter-spacing:.08em}
+.fortune dd{margin:2px 0 0;font-size:15.5px}
+.fortune dd b{font:400 26px var(--serif);margin-right:8px;vertical-align:-2px}
+.fortune .fine{font-size:11px;color:var(--soft);border-top:1px solid var(--line);padding-top:8px;margin:14px 0 0}
+.fortune button{border:1px solid var(--line);background:transparent;border-radius:999px;min-height:40px;padding:2px 16px;font-size:14px;margin-top:10px}
+
+/* I Ching: six lines rise from the bottom, then the hexagram's words */
+.iching{margin-top:14px}
+.iching .ask{width:100%;border:1px solid var(--line);background:transparent;border-radius:22px;min-height:64px;padding:10px 14px;font-size:14px;color:var(--soft);line-height:1.6}.iching .ask b{display:block;font-weight:400;font-size:18px;color:var(--ink);letter-spacing:.08em}
+.iching .ask small{display:block;font:italic 11px var(--serif);letter-spacing:.12em;color:var(--soft)}
+.ic{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:start;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:20px}
+.yao{display:flex;flex-direction:column-reverse;gap:9px;padding-top:6px}
+.yao i{display:flex;gap:12px;height:11px;opacity:0;transform:translate3d(0,8px,0);animation:yao .5s var(--ease) forwards}
+.yao i b{flex:1;background:var(--ink);border-radius:2px}
+.yao i.yin b{flex:1}
+.ic .sym{font:400 34px/1 var(--jp);color:var(--soft)}
+.ic h3{font:400 24px/1.35 var(--jp);margin:4px 0 0}
+.ic .rd{font-size:13px;color:var(--soft);letter-spacing:.12em;margin:0 0 10px}
+.ic .msg{margin:0 0 10px;font-size:15px}
+.ic .act{margin:0;font-size:14px;color:var(--soft)}.ic .act b{font-weight:400;color:var(--ink)}
+.ic .words{opacity:0;animation:icIn .8s var(--ease) forwards}
+.ic .src{grid-column:1/-1;font-size:11px;color:var(--soft);border-top:1px solid var(--line);padding-top:8px;margin:0}
+@keyframes yao{to{opacity:1;transform:none}}
+@keyframes icIn{to{opacity:1}}
+
+@media(max-width:460px){.skies{grid-template-columns:repeat(2,minmax(0,1fr))!important}.skies small{display:none}}
+.skies span{white-space:nowrap}
+.mode{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;font:16px/1 var(--serif);display:inline-flex;align-items:center;justify-content:center;padding:0;color:var(--ink)}
+.elk{font:400 26px/1 var(--jp)}
+
+/* ground proposals (A old star-atlas paper / B indigo before dawn / C pale ink). Black stays a choice. */
+body.t-atlas{--bg:#e4d9bf;--ink:#2a2620;--soft:#5d5547;--line:rgba(42,38,32,.24);--card:rgba(238,230,210,.66);--accent:#7a2e2a;--btn:#3a342b;--btnink:#efe6d0;
+ background:radial-gradient(ellipse 60% 40% at 18% 12%,rgba(150,110,55,.13),transparent 70%),radial-gradient(ellipse 50% 45% at 85% 72%,rgba(125,90,40,.15),transparent 70%),radial-gradient(circle at 62% 28%,rgba(160,120,60,.08),transparent 22%),radial-gradient(circle at 30% 80%,rgba(140,100,45,.09),transparent 18%),radial-gradient(ellipse 120% 100% at 50% 45%,transparent 55%,rgba(95,68,32,.26) 100%),#e4d9bf fixed}
+body.t-atlas .dust-far,body.t-atlas .dust-near{opacity:.55}
+body.t-indigo{--bg:#121d38;--ink:#ece6d4;--soft:#aab1c4;--line:rgba(236,230,212,.18);--card:rgba(26,40,78,.7);--accent:#e2b866;--btn:#e2c27a;--btnink:#0f1830;--fire:#f09a6c;--air:#9dbbeb;--water:#74cfc2;--earth:#ecc86c;
+ background:linear-gradient(180deg,#1a2a55 0%,#121d38 45%,#0c1428 100%) fixed}
+body.t-usuzumi{--bg:#4e5854;--ink:#f1f2ec;--soft:#c8cec8;--line:rgba(241,242,236,.22);--card:rgba(64,74,70,.72);--accent:#e8cc8e;--btn:#e8cc8e;--btnink:#2e3532;--fire:#f2a47c;--air:#a9c3e8;--water:#86d2c6;--earth:#ecd08a;
+ background:linear-gradient(180deg,#5a6560 0%,#4e5854 50%,#434c48 100%) fixed}
+.grounds{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.bgbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 10px 4px 6px;min-height:36px;font-size:12px}
+.bgbtn i{width:18px;height:18px;border-radius:50%;border:1px solid var(--soft);background:linear-gradient(90deg,#ffffff 50%,#08090b 50%)}
+.bgbtn[data-bg=black] i{background:linear-gradient(90deg,#08090b 50%,#ffffff 50%)}
+/* today's sign: a card turned over once a day */
+.sign{margin-top:16px;perspective:1200px}
+.sign-inner{position:relative;display:grid;transition:transform 1.1s var(--ease);transform-style:preserve-3d}
+.sign.open .sign-inner{transform:rotateY(180deg)}
+.sign-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;border:1px solid var(--line);overflow:hidden}
+.sign-back{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:260px;background:radial-gradient(circle at 50% 42%,#22362d,#101b17 70%);color:#efe8d6;cursor:pointer;width:100%;font:inherit;padding:24px}
+body.black .sign-back{background:radial-gradient(circle at 50% 42%,#1d2128,#08090b 70%)}
+.sign-back svg{width:120px;height:120px}
+.sign-back .rot{transform-box:fill-box;transform-origin:center;animation:spin 60s linear infinite}
+.sign-back b{font-weight:400;font-size:17px;letter-spacing:.14em}
+.sign-back small{font:italic 12px var(--serif);letter-spacing:.14em;color:#e2b866}
+.sign-front{transform:rotateY(180deg);background:var(--card);padding:20px 20px 18px}
+.sign-front .season{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font-size:13.5px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:10px;margin:0 0 14px}.sign-front .season span:first-child{white-space:nowrap}.sign-front .season span:last-child{flex-basis:100%}
+.sign-front .season b{font:400 20px var(--jp);color:var(--ink);white-space:nowrap}
+.sign-body{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:start}
+.sign-art{width:110px;aspect-ratio:1/2;border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--ec) 18%,transparent),transparent 70%);color:var(--ec);overflow:hidden}
+.sign-art img{width:100%;height:100%;object-fit:cover;display:block}
+.sign-art{position:relative}.sign-art svg{width:100px;height:100px}.sign-art::after{content:"";position:absolute;inset:5px;border:1px solid var(--line);border-radius:8px;pointer-events:none}
+.sign-name{font:400 26px/1.3 var(--jp);margin:0}
+.sign-el{font:italic 12px var(--serif);letter-spacing:.12em;color:var(--ec);margin:2px 0 10px}
+.sign-msg{margin:0 0 10px;font-size:15px}
+.sign-act{margin:0;font-size:14px;color:var(--soft)}
+.sign-act b{font-weight:400;color:var(--ink)}
+.sign-credit{font-size:11px;line-height:1.6;color:var(--soft);margin:14px 0 0;border-top:1px solid var(--line);padding-top:8px}
+@media(max-width:380px){.sign-body{grid-template-columns:88px 1fr}.sign-art{width:88px}}
+[hidden]{display:none!important}
+h1,h2,h3,.caption,.done p{text-wrap:balance;word-break:auto-phrase}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.85 var(--jp);transition:background-color 1.2s var(--ease),color 1.2s var(--ease);overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* background: drifting star dust (two composited layers) */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sky i{position:absolute;left:0;right:0;top:-520px;height:calc(100% + 1040px);will-change:transform}
+.dust-far{background-image:radial-gradient(circle,var(--line) 0 .8px,transparent 1.4px),radial-gradient(circle,rgba(162,122,42,.45) 0 .8px,transparent 1.4px);background-size:97px 130px,223px 260px;background-position:13px 21px,140px 40px;animation:drift 180s linear infinite}
+.dust-near{background-image:radial-gradient(circle,rgba(162,122,42,.6) 0 1.1px,transparent 1.9px),radial-gradient(circle,var(--line) 0 1px,transparent 1.7px);background-size:181px 260px,263px 520px;background-position:40px 70px,190px 300px;animation:drift 100s linear infinite}
+body.night .dust-far{background-image:radial-gradient(circle,rgba(239,232,214,.55) 0 .8px,transparent 1.4px),radial-gradient(circle,rgba(230,192,99,.6) 0 .8px,transparent 1.4px)}
+body.night .dust-near{background-image:radial-gradient(circle,rgba(243,223,166,.9) 0 1.2px,rgba(243,223,166,.2) 2.2px,transparent 3px),radial-gradient(circle,rgba(239,232,214,.6) 0 1px,transparent 1.7px)}
+.sky .comet{top:14%;left:-30%;width:140px;height:1px;background:linear-gradient(90deg,transparent,var(--accent));opacity:0;transform:rotate(16deg);animation:comet 19s var(--ease) 4s infinite;will-change:transform,opacity}
+.sky .moon{top:-90px;right:-90px;left:auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(226,184,102,.22),rgba(226,184,102,0) 65%);opacity:0;transition:opacity 1.5s}
+body.night .sky .moon{opacity:1}
+@keyframes drift{to{transform:translate3d(0,520px,0)}}
+@keyframes comet{0%{opacity:0;transform:rotate(16deg) translate3d(0,0,0)}2%{opacity:1}10%{opacity:0;transform:rotate(16deg) translate3d(720px,0,0)}100%{opacity:0;transform:rotate(16deg) translate3d(720px,0,0)}}
+
+.app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:0 22px 120px}
+@media(min-width:900px){.app{max-width:1080px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:64px;padding:0 48px 80px}.app>header,.app>.demo{grid-column:1/-1}}
+
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 6px}
+.mark{font:400 17px/1 var(--serif);letter-spacing:.18em}
+.mark small{display:block;font:italic 11px/1.6 var(--serif);letter-spacing:.14em;color:var(--soft)}
+.tabs{display:flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px}
+.tabs button{border:0;background:none;padding:6px 14px;border-radius:999px;font-size:13px;min-height:36px}
+.tabs button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+
+.demo{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 0;font-size:12px;color:var(--soft)}
+.demo b{font:italic 400 12px var(--serif);letter-spacing:.1em;margin-right:4px}
+.demo button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 11px;min-height:30px;font-size:12px}
+.demo button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.sample-flag{flex-basis:100%;font-size:12px;color:var(--accent)}
+
+/* the chart is the hero */
+.chart-wrap{position:relative;margin:10px auto 0;width:min(100%,440px);aspect-ratio:1}
+@media(min-width:900px){.chart-wrap{width:min(100%,560px);position:sticky;top:20px}}
+.chart-wrap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring{animation:spin 240s linear infinite;will-change:transform}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring text{font:italic 10px var(--serif);fill:var(--soft);letter-spacing:.1em}
+.ring .el{font:13px var(--jp);fill:var(--ink)}
+.chart .link{stroke:var(--accent);stroke-width:.8;opacity:.55}
+body.night .chart .link{opacity:.7}
+.chart .ghost{fill:none;stroke:var(--line);stroke-dasharray:1.5 3}
+.chart .center-num{font:400 44px var(--serif);fill:var(--ink);text-anchor:middle}
+.chart .center-sub{font:italic 11px var(--serif);fill:var(--soft);text-anchor:middle;letter-spacing:.14em}
+.star-new{transform-box:fill-box;transform-origin:center;animation:starIn 1.6s var(--ease) both}
+.pulse{position:absolute;width:9%;aspect-ratio:1;margin:-4.5% 0 0 -4.5%;border-radius:50%;background:radial-gradient(circle,var(--pc) 0,transparent 68%);pointer-events:none;animation:breathe 3.2s ease-in-out infinite alternate;will-change:transform,opacity}
+.link-new{animation:fadeIn 1.4s var(--ease) .5s both}
+@keyframes starIn{0%{transform:scale(0);opacity:0}40%{transform:scale(2.2);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes breathe{from{transform:scale(.7);opacity:.35}to{transform:scale(1.25);opacity:.9}}
+@keyframes fadeIn{from{opacity:0}}
+.caption{text-align:center;margin:6px 0 0;font-size:15px}
+.caption em{font:italic 13px var(--serif);letter-spacing:.1em;color:var(--soft);display:block}
+
+/* the question */
+.panel{margin-top:22px}
+.q{font:400 clamp(26px,7vw,34px)/1.4 var(--jp);margin:0 0 4px;letter-spacing:-.01em}
+.q-sub{color:var(--soft);font-size:14px;margin:0 0 16px}
+.skies{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.skies button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px 10px;border:1px solid var(--line);background:var(--card);border-radius:18px;min-height:96px;transition:transform .35s var(--ease),border-color .35s,background-color .35s}
+.skies button:active{transform:scale(.96)}
+.skies svg{width:34px;height:34px;overflow:visible}
+.skies span{font-size:14px}
+.skies small{font:italic 11px var(--serif);color:var(--soft);letter-spacing:.06em;line-height:1}
+.skies button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card))}
+.skies button[aria-pressed=true] svg{transform:scale(1.12)}
+.skies svg{transition:transform .5s var(--ease)}
+.note{margin-top:16px;overflow:hidden;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.note[hidden]{display:none}
+.note label{display:block;font-size:14px;color:var(--soft);margin-bottom:6px}
+.note textarea{width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);font:17px/1.7 var(--jp);padding:6px 2px;resize:none}
+.note textarea::placeholder{color:var(--soft);opacity:.7}
+.place{margin-top:18px;width:100%;min-height:56px;border:0;border-radius:999px;background:var(--btn);color:var(--btnink);font-size:17px;letter-spacing:.12em;position:relative;overflow:hidden}
+.place::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:sheen 4.5s var(--ease) 1.5s infinite}
+@keyframes sheen{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.place:disabled{opacity:.35;cursor:default}.place:disabled::after{display:none}
+
+.done{margin-top:22px;padding:22px;border:1px solid var(--line);background:var(--card);border-radius:22px}
+.done h2{font:400 20px/1.5 var(--jp);margin:0 0 6px}
+.done p{margin:0;color:var(--soft);font-size:15px}
+.again{margin-top:12px;border:0;background:none;padding:0;color:var(--soft);font-size:13px;text-decoration:underline;text-underline-offset:4px;min-height:32px}
+
+.reading{margin-top:16px;padding:24px 22px;border-radius:22px;background:linear-gradient(160deg,#17271f,#0f1a17);color:#efe8d6;position:relative;overflow:hidden}
+.reading::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(243,223,166,.8) 0 1px,transparent 1.6px);background-size:61px 47px;opacity:.35}
+.reading>*{position:relative}
+.reading .tag{font:italic 12px var(--serif);letter-spacing:.14em;color:#e2b866}
+.reading h3{font:400 21px/1.55 var(--jp);margin:6px 0 8px}
+.reading p{margin:0 0 10px;color:#d9d3c2;font-size:15px}
+.reading .sample-note{font-size:12px;color:#b4b09f;border-top:1px solid rgba(239,232,214,.2);padding-top:10px;margin:12px 0 0}
+.waiting{margin-top:14px;font-size:14px;color:var(--soft);display:flex;gap:10px;align-items:center}
+.waiting svg{flex:none}
+
+/* map screen */
+.balance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+.balance div{border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center;background:var(--card)}
+.balance b{display:block;font:400 30px/1.1 var(--serif);color:var(--c)}
+.balance span{font-size:13px}
+.balance small{display:block;font:italic 11px var(--serif);color:var(--soft)}
+.days{list-style:none;margin:14px 0 0;padding:0}
+.days li{display:grid;grid-template-columns:52px 26px 1fr;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.days time{font:italic 12px var(--serif);color:var(--soft);padding-top:3px}
+.days svg{width:22px;height:22px;margin-top:2px}
+.days .empty{color:var(--soft)}
+.gentle{margin-top:22px;padding:16px 18px;border-left:2px solid var(--accent);font-size:14px;color:var(--soft)}
+.gentle b{color:var(--ink);font-weight:400}
+.h{font:400 22px/1.5 var(--jp);margin:22px 0 4px}
+.lead{color:var(--soft);font-size:14px;margin:0}
+.pin{position:fixed;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:radial-gradient(circle,#fff7dc 0,#e2b866 45%,rgba(226,184,102,0) 72%);pointer-events:none;z-index:50;will-change:transform,opacity}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--btn);color:var(--btnink);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .4s,transform .4s var(--ease);z-index:60;width:max-content;max-width:calc(100% - 40px);pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{grid-column:1/-1;margin-top:40px;font-size:11px;color:var(--soft);text-align:center}
+.screen[hidden]{display:none}
+.thanks{margin:16px 0 0!important;padding-top:14px;border-top:1px solid var(--line);font:400 17px/1.7 var(--jp);color:var(--accent)!important;animation:fadeIn 1.6s var(--ease) 1.2s both}
+.base-card{margin-top:22px;padding:18px 18px 14px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.base-card h3{font:400 18px/1.5 var(--jp);margin:0 0 4px}.base-card p{font-size:13px;color:var(--soft);margin:0 0 8px}
+.base-card input{border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);font:16px var(--jp);padding:4px 2px;color-scheme:light}
+body.night .base-card input{color-scheme:dark}
+.base-card .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
+.base-card button{border:1px solid var(--line);background:transparent;border-radius:999px;min-height:36px;padding:2px 14px;font-size:13px}
+.base-tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}
+.base-tot div{text-align:center;border-radius:12px;padding:6px 2px;background:color-mix(in srgb,var(--c) 14%,transparent)}
+.base-tot b{display:block;font:400 22px var(--serif);color:var(--c)}
+.base-rows{font-size:12px;color:var(--soft);columns:2;column-gap:16px;margin:6px 0 8px}
+.about{margin-top:30px}.about p{color:var(--soft);font-size:14px;margin:0 0 10px}
+.about .thanks-sign{font-size:17px;color:var(--accent);margin-top:16px}
+.screen{animation:screenIn .7s var(--ease) both}
+@keyframes screenIn{from{opacity:0;transform:translate3d(0,14px,0)}}
+.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sign.open .sign-inner{transform:none}.sign.open .sign-back{display:none}.sign.open .sign-front{transform:none}.sky .comet,.pin{display:none!important}}
+
+/* stars (ECHO 12/14): only a few, clearly visible; now and then a shooting star */
+.dust-near{display:none!important}
+.dust-far{background-image:radial-gradient(circle,rgba(41,51,46,.38) 0 1.6px,rgba(41,51,46,.1) 3px,transparent 5px),radial-gradient(circle,rgba(41,51,46,.3) 0 1.3px,transparent 3.5px)!important;background-size:520px 900px,690px 1210px!important;background-position:90px 140px,430px 610px!important;animation:drift 240s linear infinite,twinkle 7s ease-in-out infinite alternate!important}
+body.black .dust-far{background-image:radial-gradient(circle,rgba(255,255,255,.75) 0 1.6px,rgba(255,255,255,.18) 3px,transparent 5px),radial-gradient(circle,rgba(255,255,255,.6) 0 1.3px,transparent 3.5px)!important}
+@keyframes twinkle{from{opacity:.45}to{opacity:1}}
+.sky .comet{display:none!important}
+.sky i.meteor{top:var(--y);left:var(--x);right:auto;height:3px;width:220px;border-radius:2px;background:linear-gradient(90deg,rgba(140,100,30,0),rgba(140,100,30,1));filter:drop-shadow(0 0 3px rgba(226,184,102,.8));transform:rotate(var(--a)) translateX(0);transform-origin:right center;opacity:0;animation:meteor 1.5s cubic-bezier(.2,.6,.3,1) forwards}
+.sky i.meteor::after{content:"";position:absolute;right:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#fff6dc 0 1.5px,rgba(226,184,102,.8) 2.5px,transparent 4px)}
+body.black .sky i.meteor{background:linear-gradient(90deg,rgba(255,246,220,0),rgba(255,246,220,.95))}
+@keyframes meteor{0%{opacity:0;transform:rotate(var(--a)) translateX(-40px)}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(260px)}}
+.cons{margin-top:14px}
+.cons h2{font:400 16px/1.5 var(--jp);margin:0 0 6px}
+.cons h2 small{font-size:12.5px;color:var(--soft);margin-left:6px}
+.cons .chips{display:flex;flex-wrap:wrap;gap:6px}
+.cons .chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:2px 16px;font-size:14px;color:var(--ink)}
+.cons .chips button[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.alm{margin:6px 0 18px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:0 0 18px}
+.alm .top{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 12px;font:italic 11px var(--serif);letter-spacing:.2em;color:var(--soft)}
+.alm figure{margin:0;position:relative}
+.alm figure img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;}
+.alm figure figcaption{font-size:10.5px;color:var(--soft);margin-top:6px;line-height:1.6}
+.alm .ph{position:relative}
+.alm .ph:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(to bottom,transparent,rgba(0,0,0,.42))}
+.alm .head.on{position:absolute;left:16px;right:16px;bottom:14px;margin:0;color:#fff;z-index:1}
+.alm .head.on .mon i{color:rgba(255,255,255,.85)}
+.alm .head{display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:end;margin:16px 0 0}
+.alm .day{font:400 clamp(84px,24vw,120px)/.8 var(--serif);letter-spacing:-.02em}
+.alm .mon{font:400 13px/1.5 var(--serif);letter-spacing:.24em;text-transform:uppercase}
+.alm .mon i{display:block;font-style:italic;color:var(--soft);letter-spacing:.16em}
+.alm .sek{margin:18px 0 0;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.alm .sek b{font:400 clamp(26px,7vw,34px)/1 var(--serif);letter-spacing:.12em;text-transform:uppercase}
+.alm .sek span{font:400 16px var(--jp);letter-spacing:.3em}
+.alm .kou{margin:8px 0 0;font:400 14px/1.8 var(--jp)}
+.alm .kou em{font:italic 13px var(--serif);color:var(--soft);margin-left:6px}
+.alm svg.arc{display:block;width:100%;max-width:520px;height:auto;margin:16px 0 4px;overflow:visible}
+.alm svg.arc text{font:9.5px var(--serif);letter-spacing:.12em;fill:var(--ink)}
+.alm svg.arc .s{fill:var(--soft);font-style:italic}
+.alm svg.arc .ln{fill:none;stroke:var(--ink);stroke-opacity:.5;stroke-width:.8}
+.alm svg.arc .fn{stroke:var(--line);stroke-width:.8}
+.alm .why{margin:6px 0 0}
+.alm .why summary{cursor:pointer;font:italic 12px var(--serif);letter-spacing:.06em;color:var(--soft);list-style:none;display:inline-block;border-bottom:1px dotted var(--soft)}
+.alm .why summary::-webkit-details-marker{display:none}
+.alm .why p{margin:6px 0 0;padding:10px 12px;background:rgba(127,127,127,.07);border-radius:8px;font-size:12px;line-height:1.8;color:var(--soft)}
+.alm .guide{margin:14px 0 0;border-top:1px solid var(--line);padding-top:10px;font-size:12.5px;color:var(--soft)}
+.alm .guide summary{cursor:pointer;font:italic 12px var(--serif);letter-spacing:.16em;color:var(--ink);list-style:none}
+.alm .guide summary::before{content:'+ '}
+.alm .guide[open] summary::before{content:'− '}
+.alm .guide p{margin:8px 0 0;line-height:1.8}
+.alm .ex{font-size:12.5px;line-height:1.8;color:var(--soft);margin:6px 0 0}
+.alm .facts em{display:block;font-style:normal;font-size:12px;line-height:1.75;color:var(--soft);margin-top:4px}
+.alm .one small{display:block;font:italic 11px var(--serif);letter-spacing:.18em;color:var(--soft)}
+.alm .facts{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line);margin-top:12px}
+.alm .facts div{padding:10px 0 10px;border-bottom:1px solid var(--line)}
+.alm .facts small{display:block;font:italic 10.5px var(--serif);letter-spacing:.18em;color:var(--soft);text-transform:uppercase}
+.alm .facts p{margin:2px 0 0;font-size:14px;line-height:1.6}
+.alm .one{margin:20px 0 0;padding:16px 18px 18px;font:400 17px/1.8 var(--jp);background:color-mix(in srgb,var(--el) 13%,transparent);border-left:3px solid var(--el);border-radius:0 10px 10px 0}
+.alm .one small{margin-bottom:4px}
+.alm .src{font-size:10.5px;color:var(--soft);margin:10px 0 0;line-height:1.7}
+@media(min-width:700px){.alm .facts{grid-template-columns:1fr 1fr}.alm .facts div{padding:12px 14px 12px 0}.alm .facts div:nth-child(odd){border-right:1px solid var(--line)}.alm .facts div:nth-child(even){padding-left:14px}}
+.alm{max-width:640px;margin-left:auto;margin-right:auto}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i class="dust-far"></i><i class="dust-near"></i><i class="comet"></i><i class="moon"></i></div>
+
+<div class="app">
+  <header>
+    <div class="mark">HOLOS<small>a star a day</small></div>
+    <div class="head-r">
+    <button class="bgbtn" id="bgBtn" type="button" data-bg="paper"><i aria-hidden="true"></i><span>白</span></button><button class="mode" id="dayNight" type="button" aria-pressed="false" aria-label="夜の表示にする">☾&#xFE0E;</button>
+    <nav class="tabs" aria-label="画面の切り替え">
+      <button type="button" data-go="today" aria-pressed="true">今日</button>
+      <button type="button" data-go="map" aria-pressed="false">星図</button>
+    </nav>
+    </div>
+  </header>
+
+  <div class="demo" role="group" aria-label="見本の切り替え">
+    <b>Sample</b>
+    <button type="button" data-demo="mine" aria-pressed="true">自分の記録</button>
+    <button type="button" data-demo="7" aria-pressed="false">7日目</button>
+    <button type="button" data-demo="28" aria-pressed="false">28日目</button>
+    
+    <span class="sample-flag" id="sampleFlag" hidden>見本の記録を表示しています（架空のデータです）。</span>
+  </div>
+
+  <section class="alm" id="alm" aria-label="今日の暦"></section>
+  <div class="chart-wrap" id="chartWrap">
+    <svg class="ring" viewBox="0 0 400 400" aria-hidden="true" id="ring"></svg>
+    <svg class="chart" viewBox="0 0 400 400" role="img" id="chart" aria-label="あなたの星図"></svg>
+    <span class="pulse" id="pulse" aria-hidden="true" hidden></span>
+  </div>
+
+  <main>
+    <section class="screen" data-screen="today">
+      <p class="caption" id="caption"></p>
+      <p class="month-msg" id="monthMsg" hidden></p>
+
+      <div class="panel" id="ask">
+        <h1 class="q">今日のあなたは？</h1>
+        <p class="q-sub">いまの気持ちに近いものを、ひとつ。</p>
+        <p class="q-sub" style="margin-top:-8px">毎日の記録が、星図の星になります。新月から次の新月まで、今月の星図に。</p>
+        <div class="skies" id="skies"></div>
+        <p class="plate-src">絵：クリーブランド美術館（CC0）</p>
+        <div class="cons" id="cons"></div>
+        <div class="wx" id="wx"></div>
+        <div class="note" id="note" hidden>
+          <label for="noteText">ひとこと（書かなくても大丈夫）</label>
+          <textarea id="noteText" rows="2" maxlength="80" placeholder="例：昼に少し外を歩いた。"></textarea>
+        </div>
+        <button class="place" id="place" type="button" disabled>今日を記録する</button>
+      </div>
+
+      <div id="after" hidden>
+        <div class="done"><h2 id="doneTitle"></h2><p id="doneText"></p><p class="thanks" id="thanks" hidden>なんでもない日、ありがとう。</p><button class="again" id="again" type="button">今日の気持ちを選び直す</button></div>
+        <div id="fortune"></div>
+        <div class="sign" id="sign"></div>
+        <div class="iching" id="iching"></div>
+        <div class="waiting" id="waiting"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M15 3a8 8 0 1 0 4 14A7 7 0 0 1 15 3z" fill="none" stroke="currentColor"/></svg><span>今夜9時ごろ、GOOD LUCK &amp; GOOD NIGHT のメッセージが届きます。</span></div>
+        <article class="reading" id="reading" hidden></article>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="map" hidden>
+      <h1 class="h" id="mapTitle"></h1>
+      <p class="lead" id="mapLead"></p>
+      <div class="balance" id="balance"></div>
+      <p class="lead" style="font-size:12px">四つの気持ちとエレメントの対応（外へ向かう＝火、動きたい＝風、落ち着きたい＝地、浸りたい＝水）は、仮の案です。</p>
+      <div class="gentle" id="gentle" hidden></div>
+      <div class="base-card" id="baseCard"></div>
+      <h2 class="h">これまでの星</h2>
+      <ol class="days" id="days"></ol>
+      <div class="about"><h2 class="h">このアプリについて</h2><p>毎日ひとつ、今日の気持ちを選んで記録すると、星図に星がひとつ灯ります。7日で小さな星座に、28日で自分だけの星図に。星を置いたら、今日のしるしを一枚ひけます。夜には、短い読みがひとつ届きます。</p><p class="thanks-sign">なんでもない日、ありがとう。</p></div>
+    </section>
+  </main>
+
+  <footer>記録は、このスマホの中だけに保存されます。お天気を調べるときだけ、えらんだ都道府県の位置を天気の情報サービス（Open-Meteo）に送ります。<br>© HOLOS88</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const KEY='holos-star-01';
+const SKIES={
+  sun:{ja:'外へ向かう',en:'Outward',el:'火',elen:'Fire',v:'--fire',img:'assets/elements/fire.jpg'},
+  wind:{ja:'動きたい',en:'Moving',el:'風',elen:'Air',v:'--air',img:'assets/elements/air.jpg'},
+  fog:{ja:'落ち着きたい',en:'Settling',el:'地',elen:'Earth',v:'--earth',img:'assets/elements/earth.jpg'},
+  rain:{ja:'浸りたい',en:'Immerse',el:'水',elen:'Water',v:'--water',img:'assets/elements/water.jpg'}
+};
+const ORDER=['sun','wind','fog','rain'];
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+
+// constellation shapes: 4 weeks x 7 stars, placed around the ring
+const SHAPES=[
+ [[-58,-8],[-34,-26],[-8,-16],[16,-28],[38,-4],[54,22],[22,34]],
+ [[-50,30],[-30,6],[-6,-20],[20,-36],[32,-6],[52,14],[12,22]],
+ [[-54,-28],[-26,-36],[0,-10],[-10,20],[20,30],[46,10],[54,-20]],
+ [[-44,0],[-20,-30],[10,-36],[36,-14],[22,16],[-4,36],[-34,30]]];
+const CENTERS=[-135,-45,45,135].map(a=>[200+Math.cos(a*Math.PI/180)*92,200+Math.sin(a*Math.PI/180)*92]);
+const pos=i=>{if(i>=28)return[[168,158],[232,158]][i-28]||[200,150];const w=Math.floor(i/7)%4,k=i%7;return[CENTERS[w][0]+SHAPES[w][k][0]*.95,CENTERS[w][1]+SHAPES[w][k][1]*.95]};
+
+// ---------- state ----------
+const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let mine=load(),demo='mine',view='today',pick=null,justPlaced=false,forceNight=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{entries:[]}}catch{return{entries:[]}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(mine))}catch{}}
+const NOTES=['昼に少し外を歩いた。','返事を急がずにすんだ。','','朝、窓を開けた。','人と話して疲れた。','','早めに寝た。','雨の音が心地よかった。','やることが多かった。','','好きな音楽を聴いた。','少しだけ片づけた。','','何もしない時間があった。'];
+function sample(n){let s=7+n*13;const r=()=>(s=(s*9301+49297)%233280)/233280;const out=[];const base=new Date();base.setDate(base.getDate()-(n-1));
+  for(let i=0;i<n;i++){const d=new Date(base);d.setDate(base.getDate()+i);const w=[.34,.24,.2,.22];let x=r(),k=0;while(x>w[k]&&k<3){x-=w[k];k++}
+    out.push({date:d.toISOString().slice(0,10),sky:ORDER[k],note:NOTES[Math.floor(r()*NOTES.length)]})}if(n===7)out[n-1].note='';out.forEach((e,i)=>{if(i<n-1)e.sign=cardFor(e.date).id});return{entries:out}}
+const data=()=>demo==='mine'?mine:sample(+demo);
+function cycleInfo(d){const now=new Date();if(demo!=='mine'){const st=d.entries[0]?.date||todayKey();const sd=new Date(st+'T12:00:00');return{start:st,day:Math.round((now-sd)/864e5),nmDate:sd,left:30}}
+  const nm=lastNewMoon(now);const st=nm?new Date(nm.getTime()+9*3600e3).toISOString().slice(0,10):todayKey();const left=Math.round(29.53-(now-nm)/864e5);return{start:st,day:Math.floor((now-nm)/864e5),nmDate:nm,left}}
+const hasToday=d=>d.entries.length&&d.entries.at(-1).date===todayKey();
+const isNight=()=>forceNight!==null?forceNight:(h=>h>=21||h<5)(new Date().getHours());
+// background: 'paper' (off-white; day paper, night ink-green) or 'black' (deep black all day)
+const GROUNDS=['paper','atlas','indigo','usuzumi'];
+let bg=(()=>{try{return localStorage.getItem('holos-bg')==='black'?'black':'paper'}catch{return'paper'}})();
+let ground='paper';
+const dark=()=>bg==='black';
+const isDusk=()=>forceNight!==null?forceNight:(h=>h>=17||h<5)(new Date().getHours());
+
+// ---------- drawing ----------
+function drawRing(counts,total){
+  const ticks=Array.from({length:28},(_,i)=>{const a=(i/28)*Math.PI*2-Math.PI/2,r1=184,r2=i%7===0?172:178;return`<line x1="${200+Math.cos(a)*r1}" y1="${200+Math.sin(a)*r1}" x2="${200+Math.cos(a)*r2}" y2="${200+Math.sin(a)*r2}" stroke="currentColor" stroke-opacity="${i%7===0?.6:.3}"/>`}).join('');
+  const nums=[1,8,15,22].map((n,i)=>{const a=((n-1)/28)*Math.PI*2-Math.PI/2+.06;return`<text x="${200+Math.cos(a)*194}" y="${200+Math.sin(a)*194+3}" text-anchor="middle">${String(n).padStart(2,'0')}</text>`}).join('');
+  // element arcs: share of each element along an inner ring
+  let start=-Math.PI/2,arcs='';const R=165;
+  ['sun','wind','rain','fog'].forEach(k=>{const c=counts[k]||0;if(!total||!c)return;const span=c/total*Math.PI*2-.04,end=start+span,large=span>Math.PI?1:0;
+    arcs+=`<path d="M${200+Math.cos(start)*R} ${200+Math.sin(start)*R}A${R} ${R} 0 ${large} 1 ${200+Math.cos(end)*R} ${200+Math.sin(end)*R}" fill="none" stroke="${css(SKIES[k].v)}" stroke-width="3" stroke-linecap="round" opacity=".85"/>`;start=end+.04});
+  const els=[['火',-90,'sun'],['風',0,'wind'],['水',90,'rain'],['地',180,'fog']].map(([t,a])=>{const r=a*Math.PI/180;return`<text class="el" x="${200+Math.cos(r)*150}" y="${200+Math.sin(r)*150+5}" text-anchor="middle">${t}</text>`}).join('');
+  $('#ring').style.color=css('--ink');
+  $('#ring').innerHTML=`<circle cx="200" cy="200" r="184" fill="none" stroke="currentColor" stroke-opacity=".35"/><circle cx="200" cy="200" r="${R}" fill="none" stroke="currentColor" stroke-opacity=".12"/><circle cx="200" cy="200" r="120" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-dasharray="1.5 4"/>${ticks}${nums}${arcs}${els}`;
+}
+function drawChart(d){
+  const cy=cycleInfo(d),list=d.entries.filter(e=>e.date>=cy.start).slice(-30),n=list.length;
+  const counts={};list.forEach(e=>counts[e.sky]=(counts[e.sky]||0)+1);
+  drawRing(counts,list.length);
+  let defs='<defs>'+ORDER.map(k=>`<radialGradient id="g-${k}"><stop offset="0" stop-color="#fffbe9"/><stop offset=".35" stop-color="${css(SKIES[k].v)}"/><stop offset="1" stop-color="${css(SKIES[k].v)}" stop-opacity="0"/></radialGradient>`).join('')+'</defs>';
+  // birth-sky ring: a faint wide ring, shares of the four elements
+  const bb=birthBase(baseDate());if(bb){let st=-Math.PI/2;const Rb=128;['火','風','水','地'].forEach(el=>{const c=bb.tot[el];if(!c)return;const sp=c/12*Math.PI*2-.03,en=st+sp,lg=sp>Math.PI?1:0;defs+=`<path d="M${200+Math.cos(st)*Rb} ${200+Math.sin(st)*Rb}A${Rb} ${Rb} 0 ${lg} 1 ${200+Math.cos(en)*Rb} ${200+Math.sin(en)*Rb}" fill="none" stroke="${css(ELC[el])}" stroke-width="26" opacity="${document.body.classList.contains('night')?.16:.12}"/>`;st=en+.03})}
+  // ghost of the four constellations still to come
+  let ghost='';for(let i=0;i<28;i++){if(i<n)continue;const[x,y]=pos(i);ghost+=`<circle class="ghost" cx="${x}" cy="${y}" r="2.2"/>`}
+  let links='';for(let i=1;i<n;i++){if(i%7===0||i>=28)continue;const[a,b]=pos(i-1),[c,e]=pos(i);links+=`<line class="link${justPlaced&&i===n-1?' link-new':''}" x1="${a}" y1="${b}" x2="${c}" y2="${e}"/>`}
+  let stars='';list.forEach((e,i)=>{const[x,y]=pos(i),last=i===n-1,r=e.note?4.2:3.2,fresh=justPlaced&&last;
+    stars+=`<g class="${last&&hasToday(d)?'star-today':''}" data-i="${i}"><circle class="halo" cx="${x}" cy="${y}" r="${r*3.4}" fill="url(#g-${e.sky})" opacity=".55"/>${e.sign?`<circle cx="${x}" cy="${y}" r="${r*2.3}" fill="none" stroke="${css(ELC[byId(e.sign).el])}" stroke-width="1.2" opacity=".9"/>`:''}<circle class="${fresh?'star-new':''}" cx="${x}" cy="${y}" r="${r}" fill="${css(SKIES[e.sky].v)}" stroke="var(--bg)" stroke-width=".8"/></g>`});
+  const pu=$('#pulse');pu.hidden=!(n&&hasToday(d));if(n){const[x,y]=pos(n-1);pu.style.left=(x/4)+'%';pu.style.top=(y/4)+'%';pu.style.setProperty('--pc',css(SKIES[list.at(-1).sky].v))}
+  const day=n?String(n).padStart(2,'0'):'00';
+  $('#chart').innerHTML=defs+ghost+links+stars+`<text class="center-num" x="200" y="212">${day}</text><text class="center-sub" x="200" y="232" style="font-family:var(--jp);font-style:normal;letter-spacing:.04em">${demo==='mine'?`新月から${cy.day+1}日目`:'見本'}</text>`;
+  $('#chart').setAttribute('aria-label',`あなたの星図。${n}個の星が灯っています。`);
+  return{n,counts,list,cy};
+}
+
+// ---------- copy ----------
+function capText(n,cy){if(cy&&cy.left<=2&&demo==='mine')return`もうすぐ新月。今月の星図が、ひとまわりします。<em>The month is turning</em>`;
+  if(!n)return cy&&cy.day<=2?'新しい月が始まりました。今月の最初の星を置きましょう。<em>A new month begins</em>':'今月の星は、まだありません。<em>Your first star is waiting</em>';
+  if(n<7)return`${n}つめの星。あと${7-n}つで、最初の星座。<em>Constellation ${n} / 7</em>`;
+  if(n===7)return'7つの星がつながり、最初の星座ができました。<em>First constellation</em>';
+  return`今月の星は${n}個。新月から次の新月までで、今月の星図になります。<em>This month ${n}</em>`}
+const READINGS={
+ sun:['外に向かう日','「外へ向かう」を選んだ日は、人に会ったり、出かけたり、何かを始めたくなったりする日だったのかもしれません。今夜は、今日うまくいったことを一つだけ思い出してから、眠りましょう。'],
+ wind:['あちこち動き回る日','「動きたい」を選んだ日は、用事で出かけることが多かったり、移動が続いたり、考えごとで忙しかったりした日かもしれません。今夜は、明日にまわすことを一つだけ紙に書いて、頭を休めましょう。'],
+ fog:['身のまわりを整えたい日','「落ち着きたい」を選んだ日は、先のことより、家のことや目の前のことを大事にしたい日だったのかもしれません。今夜は、手の届くところを一つだけ片づけてみてはどうでしょう。'],
+ rain:['ひとりの時間がほしい日','「浸りたい」を選んだ日は、人と会うより、自分の気持ちと向き合いたい日だったのかもしれません。今夜は、温かいものを飲んで、ゆっくりすごしてください。']};
+function tomorrowLine(){const t=new Date();t.setDate(t.getDate()+1);t.setHours(12,0,0,0);const bd=baseDate();
+  if(birthBase(bd)){const n=personalDay(bd,t);return`明日のあなたの数は${n}。明日は、${NUMMSG[n]}`}
+  const mk=Math.floor(longitudes(t).Moon/30),el=SIGN_EL[mk%4];return`明日の月は${SIGNS[mk]}、${el}のエレメント。${TMR[el]}`}
+const MONTH_MSG={火:'何かを始めるのに合う月かもしれません。',風:'人と会ったり、話したりすることから何かが動きそうな月かもしれません。',地:'暮らしや身のまわりを整えるのに合う月かもしれません。',水:'自分の気持ちを大切にしたい月かもしれません。'};
+const CONS=[{k:'work',ja:'仕事'},{k:'money',ja:'お金'},{k:'love',ja:'恋愛'},{k:'family',ja:'家族・人間関係'},{k:'health',ja:'健康'},{k:'other',ja:'その他'}];
+const CONSMSG={
+ work:{火:'仕事は、自分から一歩動くと進みやすい日かもしれません。気になっていた連絡を、一つ先にすませてみましょう。',風:'仕事は、人と話すことで進みやすい日かもしれません。ひとりで抱えていることを、だれかに相談してみましょう。',地:'仕事は、目の前の作業をこつこつ進めるのが合う日かもしれません。大きなことを決めるのは、急がなくて大丈夫です。',水:'仕事は、無理に急がないほうがよい日かもしれません。疲れているときは、早めに区切りをつけましょう。'},
+ money:{火:'お金は、勢いで使いやすい日かもしれません。大きな買い物は、一晩おいてから決めましょう。',風:'お金は、人から聞いた話が役に立つ日かもしれません。うのみにせず、自分でも確かめてから動きましょう。',地:'お金は、家計を見直すのに合う日かもしれません。毎月出ていくものを、一つ確かめてみましょう。',水:'お金は、気持ちで使いやすい日かもしれません。疲れて何か買いたくなったら、少し待ってみましょう。'},
+ love:{火:'恋愛は、気持ちを素直に伝えやすい日かもしれません。短い言葉でも、自分から送ってみましょう。',風:'恋愛は、会話を楽しむのが合う日かもしれません。答えを急がず、話す時間を大切にしましょう。',地:'恋愛は、いつもの過ごし方を大事にしたい日かもしれません。特別なことより、ていねいなひとことを。',水:'恋愛は、気持ちがゆれやすい日かもしれません。相手の言葉を、悪いほうに読みすぎないようにしましょう。'},
+ family:{火:'家族や人間関係は、自分の考えを言いやすい日かもしれません。言い方だけ、やわらかくしましょう。',風:'家族や人間関係は、しばらく話していない人に連絡するのに合う日かもしれません。',地:'家族や人間関係は、小さな約束を守ることが、信頼につながる日かもしれません。',水:'家族や人間関係は、相手の気持ちに気づきやすい日かもしれません。自分の気持ちも、同じくらい大切にしましょう。'},
+ other:{火:'気になっていることは、思いきって手をつけると軽くなる日かもしれません。まず一つ、小さく始めてみましょう。',風:'気になっていることは、だれかに話すと整理しやすい日かもしれません。',地:'気になっていることは、紙に書き出すと、落ち着いて考えやすい日かもしれません。',水:'気になっていることは、答えを急がなくてよい日かもしれません。今日は、気持ちを休めることを先にしましょう。'},
+ health:{火:'健康は、体を動かすと気分も上向きやすい日かもしれません。がんばりすぎには気をつけましょう。',風:'健康は、予定がつまって疲れがたまりやすい日かもしれません。合間に、深く息をしましょう。',地:'健康は、食事と睡眠をととのえるのに合う日かもしれません。いつもより少し早く休みましょう。',水:'健康は、冷えや疲れを感じやすい日かもしれません。温かいものを飲んで、体を休めましょう。'}};
+function consDl(e,wrap){const ks=CONS.filter(c=>e?.cons?.[c.k]);if(!ks.length)return'';const el=SIGN_EL[Math.floor(longitudes(new Date()).Moon/30)%4];
+  const h=ks.map(c=>`<dt>気になっていること（${c.ja}）</dt><dd>${CONSMSG[c.k][el]}</dd>`).join('');return wrap?`<dl style="margin-top:14px">${h}</dl>`:h}
+const consTxt=e=>CONS.filter(c=>e?.cons?.[c.k]).map(c=>c.ja).join('・');
+let cons={};
+const TMR={火:'気持ちが前に向きやすい日かもしれません。',風:'人と話すと、ものごとが進みやすい日かもしれません。',地:'手を動かして、こつこつ進めるのが合う日かもしれません。',水:'気持ちを大切にして、ゆっくり進むのが合う日かもしれません。'};
+const AFF=['よくやった、わたし。','今日はこれで十分。','明日もわたしの味方でいる。'];
+function lastCt(){const l=mine.entries.slice().reverse().find(x=>x.aff&&x.aff.ct);return l?l.aff.ct:''}
+function affBox(e){
+  const a=demo==='mine'?e.aff:null;
+  if(a&&(a.text||a.ct)){const cnt=a.ct?mine.entries.filter(x=>x.aff&&x.aff.ct===a.ct).length:0;return`<div class="aff"><label>今日の自分に、ひとこと</label><p class="kept">${esc(a.text)}${a.ct?`<em>${esc(a.ct)} come true</em>`:''}</p>${cnt>1?`<p class="cnt">「${esc(a.ct)} come true」を書いた日：${cnt}日</p>`:''}</div>`}
+  const prev=lastCt();
+  return`<div class="aff"><label for="affText">今日の自分に、ひとこと</label><div class="chips">${AFF.map(t=>`<button type="button" data-aff="${t}">${t}</button>`).join('')}</div><input id="affText" maxlength="60" placeholder="自分へのねぎらいを、ひとこと"><div class="ct"><input id="ctWord" maxlength="30" value="${esc(prev)}" placeholder="Dreams" aria-label="叶えたいこと"><span>come true</span></div><button class="save" type="button" id="affSave">残す</button></div>`}
+const esc=x=>String(x||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function reading(d){const e=d.entries.at(-1);if(!e)return'';const[t,b]=READINGS[e.sky];
+  const sg=e.sign?byId(e.sign):(demo!=='mine'&&peekCard?byId(peekCard):null),sl=sg?`<p>今朝のしるしは「${sg.name}」でした。${sg.night}</p>`:'';
+  return`<span class="tag">GOOD LUCK &amp; GOOD NIGHT ♡</span><h3>今日もおつかれさまでした。</h3><p>${b}</p>${consTxt(e)?`<p>${(t=>t?`今日気になっていた「${t}」のこと`:'今日気になっていたこと')(CONS.filter(c=>c.k!=='other'&&e.cons?.[c.k]).map(c=>c.ja).join('・'))}は、今夜はいったん置いておきましょう。明日の自分が、また考えてくれます。</p>`:''}${sl}<p class="tmr"><b>明日へのひとこと</b>${tomorrowLine()}</p><p>おやすみグンナイ⭐︎</p>${affBox(e)}<p class="sample-note">見本の読みです。正式な読みの文章は、これから用意します。</p>`}
+
+// ---------- birth-sky base (sample values) ----------
+// Low-precision geocentric ecliptic longitudes (tropical, of date) after Paul Schlyter,
+// "How to compute planetary positions". Enough to tell which sign a body is in, except near a boundary.
+function longitudes(utcDate){
+  const R=Math.PI/180,rev=x=>((x%360)+360)%360,sin=x=>Math.sin(x*R),cos=x=>Math.cos(x*R);
+  const y=utcDate.getUTCFullYear(),m=utcDate.getUTCMonth()+1,D=utcDate.getUTCDate(),ut=utcDate.getUTCHours()+utcDate.getUTCMinutes()/60;
+  const d=367*y-Math.floor(7*(y+Math.floor((m+9)/12))/4)+Math.floor(275*m/9)+D-730530+ut/24;
+  const kepler=(M,e)=>{let E=M+e*(180/Math.PI)*sin(M)*(1+e*cos(M));for(let i=0;i<8;i++)E=E-(E-e*(180/Math.PI)*sin(E)-M)/(1-e*cos(E));return E};
+  const orbit=(N,i,w,a,e,M)=>{const E=kepler(rev(M),e),xv=a*(cos(E)-e),yv=a*Math.sqrt(1-e*e)*sin(E),v=Math.atan2(yv,xv)/R,r=Math.hypot(xv,yv);
+    return{x:r*(cos(N)*cos(v+w)-sin(N)*sin(v+w)*cos(i)),y:r*(sin(N)*cos(v+w)+cos(N)*sin(v+w)*cos(i)),z:r*sin(v+w)*sin(i),r}};
+  // Sun
+  const ws=282.9404+4.70935e-5*d,es=0.016709-1.151e-9*d,Ms=rev(356.0470+0.9856002585*d);
+  const Es=kepler(Ms,es),xs0=cos(Es)-es,ys0=Math.sqrt(1-es*es)*sin(Es),vs=Math.atan2(ys0,xs0)/R,rs=Math.hypot(xs0,ys0),lonSun=rev(vs+ws);
+  const xs=rs*cos(lonSun),ys=rs*sin(lonSun);
+  const out={Sun:lonSun};
+  // Moon
+  const Nm=125.1228-0.0529538083*d,wm=318.0634+0.1643573223*d,Mm=rev(115.3654+13.0649929509*d);
+  const mo=orbit(Nm,5.1454,wm,60.2666,0.0549,Mm);let lm=Math.atan2(mo.y,mo.x)/R;
+  const Ls=Ms+ws,Lm=Mm+wm+Nm,Dm=Lm-Ls,F=Lm-Nm;
+  lm+=-1.274*sin(Mm-2*Dm)+0.658*sin(2*Dm)-0.186*sin(Ms)-0.059*sin(2*Mm-2*Dm)-0.057*sin(Mm-2*Dm+Ms)+0.053*sin(Mm+2*Dm)+0.046*sin(2*Dm-Ms)+0.041*sin(Mm-Ms)-0.035*sin(Dm)-0.031*sin(Mm+Ms)-0.015*sin(2*F-2*Dm)+0.011*sin(Mm-4*Dm);
+  out.Moon=rev(lm);
+  const P={
+   Mercury:[48.3313+3.24587e-5*d,7.0047+5.00e-8*d,29.1241+1.01444e-5*d,0.387098,0.205635+5.59e-10*d,168.6562+4.0923344368*d],
+   Venus:[76.6799+2.46590e-5*d,3.3946+2.75e-8*d,54.8910+1.38374e-5*d,0.723330,0.006773-1.302e-9*d,48.0052+1.6021302244*d],
+   Mars:[49.5574+2.11081e-5*d,1.8497-1.78e-8*d,286.5016+2.92961e-5*d,1.523688,0.093405+2.516e-9*d,18.6021+0.5240207766*d],
+   Jupiter:[100.4542+2.76854e-5*d,1.3030-1.557e-7*d,273.8777+1.64505e-5*d,5.20256,0.048498+4.469e-9*d,19.8950+0.0830853001*d],
+   Saturn:[113.6634+2.38980e-5*d,2.4886-1.081e-7*d,339.3939+2.97661e-5*d,9.55475,0.055546-9.499e-9*d,316.9670+0.0334442282*d],
+   Uranus:[74.0005+1.3978e-5*d,0.7733+1.9e-8*d,96.6612+3.0565e-5*d,19.18171-1.55e-8*d,0.047318+7.45e-9*d,142.5905+0.011725806*d],
+   Neptune:[131.7806+3.0173e-5*d,1.7700-2.55e-7*d,272.8461-6.027e-6*d,30.05826+3.313e-8*d,0.008606+2.15e-9*d,260.2471+0.005995147*d]};
+  const Mj=rev(P.Jupiter[5]),Msa=rev(P.Saturn[5]),Mu=rev(P.Uranus[5]);
+  const pert={Jupiter:-0.332*sin(2*Mj-5*Msa-67.6)-0.056*sin(2*Mj-2*Msa+21)+0.042*sin(3*Mj-5*Msa+21)-0.036*sin(Mj-2*Msa)+0.022*cos(Mj-Msa)+0.023*sin(2*Mj-3*Msa+52)-0.016*sin(Mj-5*Msa-69),
+    Saturn:0.812*sin(2*Mj-5*Msa-67.6)-0.229*cos(2*Mj-4*Msa-2)+0.119*sin(Mj-2*Msa-3)+0.046*sin(2*Mj-6*Msa-69)+0.014*sin(Mj-3*Msa+32),
+    Uranus:0.040*sin(Msa-2*Mu+6)+0.035*sin(Msa-3*Mu+33)-0.015*sin(Mj-Mu+20)};
+  for(const[k,el]of Object.entries(P)){let h=orbit(...el);if(pert[k]){const lon=Math.atan2(h.y,h.x)/R+pert[k],lat=Math.asin(h.z/h.r)/R;h={x:h.r*cos(lat)*cos(lon),y:h.r*cos(lat)*sin(lon),z:h.r*sin(lat),r:h.r}}out[k]=rev(Math.atan2(h.y+ys,h.x+xs)/R)}
+  // Pluto (valid roughly 1885-2099)
+  const S=50.03+0.033459652*d,Pp=238.95+0.003968789*d;
+  const lp=238.9508+0.00400703*d-19.799*sin(Pp)+19.848*cos(Pp)+0.897*sin(2*Pp)-4.956*cos(2*Pp)+0.610*sin(3*Pp)+1.211*cos(3*Pp)-0.341*sin(4*Pp)-0.190*cos(4*Pp)+0.128*sin(5*Pp)-0.034*cos(5*Pp)-0.038*sin(6*Pp)+0.031*cos(6*Pp)+0.020*sin(S-Pp)-0.010*cos(S-Pp);
+  const bp=-3.9082-5.453*sin(Pp)-14.975*cos(Pp)+3.527*sin(2*Pp)+1.673*cos(2*Pp)-1.051*sin(3*Pp)+0.328*cos(3*Pp)+0.179*sin(4*Pp)-0.292*cos(4*Pp)+0.019*sin(5*Pp)+0.100*cos(5*Pp)-0.031*sin(6*Pp)-0.026*cos(6*Pp)+0.011*cos(S-Pp);
+  const rp=40.72+6.68*sin(Pp)+6.90*cos(Pp)-1.18*sin(2*Pp)-0.03*cos(2*Pp)+0.15*sin(3*Pp)-0.14*cos(3*Pp);
+  out.Pluto=rev(Math.atan2(rp*cos(bp)*sin(lp)+ys,rp*cos(bp)*cos(lp)+xs)/R);
+  return out;
+}
+
+const SIGNS=['牡羊座','牡牛座','双子座','蟹座','獅子座','乙女座','天秤座','蠍座','射手座','山羊座','水瓶座','魚座'],SIGN_EL=['火','地','風','水'];
+const BODY_JA={Sun:'太陽',Moon:'月',Mercury:'水星',Venus:'金星',Mars:'火星',Jupiter:'木星',Saturn:'土星',Uranus:'天王星',Neptune:'海王星',Pluto:'冥王星'};
+let birth=(()=>{try{return localStorage.getItem('holos-star-birth')||''}catch{return''}})();
+// new moon, moon return, ascendant (whole-sign houses), with the low-precision LF()
+function elong(lon){return((lon.Moon-lon.Sun)%360+360)%360}
+function lastNewMoon(now,LF=longitudes){ // walk back to the last time elongation passed 0
+  let t=new Date(now.getTime()),e=elong(LF(t));
+  for(let i=0;i<32*4;i++){const t2=new Date(t.getTime()-6*3600e3),e2=elong(LF(t2));if(e2>e+180){ // crossed 0 between t2 and t
+      let a=t2.getTime(),b=t.getTime();for(let k=0;k<30;k++){const m=(a+b)/2,em=elong(LF(new Date(m)));if(em>180)a=m;else b=m}return new Date(b)}
+    t=t2;e=e2}
+  return null}
+function lastMoonReturn(now,natMoon,LF=longitudes){
+  const d=x=>((LF(x).Moon-natMoon)%360+360)%360;let t=new Date(now.getTime()),e=d(t);
+  for(let i=0;i<30*4;i++){const t2=new Date(t.getTime()-6*3600e3),e2=d(t2);if(e2>e+180){let a=t2.getTime(),b=t.getTime();for(let k=0;k<30;k++){const m=(a+b)/2;if(d(new Date(m))>180)a=m;else b=m}return new Date(b)}t=t2;e=e2}
+  return null}
+function ascendant(utc,lat,lon){
+  const R=Math.PI/180,jd=utc.getTime()/864e5+2440587.5,T=jd-2451545;
+  const gmst=((280.46061837+360.98564736629*T)%360+360)%360,th=(gmst+lon)*R,eps=(23.4393-0.0000004*T)*R,phi=lat*R;
+  let asc=Math.atan2(Math.cos(th),-(Math.sin(th)*Math.cos(eps)+Math.tan(phi)*Math.sin(eps)))/R;
+  return(asc%360+360)%360}
+
+const PREF=[['北海道',43.06,141.35],['青森',40.82,140.74],['岩手',39.70,141.15],['宮城',38.27,140.87],['秋田',39.72,140.10],['山形',38.24,140.36],['福島',37.75,140.47],['茨城',36.34,140.45],['栃木',36.57,139.88],['群馬',36.39,139.06],['埼玉',35.86,139.65],['千葉',35.61,140.12],['東京',35.69,139.69],['神奈川',35.45,139.64],['新潟',37.90,139.02],['富山',36.70,137.21],['石川',36.59,136.63],['福井',36.07,136.22],['山梨',35.66,138.57],['長野',36.65,138.18],['岐阜',35.39,136.72],['静岡',34.98,138.38],['愛知',35.18,136.91],['三重',34.73,136.51],['滋賀',35.00,135.87],['京都',35.02,135.76],['大阪',34.69,135.52],['兵庫',34.69,135.18],['奈良',34.69,135.83],['和歌山',34.23,135.17],['鳥取',35.50,134.24],['島根',35.47,133.05],['岡山',34.66,133.93],['広島',34.40,132.46],['山口',34.19,131.47],['徳島',34.07,134.56],['香川',34.34,134.04],['愛媛',33.84,132.77],['高知',33.56,133.53],['福岡',33.61,130.42],['佐賀',33.25,130.30],['長崎',32.74,129.87],['熊本',32.79,130.74],['大分',33.24,131.61],['宮崎',31.91,131.42],['鹿児島',31.56,130.56],['沖縄',26.21,127.68]];
+const prefOpts=sel=>'<option value="">選ぶ</option>'+PREF.map((x,i)=>`<option value="${i}"${String(sel)===String(i)?' selected':''}>${x[0]}</option>`).join('');
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';if(v==='')localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{}return ''};
+let btime=ls('holos-star-btime'),bpref=ls('holos-star-bpref'),place=ls('holos-place');
+const SAMPLE_BTIME='09:30',SAMPLE_BPREF='12';
+const bTime=()=>demo==='mine'?btime:SAMPLE_BTIME,bPref=()=>demo==='mine'?bpref:SAMPLE_BPREF;
+function birthUTC(date){const[y,m,d]=date.split('-').map(Number);const t=bTime();if(/^\d{2}:\d{2}$/.test(t)){const[hh,mm]=t.split(':').map(Number);return new Date(Date.UTC(y,m-1,d,hh-9,mm))}return new Date(Date.UTC(y,m-1,d,3,0))}
+function ascOf(date){const t=bTime(),pf=PREF[+bPref()];if(!/^\d{2}:\d{2}$/.test(t)||!bPref()||!pf)return null;return ascendant(birthUTC(date),pf[1],pf[2])}
+
+const SAMPLE_BIRTH='1980-04-12';
+function birthBase(date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return null;const[y,m,d]=date.split('-').map(Number);if(y<1900||y>2099)return null;
+  const lon=longitudes(birthUTC(date)),timed=/^\d{2}:\d{2}$/.test(bTime()); // noon in Japan when the time is unknown
+  const tot={火:0,地:0,風:0,水:0},rows=[];
+  for(const[b,l]of Object.entries(lon)){const k=Math.floor(l/30),el=SIGN_EL[k%4],w=b==='Sun'||b==='Moon'?2:1,deg=l%30,near=!timed&&(b==='Moon'?(deg<6.6||deg>23.4):(deg<.6||deg>29.4));tot[el]+=w;rows.push({b,sign:SIGNS[k],el,w,near})}
+  return{tot,rows}}
+const topEls=bb=>{const mx=Math.max(...Object.values(bb.tot));return['火','風','水','地'].filter(el=>bb.tot[el]===mx).join('と')};
+const baseDate=()=>demo==='mine'?birth:SAMPLE_BIRTH;
+
+// ---------- today's sign ----------
+const ELC={火:'--fire',風:'--air',水:'--water',地:'--earth'},ELEN={火:'Fire',風:'Air',水:'Water',地:'Earth'};
+const SEKKI=[[1,5,'小寒','寒さが深まりはじめるころ。'],[1,20,'大寒','一年でいちばん寒いころ。'],[2,4,'立春','暦の上で、春がはじまる日。'],[2,19,'雨水','雪が雨にかわり、氷がとけはじめるころ。'],[3,5,'啓蟄','土の中の虫が、目をさますころ。'],[3,20,'春分','昼と夜の長さが、ほぼ同じになる日。'],[4,4,'清明','草や木が、明るく清らかに見えるころ。'],[4,20,'穀雨','田畑をうるおす雨が降るころ。'],[5,5,'立夏','暦の上で、夏がはじまる日。'],[5,21,'小満','草木がしげり、満ちていくころ。'],[6,5,'芒種','稲や麦の種をまくころ。'],[6,21,'夏至','一年でいちばん昼が長い日。'],[7,7,'小暑','暑さが少しずつ強まるころ。'],[7,22,'大暑','一年でいちばん暑いころ。'],[8,7,'立秋','暦の上で、秋がはじまる日。'],[8,23,'処暑','暑さがやわらぎはじめるころ。'],[9,7,'白露','草に白い露がつくころ。'],[9,23,'秋分','昼と夜の長さが、ほぼ同じになる日。'],[10,8,'寒露','露が冷たく感じられるころ。'],[10,23,'霜降','霜がおりはじめるころ。'],[11,7,'立冬','暦の上で、冬がはじまる日。'],[11,22,'小雪','山に雪が見えはじめるころ。'],[12,7,'大雪','雪が本格的に降りはじめるころ。'],[12,22,'冬至','一年でいちばん昼が短い日。']];
+function sekki(date){const[,m,d]=date.split('-').map(Number);let cur=SEKKI[SEKKI.length-1];for(const x of SEKKI){if(m>x[0]||(m===x[0]&&d>=x[1]))cur=x}return cur}
+const G={
+ flame:'<path d="M60 18c10 18 22 30 22 50a22 22 0 0 1-44 0c0-13 7-21 12-31 2 9 6 13 9 15 3-11 2-22 1-34z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="2"/><path d="M60 66c4 6 7 9 7 15a7 7 0 0 1-14 0c0-5 3-9 7-15z" fill="currentColor"/><path d="M36 104h48" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ sun:'<circle cx="60" cy="60" r="18" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="2"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round">'+Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return`<path d="M${60+Math.cos(a)*26} ${60+Math.sin(a)*26}L${60+Math.cos(a)*(i%2?36:42)} ${60+Math.sin(a)*(i%2?36:42)}"/>`}).join('')+'</g>',
+ feather:'<path d="M88 16C64 26 44 52 38 88c18-6 40-30 50-72z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2"/><path d="M88 16C70 44 52 70 30 104" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><g stroke="currentColor" stroke-width="1.2" opacity=".7"><path d="M74 36l-14-2M68 46l-16-1M62 56l-16 1M56 66l-14 3M80 28l6 8M74 40l8 6M68 50l7 7"/></g>',
+ bird:'<path d="M18 62c14-12 28-12 42 2 14-14 28-14 42-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M44 84c8-7 16-7 24 1 8-8 16-8 24-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".6"/><circle cx="60" cy="30" r="3" fill="currentColor" opacity=".5"/>',
+ moon:'<path d="M74 22a38 38 0 1 0 0 76a31 31 0 1 1 0-76z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="2"/><g fill="currentColor" opacity=".6"><circle cx="96" cy="34" r="1.6"/><circle cx="104" cy="58" r="1.2"/><circle cx="92" cy="86" r="1.4"/></g>',
+ spring:'<path d="M60 18c8 12 12 18 12 25a12 12 0 0 1-24 0c0-7 4-13 12-25z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="2"/><g fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="60" cy="80" rx="16" ry="6"/><ellipse cx="60" cy="80" rx="30" ry="11" opacity=".7"/><ellipse cx="60" cy="80" rx="44" ry="16" opacity=".4"/></g>',
+ stone:'<g fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="2"><ellipse cx="60" cy="92" rx="34" ry="13"/><ellipse cx="60" cy="68" rx="24" ry="11"/><ellipse cx="60" cy="48" rx="15" ry="8"/></g><path d="M24 106h72" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>',
+ seed:'<ellipse cx="60" cy="88" rx="13" ry="9" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="2"/><path d="M60 80C60 62 58 48 60 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M60 50c-14 0-22-8-24-18 12-1 22 5 24 18zM60 40c10-2 18-10 18-20-10 0-17 8-18 20z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.8"/><path d="M30 100h60" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>'};
+const TAROT_CREDIT='Wikimedia Commons（パブリックドメイン）';
+const CARDS=[
+ {id:'T00',name:'愚者',en:'The Fool',el:'風',img:'assets/tarot/T00.jpg',msg:'まだ何も決まっていなくて、身軽に動ける日かもしれません。',act:'行ったことのない道を、少しだけ歩いてみましょう。',night:'今日、はじめてしたことはありましたか。'},
+ {id:'T01',name:'魔術師',en:'The Magician',el:'風',img:'assets/tarot/T01.jpg',msg:'手もとにあるもので、何かを始められる日かもしれません。',act:'いま持っている道具で、できることを一つ。',night:'今日、自分の手でつくったり、進めたりしたことは何でしたか。'},
+ {id:'T02',name:'女教皇',en:'The High Priestess',el:'水',img:'assets/tarot/T02.jpg',msg:'答えを急がず、自分の気持ちを確かめたい日かもしれません。',act:'寝る前に、今日感じたことを三行だけ。',night:'今日、言葉にしなかった気持ちはありましたか。'},
+ {id:'T03',name:'女帝',en:'The Empress',el:'地',img:'assets/tarot/T03.jpg',msg:'育てること、味わうことに目が向く日かもしれません。',act:'好きなものを、ゆっくり味わって食べましょう。',night:'今日、満たされたと感じたのはどんなときでしたか。'},
+ {id:'T04',name:'皇帝',en:'The Emperor',el:'火',img:'assets/tarot/T04.jpg',msg:'自分で決めて、形にしていける日かもしれません。',act:'先のばしにしていたことを、一つだけ決める。',night:'今日、自分で決めたことは何でしたか。'},
+ {id:'T05',name:'教皇',en:'The Hierophant',el:'地',img:'assets/tarot/T05.jpg',msg:'人から学ぶこと、教わることがある日かもしれません。',act:'信頼している人の言葉を、一つ思い出してみましょう。',night:'今日、だれかから受け取ったものはありましたか。'},
+ {id:'T06',name:'恋人',en:'The Lovers',el:'風',img:'assets/tarot/T06.jpg',msg:'選ぶこと、人とのつながりを考える日かもしれません。',act:'大切な人に、短い言葉を送ってみましょう。',night:'今日、気持ちが通じたと思えた人はいましたか。'},
+ {id:'T07',name:'戦車',en:'The Chariot',el:'水',img:'assets/tarot/T07.jpg',msg:'やると決めたことを、前に進めやすい日かもしれません。',act:'止まっていたことを、一歩だけ進める。',night:'今日、前に進めたことは何でしたか。'},
+ {id:'T08',name:'正義',en:'Justice',el:'風',img:'assets/tarot/T08.jpg',msg:'つり合いをとると、気持ちがすっきりする日かもしれません。',act:'やりすぎたことと、足りなかったことを一つずつ。',night:'今日、つり合いがとれていたことは何でしたか。'},
+ {id:'T09',name:'隠者',en:'The Hermit',el:'地',img:'assets/tarot/T09.jpg',msg:'ひとりで過ごす時間が、助けになる日かもしれません。',act:'十分だけ、ひとりで静かに過ごしましょう。',night:'今日、ひとりの時間に何を考えましたか。'},
+ {id:'T10',name:'運命の輪',en:'Wheel of Fortune',el:'火',img:'assets/tarot/T10.jpg',msg:'思いがけないめぐり合わせがある日かもしれません。',act:'いつもと少し違う選び方を、一つしてみましょう。',night:'今日、思いがけなかったことはありましたか。'},
+ {id:'T11',name:'力',en:'Strength',el:'火',img:'assets/tarot/T11.jpg',msg:'力まずに、やさしくふるまえる日かもしれません。',act:'力を入れすぎていることを、一つゆるめる。',night:'今日、やさしくできたのはどんなときでしたか。'},
+ {id:'T12',name:'吊るされた男',en:'The Hanged Man',el:'水',img:'assets/tarot/T12.jpg',msg:'見方を変えると、気づくことがある日かもしれません。',act:'いつもと反対の立場から、一つ考えてみましょう。',night:'今日、見方が変わったことはありましたか。'},
+ {id:'T13',name:'死神',en:'Death',el:'水',img:'assets/tarot/T13.jpg',msg:'何かが終わって、次が始まる区切りの日かもしれません。',act:'もう使っていないものを、一つ手放してみましょう。',night:'今日、区切りがついたことはありましたか。'},
+ {id:'T14',name:'節制',en:'Temperance',el:'火',img:'assets/tarot/T14.jpg',msg:'ちょうどよい加減が見つかる日かもしれません。',act:'水を一杯、ゆっくり飲む。',night:'今日、ちょうどよかったことは何でしたか。'},
+ {id:'T15',name:'悪魔',en:'The Devil',el:'地',img:'assets/tarot/T15.jpg',msg:'手放せないものに気づく日かもしれません。',act:'くせになっていることを、今日だけ一つ休む。',night:'今日、気づいた自分のくせはありましたか。'},
+ {id:'T16',name:'塔',en:'The Tower',el:'火',img:'assets/tarot/T16.jpg',msg:'思いがけない変化があっても、それで楽になることもある日かもしれません。',act:'予定が変わっても、深呼吸を一つ。',night:'今日、予定が変わってよかったことはありましたか。'},
+ {id:'T17',name:'星',en:'The Star',el:'風',img:'assets/tarot/T17.jpg',msg:'先の楽しみを、思い出せる日かもしれません。',act:'好きな景色を、ひとつ思いうかべてみましょう。',night:'今日、希望を感じたのはどんなときでしたか。'},
+ {id:'T18',name:'月',en:'The Moon',el:'水',img:'assets/tarot/T18.jpg',msg:'気持ちがゆらいで、はっきりしない日かもしれません。',act:'夜、窓から空を見てみましょう。',night:'今日、気持ちが落ち着かなかったのはどんなときでしたか。'},
+ {id:'T19',name:'太陽',en:'The Sun',el:'火',img:'assets/tarot/T19.jpg',msg:'気持ちが明るく、人と会うのが楽しい日かもしれません。',act:'朝の光を、少しだけ浴びてみましょう。',night:'今日、笑ったのはどんなときでしたか。'},
+ {id:'T20',name:'審判',en:'Judgement',el:'火',img:'assets/tarot/T20.jpg',msg:'昔のことや、昔の知り合いを思い出す日かもしれません。',act:'しばらく連絡していない人を、一人思い出してみましょう。',night:'今日、思い出したことは何でしたか。'},
+ {id:'T21',name:'世界',en:'The World',el:'地',img:'assets/tarot/T21.jpg',msg:'ひとつのことが仕上がって、区切りがつく日かもしれません。',act:'終わったことを一つ、ふり返ってみましょう。',night:'今日、仕上がったことは何でしたか。'}];
+let forceCard=null; // sample preview only
+const cardFor=date=>forceCard&&demo!=='mine'&&date===todayKey()?byId(forceCard):CARDS[[...(date+'sign')].reduce((a,c)=>(a*37+c.charCodeAt(0))%1000003,11)%CARDS.length];
+const OLD_ID={M02:'T02',M08:'T08',M09:'T09',M17:'T17'};
+const byId=id=>CARDS.find(c=>c.id===(OLD_ID[id]||id))||CARDS[0];
+let peek=false,peekCard=null,revealNow=false; // a sample card chosen without saving
+function drawSign(d){
+  const e=d.entries.at(-1),box=$('#sign');if(!e||e.date!==todayKey()){box.innerHTML='';return}
+  const id=e.sign||(demo!=='mine'?peekCard:null);
+  if(!id){box.className='sign';box.innerHTML=`<div class="fan"><h3>今日のしるし</h3><p>22枚の札をまぜて、伏せて並べました。気になる一枚を選んでください。</p><div class="row">${[-20,-13,-6.5,0,6.5,13,20].map((a,k)=>`<button type="button" data-pickcard style="transform:rotate(${a}deg);animation-delay:${k*70}ms" aria-label="${k+1}枚目の札"></button>`).join('')}</div></div>`;return}
+  const c=byId(id),open=true,[,,sn,sd]=sekki(e.date);
+  const art=c.img?`<img src="${c.img}" alt="${c.name}の札。古いタロットの絵" loading="lazy">`:`<svg viewBox="0 0 120 120" aria-hidden="true">${G[c.g]}</svg>`;
+  box.className='sign'+(open?' open':'');box.style.setProperty('--ec',`var(${ELC[c.el]})`);
+  box.innerHTML=`<div class="sign-inner" style="transform:none">
+  <div class="sign-face sign-front${revealNow?' reveal':''}"><p class="season"><span>二十四節気</span><b>${sn}</b><span>${sd}</span></p>
+  <div class="sign-body"><div class="sign-art">${art}</div><div><p class="eyebrow" style="font:italic 12px var(--serif);letter-spacing:.14em;color:var(--soft);margin:0">Today's sign</p><h3 class="sign-name">${c.name}</h3><p class="sign-el">${c.el}のエレメント / ${ELEN[c.el]}${c.en?' · '+c.en:''}</p><p class="sign-msg">${c.msg}</p><p class="sign-act"><b>今日の小さなこと</b>　${c.act}</p></div></div>
+  ${c.img?`<p class="sign-credit">札の絵：${TAROT_CREDIT}</p>`:''}</div></div>`;revealNow=false;
+}
+
+// 易経 64卦（文王の順）。上卦・下卦、短い名と読み、HOLOS のやさしい言葉（古典の訳ではない）。
+const TRI={乾:{img:'天',l:[1,1,1]},兌:{img:'沢',l:[1,1,0]},離:{img:'火',l:[1,0,1]},震:{img:'雷',l:[1,0,0]},巽:{img:'風',l:[0,1,1]},坎:{img:'水',l:[0,1,0]},艮:{img:'山',l:[0,0,1]},坤:{img:'地',l:[0,0,0]}};
+const HEX=[
+ ['乾','乾','乾','けん','力が満ちて、まっすぐ前へ進める時かもしれません。','やると決めたことを、一つ始める。'],
+ ['坤','坤','坤','こん','まわりを受けとめて、支える役が合っている時かもしれません。','だれかの話を、最後まで聞く。'],
+ ['坎','震','屯','ちゅん','はじまりは、少しもたつくものかもしれません。','あせらず、最初の一歩だけ決める。'],
+ ['艮','坎','蒙','もう','まだ知らないことを、学べる時かもしれません。','わからないことを、一つ人に聞く。'],
+ ['坎','乾','需','じゅ','待つことが、いちばんの近道かもしれません。','急ぎの返事を、ひと晩おいてみる。'],
+ ['乾','坎','訟','しょう','言い合いより、引くことで楽になる時かもしれません。','言い返したい言葉を、一つのみこむ。'],
+ ['坤','坎','師','し','まわりと足並みをそろえると、うまくいく時かもしれません。','一緒に動く人と、予定を確かめる。'],
+ ['坎','坤','比','ひ','人と親しくなれる時かもしれません。','近くの人に、こちらから声をかける。'],
+ ['巽','乾','小畜','しょうちく','小さく蓄えておく時かもしれません。','使わずにとっておくものを、一つ決める。'],
+ ['乾','兌','履','り','足もとに気をつけて進めば、大丈夫な時かもしれません。','ていねいな言葉を、一つ多く使う。'],
+ ['坤','乾','泰','たい','ものごとがうまく回り、人とも話が通じやすい時かもしれません。','うまくいっていることに、ありがとうを言う。'],
+ ['乾','坤','否','ひ','話がかみ合いにくい時。無理をしないことが大事かもしれません。','今日は、ひとつ予定を減らす。'],
+ ['乾','離','同人','どうじん','仲間と同じ目標に向かえる時かもしれません。','同じことを好きな人と、話してみる。'],
+ ['離','乾','大有','たいゆう','すでに、たくさんのものを持っている時かもしれません。','持っているもので、だれかを喜ばせる。'],
+ ['坤','艮','謙','けん','ひかえめでいることが、力になる時かもしれません。','手がらを、だれかにゆずってみる。'],
+ ['震','坤','予','よ','楽しみの準備をする時かもしれません。','楽しみな予定を、一つ入れる。'],
+ ['兌','震','随','ずい','流れに従うと、楽に進める時かもしれません。','人のすすめに、一つ乗ってみる。'],
+ ['艮','巽','蠱','こ','放っておいたことを、立て直す時かもしれません。','放っておいたことを、一つ片づける。'],
+ ['坤','兌','臨','りん','よいことが近づいてくる時かもしれません。','会いたい人に、会う約束をする。'],
+ ['巽','坤','観','かん','よく見て、ようすをつかむ時かもしれません。','急いで決めずに、一日ようすを見る。'],
+ ['離','震','噬嗑','ぜいごう','じゃまになっているものを、はっきりさせる時かもしれません。','気になっていることを、紙に書き出す。'],
+ ['艮','離','賁','ひ','かざることで、気持ちが上向く時かもしれません。','花や小物を、一つ飾る。'],
+ ['艮','坤','剥','はく','終わっていくものを、無理に引きとめない時かもしれません。','いらなくなったものを、一つ手放す。'],
+ ['坤','震','復','ふく','もとの調子が、少しずつもどる時かもしれません。','早めに寝て、明日に備える。'],
+ ['乾','震','无妄','むぼう','あれこれ考えず、自然にまかせる時かもしれません。','計算しないで、思ったとおりに一つ動く。'],
+ ['艮','乾','大畜','たいちく','力をたくわえ、学ぶことを深める時かもしれません。','読みかけの本を、少し読む。'],
+ ['艮','震','頤','い','何を食べ、何を話すかを見直す時かもしれません。','ゆっくり噛んで、食事をする。'],
+ ['兌','巽','大過','たいか','荷が重すぎる時。少し下ろしてもいいのかもしれません。','抱えすぎていることを、一つ人に頼む。'],
+ ['坎','坎','坎','かん','むずかしさが重なる時。気持ちを落とさずに進むことが大事かもしれません。','いつもの習慣を、ひとつ守る。'],
+ ['離','離','離','り','明るい気持ちで、人とつながれる時かもしれません。','明るい場所で、少しすごす。'],
+ ['兌','艮','咸','かん','人の気持ちに、素直に心が動く時かもしれません。','心が動いたことを、だれかに伝える。'],
+ ['震','巽','恒','こう','続けることが、力になる時かもしれません。','毎日していることを、今日も続ける。'],
+ ['乾','艮','遯','とん','一歩しりぞくと、よく見える時かもしれません。','無理なさそいを、ひとつ断る。'],
+ ['震','乾','大壮','たいそう','勢いがある時。強く出すぎないことが大事かもしれません。','言いすぎたかなと思ったら、ひとこと足す。'],
+ ['離','坤','晋','しん','少しずつ、上向いていく時かもしれません。','朝のうちに、大事なことを一つ。'],
+ ['坤','離','明夷','めいい','目立たず、力をたくわえておく時かもしれません。','今日は目立たず、静かにすごす。'],
+ ['巽','離','家人','かじん','家や身近な人との時間が大事な時かもしれません。','家の中を、一か所ととのえる。'],
+ ['離','兌','睽','けい','考えがすれ違う時。ちがいを楽しめるかもしれません。','自分とちがう意見を、一つ聞いてみる。'],
+ ['坎','艮','蹇','けん','足が止まる時。助けを借りてもいいのかもしれません。','困っていることを、人に話す。'],
+ ['震','坎','解','かい','こじれていたことが、ほどけていく時かもしれません。','こじれていたことに、ひと区切りつける。'],
+ ['艮','兌','損','そん','持ちものや予定を減らすと、気持ちが楽になる時かもしれません。','買いたいものを、ひとつ見送る。'],
+ ['巽','震','益','えき','人のためにしたことが、返ってくる時かもしれません。','小さな手助けを、一つする。'],
+ ['兌','乾','夬','かい','きっぱり決めるとよい時かもしれません。','迷っていたことに、答えを出す。'],
+ ['乾','巽','姤','こう','思いがけない出会いがある時かもしれません。','初めての人と、少し話してみる。'],
+ ['兌','坤','萃','すい','人が集まる時かもしれません。','集まりに、顔を出してみる。'],
+ ['坤','巽','升','しょう','少しずつ、積み重ねていける時かもしれません。','エレベーターより、階段を使ってみる。'],
+ ['兌','坎','困','こん','思うようにいかない時。言葉より行いが届くかもしれません。','言いわけをせず、できることを一つする。'],
+ ['坎','巽','井','せい','いつもそこにある大切なものに、気づく時かもしれません。','水を一杯、ゆっくり飲む。'],
+ ['兌','離','革','かく','あらためる時が来ているかもしれません。','いつものやり方を、一つ変えてみる。'],
+ ['離','巽','鼎','てい','新しいものを、育てていける時かもしれません。','ていねいに、料理を一品つくる。'],
+ ['震','震','震','しん','おどろくことがあっても、落ち着いていられる時かもしれません。','深呼吸を三回する。'],
+ ['艮','艮','艮','ごん','止まって、じっとするとよい時かもしれません。','五分だけ、何もしない時間をつくる。'],
+ ['巽','艮','漸','ぜん','ゆっくり進むのがよい時かもしれません。','急がない予定を、一つ組む。'],
+ ['震','兌','帰妹','きまい','あせって決めないほうがよい時かもしれません。','大きな約束は、明日に回す。'],
+ ['震','離','豊','ほう','うれしいことが多く、気持ちも明るい時かもしれません。','いまあるよろこびを、書きとめる。'],
+ ['離','艮','旅','りょ','荷物を減らして、身軽でいたい時かもしれません。','かばんの中を、軽くする。'],
+ ['巽','巽','巽','そん','やわらかい言い方のほうが、相手に届く時かもしれません。','言いたいことを、やわらかく伝える。'],
+ ['兌','兌','兌','だ','よろこびを分け合える時かもしれません。','笑える話を、一つだれかとする。'],
+ ['巽','坎','渙','かん','ためこんでいたものを、少しずつ手放せる時かもしれません。','こわばったところを、ゆっくりのばす。'],
+ ['坎','兌','節','せつ','区切りをつけると、楽になる時かもしれません。','やめる時間を、先に決めておく。'],
+ ['巽','兌','中孚','ちゅうふ','まごころが、通じる時かもしれません。','思っていることを、正直に一つ話す。'],
+ ['震','艮','小過','しょうか','小さなことを、ていねいにするとよい時かもしれません。','いつもより、少しだけていねいに。'],
+ ['坎','離','既済','きせい','ひとまず整った時。気をゆるめすぎないのが大事かもしれません。','できたことを、もう一度見直す。'],
+ ['離','坎','未済','びせい','まだ途中で、これから先がある時かもしれません。','途中のことを、一歩だけ進める。']];
+
+let peekI=null; // a sample cast, not saved
+function hexOf(lines){const yang=lines.map(v=>v%2),key=a=>Object.keys(TRI).find(k=>TRI[k].l.join('')===a.join(''));const lo=key(yang.slice(0,3)),up=key(yang.slice(3,6));const i=HEX.findIndex(h=>h[0]===up&&h[1]===lo);return{i,h:HEX[i]}}
+function castLines(){const c=()=>{const a=new Uint8Array(1);crypto.getRandomValues(a);return a[0]%2?3:2};return Array.from({length:6},()=>c()+c()+c())}
+function drawIching(d,animate){
+  const box=$('#iching'),e=d.entries.at(-1);
+  if(!e||e.date!==todayKey()||!(e.sign||(demo!=='mine'&&peekCard))){box.innerHTML='';return}
+  const lines=demo==='mine'?e.iching:(peekI||null);
+  if(!lines){box.innerHTML='<button class="ask" type="button" id="castBtn">もう少しアドバイスがほしいときは<b>易をひとつ立てる</b><small>I Ching, one hexagram</small></button>';return}
+  const {i,h}=hexOf(lines),name=h[0]===h[1]?`${h[2]}為${TRI[h[0]].img}`:`${TRI[h[0]].img}${TRI[h[1]].img}${h[2]}`;
+  const step=animate&&!reduce.matches?380:0;
+  box.innerHTML=`<div class="ic"><div class="yao" aria-label="六本の線">${lines.map((v,k)=>`<i class="${v%2?'yang':'yin'}" style="animation-delay:${k*step}ms">${v%2?'<b></b>':'<b></b><b></b>'}</i>`).join('')}</div>
+  <div class="words" style="animation-delay:${6*step+200}ms"><span class="sym" aria-hidden="true">${String.fromCodePoint(0x4DC0+i)}</span><h3>${name}</h3><p class="rd">${h[3]}　第${i+1}卦</p><p class="msg">${h[4]}</p><p class="act"><b>今日の小さなこと</b>　${h[5]}</p></div>
+  <p class="src">易経の六十四卦より。言葉は、HOLOSがあなたのためにお渡ししています。</p></div>`;
+}
+
+
+// ---------- the person's daily sky (sample values) ----------
+const ASP=[[0,'重なる',8],[60,'やわらかく助け合う',4],[90,'少しぶつかる',6],[120,'調和する',6],[180,'向かい合う',6]];
+const ASPMSG={
+ 'Sun-重なる':'今日の月が、生まれた日の太陽に重なっています。自分らしさを出しやすい日かもしれません。',
+ 'Moon-重なる':'今日の月が、生まれた日の月に重なっています。気持ちが素直に出やすい日かもしれません。',
+ 'Sun-調和する':'今日の月が、生まれた日の太陽と調和する位置にあります。ものごとを進めやすい日かもしれません。',
+ 'Moon-調和する':'今日の月が、生まれた日の月と調和する位置にあります。気持ちが落ち着きやすい日かもしれません。',
+ 'Sun-やわらかく助け合う':'今日の月が、生まれた日の太陽をやわらかく後押しする位置にあります。人の手を借りるとうまくいきやすい日かもしれません。',
+ 'Moon-やわらかく助け合う':'今日の月が、生まれた日の月をやわらかく後押しする位置にあります。人と話すと、気持ちが楽になる日かもしれません。',
+ 'Sun-少しぶつかる':'今日の月が、生まれた日の太陽と少しぶつかる位置にあります。思いどおりにいかないことがあっても、あせらずにいきましょう。',
+ 'Moon-少しぶつかる':'今日の月が、生まれた日の月と少しぶつかる位置にあります。気持ちがゆれやすい日かもしれません。',
+ 'Sun-向かい合う':'今日の月が、生まれた日の太陽の向かい側にあります。人の意見と自分の考えのあいだで、つり合いをとる日かもしれません。',
+ 'Moon-向かい合う':'今日の月が、生まれた日の月の向かい側にあります。人に合わせすぎて、疲れないようにしましょう。'};
+const NUMMSG=['','新しいことを、一つ始めやすい日かもしれません。','人と力を合わせると、うまくいきやすい日かもしれません。','話したり、楽しんだりすることが合う日かもしれません。','こつこつ片づけたり、整えたりするのに向いた日かもしれません。','いつもと少しちがうことを、してみたくなる日かもしれません。','家族や身近な人を、大切にしたくなる日かもしれません。','ひとりで考えたり、ふり返ったりするのに合う日かもしれません。','やってきたことを、形にしやすい日かもしれません。','ひと区切りをつけて、手放すのに合う日かもしれません。'];
+const red=n=>{while(n>9)n=String(n).split('').reduce((a,c)=>a+ +c,0);return n};
+function personalDay(birthDate,now){const[,bm,bd]=birthDate.split('-').map(Number);const py=red(bm+bd+String(now.getFullYear()).split('').reduce((a,c)=>a+ +c,0));const pm=red(py+now.getMonth()+1);return red(pm+now.getDate())}
+function natalLon(date){return longitudes(birthUTC(date))}
+function dailySky(birthDate,now){
+  const nat=natalLon(birthDate),tr=longitudes(now),bb=birthBase(birthDate);
+  let best=null;for(const t of ['Sun','Moon']){const dd=Math.abs(((tr.Moon-nat[t]+540)%360)-180);for(const[a,name,orb]of ASP){const off=Math.abs(dd-a);if(off<=orb&&(!best||off<best.off))best={t,name,off}}}
+  const mk=Math.floor(tr.Moon/30),mel=SIGN_EL[mk%4],top=topEls(bb);
+  const elLine=top.includes(mel)?`今日の月は${SIGNS[mk]}で、${mel}のエレメント。あなたの生まれた日の空に多い${mel}と同じなので、いつもの自分のままで動きやすい日かもしれません。`:`今日の月は${SIGNS[mk]}で、${mel}のエレメント。あなたの生まれた日の空に多い${top}とはちがう性質なので、いつもとちがう気分を楽しめるかもしれません。`;
+  const mr=lastMoonReturn(now,nat.Moon),mrEl=mr?SIGN_EL[Math.floor(longitudes(mr).Sun/30)%4]:null;
+  return{mr,mrEl,asc:ascOf(birthDate),nat,tr,best,asp:best?ASPMSG[best.t+'-'+best.name]:'今日の月は、生まれた日の太陽とも月とも、とくに強い角度をつくっていません。ふだんどおりの一日になりやすいかもしれません。',elLine,num:personalDay(birthDate,now)}}
+
+const GL={Sun:'☉',Moon:'☽',Mercury:'☿',Venus:'♀',Mars:'♂',Jupiter:'♃',Saturn:'♄',Uranus:'♅',Neptune:'♆',Pluto:'♇'},ZG='♈♉♊♋♌♍♎♏♐♑♒♓';
+function wheel(nat,tr,best,asc){const C=130,pt=(lon,r)=>{const a=(180+lon)*Math.PI/180;return[C+r*Math.cos(a),C-r*Math.sin(a)]};
+  let h=`<circle cx="${C}" cy="${C}" r="124" fill="none" stroke="var(--line)"/><circle cx="${C}" cy="${C}" r="104" fill="none" stroke="var(--line)"/><circle cx="${C}" cy="${C}" r="58" fill="none" stroke="var(--line)"/>`;
+  for(let i=0;i<12;i++){const[x1,y1]=pt(i*30,104),[x2,y2]=pt(i*30,124),[tx,ty]=pt(i*30+15,114);h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--line)"/><text x="${tx}" y="${ty+4}" text-anchor="middle" font-size="11" fill="var(--soft)">${ZG[i]}&#xFE0E;</text>`}
+  const place=(set,r0,col)=>{const ks=Object.keys(set).sort((a,b)=>set[a]-set[b]);let prev=-99,step=0;return ks.map(k=>{const l=set[k];step=(l-prev<7)?step+1:0;prev=l;const[x,y]=pt(l,r0-step*11);return`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" fill="${col}">${GL[k]}&#xFE0E;</text>`}).join('')};
+  if(best){const[a,b]=pt(tr.Moon,92),[c,d]=pt(nat[best.t],62);h+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3"/>`}
+  if(asc!=null){const[a,b]=pt(asc,124),[c,d]=pt(asc,58);h+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--ink)" stroke-width="1.4"/><text x="${pt(asc,134)[0]}" y="${pt(asc,134)[1]+3}" text-anchor="middle" font-size="9" fill="var(--ink)" style="font-family:var(--serif)">ASC</text>`}
+  h+=place(nat,46,'var(--ink)')+place(tr,92,'var(--accent)');
+  return`<svg class="wheel" viewBox="-14 -14 288 288" role="img" aria-label="生まれた日の星と今日の星の図">${h}</svg><p class="wheel-key">内側：生まれた日の星　外側：今日の星</p>`}
+function drawFortune(d){
+  const box=$('#fortune'),e=d.entries.at(-1);if(!e||e.date!==todayKey()){box.innerHTML='';return}
+  const bd=baseDate();
+  if(!birthBase(bd)){box.innerHTML='<div class="fortune"><h3>あなたの今日の星まわり</h3><p class="en">Your sky today</p><p style="margin:0;font-size:15px">生まれた日を入れると、毎日、生まれた日の空と今日の空を重ねた読みが届きます。</p><button type="button" id="toBirth">生まれた日を入れる</button></div>';box.firstElementChild.insertAdjacentHTML('beforeend',consDl(e,true));return}
+  const f=dailySky(bd,new Date());
+  box.innerHTML=`<div class="fortune"><h3>あなたの今日の星まわり</h3><p class="en">Your sky today</p>${wheel(f.nat,f.tr,f.best,f.asc)}<dl><dt>月とあなたの星</dt><dd>${f.asp}</dd><dt>今日の月</dt><dd>${f.elLine}</dd>${consDl(e)}<dt>今日の数（数秘のパーソナルデー）</dt><dd><b>${f.num}</b>${NUMMSG[f.num]}</dd>${f.mr?`<dt>あなたの今月（ムーンリターン）・有料版の見本</dt><dd>${f.mr.getMonth()+1}月${f.mr.getDate()}日に、月が生まれた日の月の位置に戻りました。そこから${Math.floor((new Date()-f.mr)/864e5)+1}日目です。今月のあなたは${f.mrEl}のエレメントの月。${MONTH_MSG[f.mrEl]}</dd>`:''}</dl><p class="fine">見本の値です。星の位置はこのアプリの中で計算していて、天文暦の検算はまだです。${/^\d{2}:\d{2}$/.test(bTime())?'生まれた時刻を入れて計算しています。':'生まれた時刻がわからないときは、正午としています。'}「今日の数」は、数秘のパーソナルデーの出し方で出した、あなたの今日の数です。${demo!=='mine'?'見本では、架空の生まれた日を使っています。':''}</p></div>`}
+
+
+// ---------- outside weather ----------
+const WXN={sun:'晴れ',cloud:'くもり',rain:'雨',snow:'雪'};
+let wx={w:null,t:'',auto:false},wxTried='';
+function wxFromCode(c){if(c<=1)return'sun';if(c<=48)return'cloud';if((c>=71&&c<=77)||c===85||c===86)return'snow';return'rain'}
+async function autoWx(){const k=todayKey()+place;if(wxTried===k||!place||wx.w)return;wxTried=k;const pf=PREF[+place];if(!pf)return;
+  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pf[1]}&longitude=${pf[2]}&current=temperature_2m,weather_code&timezone=Asia%2FTokyo`);const j=await r.json();if(wx.w)return;wx={w:wxFromCode(j.current.weather_code),t:String(Math.round(j.current.temperature_2m)),auto:true};drawWx()}
+  catch{wx.auto='fail';drawWx()}}
+function drawWx(){const box=$('#wx');if(!box)return;
+  box.innerHTML=`<h2>外のお天気</h2><div class="chips">${Object.entries(WXN).map(([k,v])=>`<button type="button" data-wx="${k}" aria-pressed="${wx.w===k}">${v}</button>`).join('')}</div>
+  <div class="row2"><label>気温 <input id="wxT" type="number" inputmode="decimal" step="1" value="${wx.t}" placeholder="—">℃</label><label>いまいる場所 <select id="placeIn">${prefOpts(place)}</select></label></div>
+  <p class="auto">${wx.auto===true?`${PREF[+place][0]}のお天気を自動で入れました。違っていたら直してください。`:wx.auto==='fail'?'自動のお天気は、いまは読みこめませんでした。手で選んでください。':place?'':'いまいる場所を選ぶと、お天気と気温を自動で入れます。'}</p>`;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wx]');if(!b)return;wx.w=wx.w===b.dataset.wx?null:b.dataset.wx;wx.auto=false;drawWx()});
+document.addEventListener('input',e=>{if(e.target.id==='wxT'){wx.t=e.target.value;wx.auto=false}});
+document.addEventListener('change',e=>{if(e.target.id==='placeIn'){place=e.target.value;ls('holos-place',place);wx={w:null,t:'',auto:false};drawWx();autoWx()}});
+
+// ---------- render ----------
+const TODAY=todayKey(),pad=n=>String(n).padStart(2,'0');
+const KOU=[['東風解凍','はるかぜこおりをとく'],['黄鶯睍睆','うぐいすなく'],['魚上氷','うおこおりをいずる'],['土脉潤起','つちのしょううるおいおこる'],['霞始靆','かすみはじめてたなびく'],['草木萌動','そうもくめばえいずる'],['蟄虫啓戸','すごもりむしとをひらく'],['桃始笑','ももはじめてさく'],['菜虫化蝶','なむしちょうとなる'],['雀始巣','すずめはじめてすくう'],['桜始開','さくらはじめてひらく'],['雷乃発声','かみなりすなわちこえをはっす'],['玄鳥至','つばめきたる'],['鴻雁北','こうがんかえる'],['虹始見','にじはじめてあらわる'],['葭始生','あしはじめてしょうず'],['霜止出苗','しもやんでなえいずる'],['牡丹華','ぼたんはなさく'],['蛙始鳴','かわずはじめてなく'],['蚯蚓出','みみずいずる'],['竹笋生','たけのこしょうず'],['蚕起食桑','かいこおきてくわをはむ'],['紅花栄','べにばなさかう'],['麦秋至','むぎのときいたる'],['螳螂生','かまきりしょうず'],['腐草為螢','くされたるくさほたるとなる'],['梅子黄','うめのみきばむ'],['乃東枯','なつかれくさかるる'],['菖蒲華','あやめはなさく'],['半夏生','はんげしょうず'],['温風至','あつかぜいたる'],['蓮始開','はすはじめてひらく'],['鷹乃学習','たかすなわちわざをならう'],['桐始結花','きりはじめてはなをむすぶ'],['土潤溽暑','つちうるおうてむしあつし'],['大雨時行','たいうときどきふる'],['涼風至','すずかぜいたる'],['寒蝉鳴','ひぐらしなく'],['蒙霧升降','ふかききりまとう'],['綿柎開','わたのはなしべひらく'],['天地始粛','てんちはじめてさむし'],['禾乃登','こくものすなわちみのる'],['草露白','くさのつゆしろし'],['鶺鴒鳴','せきれいなく'],['玄鳥去','つばめさる'],['雷乃収声','かみなりすなわちこえをおさむ'],['蟄虫坏戸','むしかくれてとをふさぐ'],['水始涸','みずはじめてかるる'],['鴻雁来','こうがんきたる'],['菊花開','きくのはなひらく'],['蟋蟀在戸','きりぎりすとにあり'],['霜始降','しもはじめてふる'],['霎時施','こさめときどきふる'],['楓蔦黄','もみじつたきばむ'],['山茶始開','つばきはじめてひらく'],['地始凍','ちはじめてこおる'],['金盞香','きんせんかさく'],['虹蔵不見','にじかくれてみえず'],['朔風払葉','きたかぜこのはをはらう'],['橘始黄','たちばなはじめてきばむ'],['閉塞成冬','そらさむくふゆとなる'],['熊蟄穴','くまあなにこもる'],['鱖魚群','さけのうおむらがる'],['乃東生','なつかれくさしょうず'],['麋角解','さわしかのつのおつる'],['雪下出麦','ゆきわたりてむぎのびる'],['芹乃栄','せりすなわちさかう'],['水泉動','しみずあたたかをふくむ'],['雉始雊','きじはじめてなく'],['款冬華','ふきのはなさく'],['水沢腹堅','さわみずこおりつめる'],['鶏始乳','にわとりはじめてとやにつく']];
+const SEK24=['立春','雨水','啓蟄','春分','清明','穀雨','立夏','小満','芒種','夏至','小暑','大暑','立秋','処暑','白露','秋分','寒露','霜降','立冬','小雪','大雪','冬至','小寒','大寒'];
+const SEALS=['赤い竜','白い風','青い夜','黄色い種','赤い蛇','白い世界の橋渡し','青い手','黄色い星','赤い月','白い犬','青い猿','黄色い人','赤い空歩く人','白い魔法使い','青い鷲','黄色い戦士','赤い地球','白い鏡','青い嵐','黄色い太陽'];
+const PL_JA={Mercury:'水星',Venus:'金星',Mars:'火星',Jupiter:'木星',Saturn:'土星',Uranus:'天王星',Neptune:'海王星'};
+const UDMSG=['','はじまりの数。','合わせる数。','表す数。','整える数。','変わる数。','いたわる数。','見つめる数。','実らせる数。','しめくくる数。'];
+function jdn(y,m,d){const a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045}
+function kinOf(y,m,d){ // 13の月の暦（ドリームスペル）: 2013-07-26 = KIN 164, 2月29日は数えない
+  const ref=jdn(2013,7,26),j=jdn(y,m,d);let leap=0;const lo=Math.min(ref,j),hi=Math.max(ref,j);
+  for(let yr=Math.min(2013,y)-1;yr<=Math.max(2013,y)+1;yr++){if((yr%4===0&&yr%100!==0)||yr%400===0){const f=jdn(yr,2,29);if(f>lo&&f<=hi)leap++}}
+  const n=(j-ref)+(j>=ref?-leap:leap);return((164-1+n)%260+260)%260+1}
+const SEK_EN={立春:'Start of Spring',雨水:'Rain Water',啓蟄:'Insects Awaken',春分:'Spring Equinox',清明:'Clear and Bright',穀雨:'Grain Rain',立夏:'Start of Summer',小満:'Grain Buds',芒種:'Grain in Ear',夏至:'Summer Solstice',小暑:'Minor Heat',大暑:'Major Heat',立秋:'Start of Autumn',処暑:'End of Heat',白露:'White Dew',秋分:'Autumn Equinox',寒露:'Cold Dew',霜降:'Frost Descends',立冬:'Start of Winter',小雪:'Minor Snow',大雪:'Major Snow',冬至:'Winter Solstice',小寒:'Minor Cold',大寒:'Major Cold'};
+const SEK_DIR={大雪:'taisetsu',冬至:'touji'};
+const SEK_PLATES={ // 節気ごとの絵。節気の中で、毎日1枚ずつ替わる（足りないときはくり返す）
+ 大雪:['ヴィクトール・シャルトン《雪のミュロル》1920年ごろ　クリーブランド美術館','レオン・クロール《冬の公園》1923年　クリーブランド美術館','ローザ・ボヌール《雪の中のイノシシ》1872〜77年ごろ　クリーブランド美術館','ヤン・フリフィール《冬の風景》1680〜1718年ごろ　クリーブランド美術館','ヤコブ・カッツ《オランダの町の冬の夜》1797年　クリーブランド美術館','アルマン・ギヨマン《セデル川の谷、白い霜》1903〜11年ごろ　クリーブランド美術館','ヴィルヘルム・フォン・コベル《雪の中、馬に乗る御者》1798年ごろ　メトロポリタン美術館','アルフレッド・シスレー《モレの通り、冬》1891年　メトロポリタン美術館'],
+ 冬至:['ジョージ・イネス《冬の空》1866年　クリーブランド美術館','ユージン・ヤンソン《夕べの気分、リディンゲ》1900年　クリーブランド美術館','ギュスターヴ・クールベ《アルプスの眺め、ダン・デュ・ミディ》1877年　クリーブランド美術館','フレデリック・エドウィン・チャーチ《サン・ペドロ修道院（雪の聖母）》1879年　クリーブランド美術館','チャールズ・バーチフィールド《冬の裏庭（捨てられたクリスマスツリー）》1917年　クリーブランド美術館','ウィリアム・ソマー《冬 No.1》1930年　クリーブランド美術館','バーレント・コルネリス・クックック《オランダの冬景色》1833年　メトロポリタン美術館','クリストッフェル・ファン・デン・ベルヘ《スケートをする人々のいる冬景色》1615〜20年ごろ　メトロポリタン美術館']};
+function plateOf(sek,t0,now){const L=SEK_PLATES[sek];if(!L)return null;const day=t0?Math.max(0,Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()))/864e5)):0,i=day%L.length;return[`assets/sekki/${SEK_DIR[sek]}/${String(i+1).padStart(2,'0')}.jpg`,L[i]+'（CC0）',day+1]}
+const MON_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function crossSun(target,from,dir){ // time the Sun reaches ecliptic longitude target, searching forward(1)/back(-1) up to 40 days
+  const f=t=>((longitudes(new Date(t)).Sun-target+540)%360)-180;let a=from,b=from+dir*40*864e5;
+  for(let t=a;dir>0?t<b:t>b;t+=dir*864e5){const t2=t+dir*864e5;if(Math.sign(f(t))!==Math.sign(f(t2))&&Math.abs(f(t)-f(t2))<10){let x=Math.min(t,t2),y=Math.max(t,t2);for(let i=0;i<30;i++){const mm=(x+y)/2;if(Math.sign(f(mm))===Math.sign(f(x)))x=mm;else y=mm}return new Date((x+y)/2)}}return null}
+function crossMoon(target,from){const f=t=>{const l=longitudes(new Date(t));return((elong(l)-target+540)%360)-180};
+  for(let t=from;t<from+31*864e5;t+=6*3600e3){const t2=t+6*3600e3;if(f(t)<0&&f(t2)>=0){let x=t,y=t2;for(let i=0;i<25;i++){const mm=(x+y)/2;if(f(mm)<0)x=mm;else y=mm}return new Date((x+y)/2)}}return null}
+const md=t=>t?pad(t.getMonth()+1)+'.'+pad(t.getDate()):'';const hm=t=>t?pad(t.getHours())+':'+pad(t.getMinutes()):'';
+const SEK_MOOD={立春:'暦の上の春のはじまり。まだ寒くても、新しいことの種をまくのに合う時季とされます。',雨水:'雪が雨に変わり、氷がとけはじめるころ。かたくなっていたものがゆるみやすい時季です。',啓蟄:'土の中の虫が動き出すころ。こもっていた気持ちも、外へ向かいやすくなります。',春分:'昼と夜の長さがほぼ同じになる日。つり合いを見直すのに合う時季です。',清明:'すべてが清らかで明るく見えるころ。外へ出て、景色を見るのが気持ちいい時季です。',穀雨:'穀物をうるおす雨が降るころ。始めたことを育てるのに合う時季です。',立夏:'暦の上の夏のはじまり。勢いがつき、動きが大きくなりやすい時季です。',小満:'草木がしだいに満ちてくるころ。できてきたことを確かめる時季です。',芒種:'稲や麦の種をまくころ。手を動かして、形にしていく時季です。',夏至:'一年でいちばん昼が長い日。光がいちばん強い時季です。',小暑:'暑さが本格的になる手前。体を休める時間も大切にしたい時季です。',大暑:'一年でいちばん暑いころ。無理をせず、涼しく過ごす工夫を。',立秋:'暦の上の秋のはじまり。暑さの中に、次の季節の気配がまじります。',処暑:'暑さがおさまっていくころ。夏の疲れをいたわる時季です。',白露:'草に露が白く光るころ。朝晩の冷えに気づきやすくなります。',秋分:'昼と夜の長さがほぼ同じになる日。実りをふり返るのに合う時季です。',寒露:'露が冷たく感じられるころ。暮らしを冬に向けて整えはじめる時季です。',霜降:'霜が降りはじめるころ。体を冷やさない工夫を始めたい時季です。',立冬:'暦の上の冬のはじまり。内側に力をたくわえていく時季とされます。',小雪:'わずかに雪が降りはじめるころ。外より内に目を向けやすい時季です。',大雪:'雪が本格的に降るころ。動きを少し小さくして、力をためる時季とされます。',冬至:'一年でいちばん夜が長い日。ここから光が戻りはじめる、区切りの時季です。',小寒:'寒の入り。いちばん寒い時季へ入っていきます。体を温めることを第一に。',大寒:'一年でいちばん寒いころ。次の春へ向けて、静かに準備をする時季です。'};
+const PH_MEAN={新月:'新しいことを決めたり、始めたりするのに合う日とされます。',三日月:'始めたことを、小さく動かしはじめるのに合う日とされます。',上弦の月:'迷っていることを決めたり、選んだりするのに合う日とされます。','満ちていく月':'育てていることに、手をかけて整えるのに合う日とされます。',満月:'実りを受けとったり、ふり返ったりするのに合う日とされます。','欠けていく月':'受けとったものを、人に分けたり伝えたりするのに合う日とされます。',下弦の月:'いらないものを手放したり、片づけたりするのに合う日とされます。',有明の月:'ひと月の終わり。休んで、次の新月を待つのに合う日とされます。'};
+const MOON_SIGN_MEAN=['気持ちがまっすぐ前に出やすい空気。思い立ったことを、すぐやってみるとよさそうです。','ゆっくり、五感を楽しみたい空気。おいしいものや手ざわりのいいものを大切に。','言葉や連絡がよく動く空気。人と話すと、考えがまとまりやすそうです。','家や身近な人に気持ちが向く空気。自分の居場所を整えるのに合います。','自分を表に出したくなる空気。好きなことを、少し堂々とやってみる日に。','細かいところに目がいく空気。片づけや、体の手入れに合います。','人とのつり合いを大切にしたい空気。だれかと一緒にすると、うまくいきそうです。','一つのことに深く入りやすい空気。大事なことに集中するのに合います。','遠くへ気持ちが向く空気。新しいことを学んだり、計画を広げたりするのに合います。','きちんと積み上げたい空気。やるべきことを一つ片づけると、気持ちが軽くなりそうです。','いつもと違う見方をしやすい空気。仲間とアイデアを出し合うのに合います。','感じる力が強くなる空気。ひとりで静かに過ごす時間を少し作ってみて。'];
+const SUN_SIGN_MEAN=['始める力が強い季節。','根をはり、ためていく季節。','あちこちに広がり、知る季節。','守り、育てる季節。','輝き、楽しむ季節。','整え、役に立てる季節。','人とつり合いをとる季節。','深め、変わっていく季節。','遠くを見て、広げていく季節。','形にして、積み上げる季節。','仲間と新しい道をさがす季節。','とかし、つなげる季節。'];
+const RETRO_MEAN={水星:'連絡や約束を、もう一度確かめるのに合う時期とされます',金星:'好きなものやお金の使い方を、見直すのに合う時期とされます',火星:'力の入れどころを、見直すのに合う時期とされます',木星:'広げるより、いまあるものを深めるのに合う時期とされます',土星:'決まりごとや土台を、見直すのに合う時期とされます',天王星:'変えたいことを、内側でじっくり温める時期とされます',海王星:'夢と現実の境目を、確かめるのに合う時期とされます'};
+const GOGYO={木:'伸びる・始める',火:'明るく表す',土:'受けとめる・整える',金:'区切る・みがく',水:'静かに深める'};
+const STEM_EL='木木火火土土金金水水',BR_EL='水土木木土火火土金金土水';
+const UD_MEAN=['','はじまりの数。新しいことに一歩ふみ出すのに合う日です。','合わせる数。人と協力したり、話を聞いたりするのに合う日です。','表す数。楽しむこと、言葉にすることに合う日です。','整える数。こつこつ片づけたり、計画を立てたりするのに合う日です。','変わる数。いつもと違うことを試すのに合う日です。','いたわる数。家族や身近な人、自分の体を大切にする日に。','見つめる数。ひとりで考えたり、調べたりするのに合う日です。','実らせる数。仕事やお金のことを、形にするのに合う日です。','しめくくる数。終わらせること、手放すことに合う日です。'];
+const SEAL_MEAN=['生み出す・はぐくむ','伝える・息を通わせる','夢を見る・豊かさ','花ひらく・気づく','生きる力・本能','つなぐ・手放す','知る・いやす','美しさ・ととのえる','流す・きよめる','愛する・まっすぐ','遊ぶ・ひらめく','自分で選ぶ・知恵','さがす・ひろげる','受け入れる・時をこえる','見とおす','問いかける・勇気','そろう・舵をとる','うつす・ありのまま','変わる・エネルギー','照らす・いのちの火'];
+const TONE_MEAN=['','目的を決める','向き合う・試される','動かす・役に立つ','形にする','力をあつめる','バランスをとる','波長を合わせる','調和させる','思いを実現する','あらわす','手放す・ほどく','協力する','あるがままに'];
+function almanac(now){
+  const y=now.getFullYear(),m=now.getMonth()+1,d=now.getDate(),wd='日月火水木金土'[now.getDay()],WE=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][now.getDay()];
+  const lon=longitudes(now),prev=longitudes(new Date(now.getTime()-864e5));
+  const rel=(((lon.Sun-315)%360)+360)%360,k=Math.floor(rel/5),si=Math.floor(k/3),sek=SEK24[si],kou=KOU[k],pos=['初候','次候','末候'][k%3];
+  const L0=(315+si*15)%360,L1=(L0+15)%360,L2=(L0+30)%360,nx=SEK24[(si+1)%24],nx2=SEK24[(si+2)%24];
+  const t0=crossSun(L0,now.getTime(),-1),t1=crossSun(L1,now.getTime(),1),t2=t1&&crossSun(L2,t1.getTime()+864e5,1);
+  const ji=((jdn(y,m,d)+49)%60+60)%60,kan='甲乙丙丁戊己庚辛壬癸'[ji%10]+'子丑寅卯辰巳午未申酉戌亥'[ji%12];
+  const e=elong(lon),PH=['新月','三日月','上弦の月','満ちていく月','満月','欠けていく月','下弦の月','有明の月'],ph=PH[Math.floor(((e+22.5)%360)/45)];
+  const nm=lastNewMoon(now),age=nm?((now-nm)/864e5).toFixed(1):'';
+  const ms=Math.floor(lon.Moon/30),mel=SIGN_EL[ms%4],ss=Math.floor(lon.Sun/30);
+  const retro=Object.keys(PL_JA).filter(p=>((lon[p]-prev[p]+540)%360)-180<0).map(p=>PL_JA[p]);
+  const digs=`${y}${pad(m)}${pad(d)}`;let u=[...digs].reduce((a,c)=>a+ +c,0);const usteps=[u];while(u>9){u=[...String(u)].reduce((a,c)=>a+ +c,0);usteps.push(u)}
+  const kin=kinOf(y,m,d),seal=SEALS[(kin-1)%20],tone=(kin-1)%13+1;
+  // arc: three solar terms across 30 degrees, sun where it is now; moon phases inside the window
+  const W=320,X=a=>20+(a/30)*(W-40),Y=a=>{const u=a/30;return 118-4*92*u*(1-u)},ang=((lon.Sun-L0)%360+360)%360;
+  const win0=t0?t0.getTime():now-15*864e5,win1=t2?t2.getTime():now+30*864e5;
+  const phs=[];[[0,'NEW MOON'],[180,'FULL MOON']].forEach(([g,lab])=>{let t=crossMoon(g,win0-864e5);while(t&&t.getTime()<win1){const a=((longitudes(t).Sun-L0)%360+360)%360;if(a<=30)phs.push([a,lab,t,g]);t=crossMoon(g,t.getTime()+2*864e5)}});
+  let svg=`<svg class="arc" viewBox="0 -8 ${W} 168" role="img" aria-label="太陽の黄経と節気、新月と満月"><line class="fn" x1="20" y1="118" x2="${W-20}" y2="118"/><path class="ln" d="M${X(0)} ${Y(0)} Q ${X(15)} ${118-2*92} ${X(30)} ${Y(30)}"/>`;
+  [[0,sek,t0],[15,nx,t1],[30,nx2,t2]].forEach(([a,n,t],i)=>{const x=X(a),anc=i===0?'start':i===2?'end':'middle';svg+=`<line class="fn" x1="${x}" y1="${Y(a)-5}" x2="${x}" y2="124"/><text x="${x}" y="138" text-anchor="${anc}">${(L0+a)%360}°　${n}</text><text class="s" x="${x}" y="151" text-anchor="${anc}">${md(t)}</text>`});
+  phs.forEach(([a,lab,t,g])=>{const x=X(a),yy=Y(a);svg+=`<circle cx="${x}" cy="${yy}" r="5" fill="${g?'var(--bg)':'var(--ink)'}" stroke="var(--ink)" stroke-width=".8"/><text class="s" x="${x}" y="${yy+20}" text-anchor="${a<6?'start':a>24?'end':'middle'}">${lab} ${md(t)}</text>`});
+  svg+=`<circle cx="${X(ang)}" cy="${Y(ang)}" r="8.5" fill="var(--ink)"/><circle cx="${X(ang)}" cy="${Y(ang)}" r="13" fill="none" stroke="var(--ink)" stroke-opacity=".35"/><text x="${X(ang)}" y="${Y(ang)-20}" text-anchor="middle">TODAY</text><text x="20" y="4" class="s">SOLAR LONGITUDE ${lon.Sun.toFixed(0)}°</text></svg>`;
+  const pl=plateOf(sek,t0,now);
+  return`<div class="top"><span>TODAY'S ALMANAC</span><span>HOLOS</span></div>
+  ${pl?`<figure><div class="ph"><img src="${pl[0]}" alt="${sek}のころの風景の古い写真"><div class="head on"><div class="day">${d}</div><div class="mon">${MON_EN[m-1]} ${y}<i>${WE}　${wd}曜日</i></div></div></div><figcaption>${sek}の${pl[2]}日目の絵　${pl[1]}</figcaption></figure>`:`<div class="head"><div class="day">${d}</div><div class="mon">${MON_EN[m-1]} ${y}<i>${WE}　${wd}曜日</i></div></div>`}
+  <div class="sek"><b>${SEK_EN[sek]}</b><span>${sek}</span></div>
+  <p class="kou">${pos}　<ruby>${kou[0]}<rt>${kou[1]}</rt></ruby></p>
+  <p class="ex">七十二候は「${kou[1]}」。${SEK_MOOD[sek]}</p><details class="why"><summary>What's this?</summary><p>二十四節気は、一年を24に分けた季節の名前。それをさらに5日ほどずつ3つ（初候・次候・末候）に分けたのが七十二候です。いまの日本の七十二候は、明治のはじめの暦（略本暦）のものです。</p></details>
+  ${svg}
+  <p class="ex">黒い丸が今日の太陽。次の節気「${nx}」まで、あと${t1?Math.max(0,Math.ceil((t1-now)/864e5)):''}日。</p><details class="why"><summary>What's this?</summary><p>太陽は一年かけて、空の通り道（黄道）を一周します。その位置を角度で表したのが黄経で、15°進むごとに節気が一つ変わります。大きな黒い丸が今日の太陽、小さな黒い丸が新月、白い丸が満月です。</p></details>
+  <div class="facts">
+   <div><small>Moon　月</small><p>${ph}・${SIGNS[ms]}の月</p><em>${PH_MEAN[ph]}月は${SIGNS[ms]}（${mel}）。${MOON_SIGN_MEAN[ms]}</em><details class="why"><summary>What's this?</summary><p>月齢は、新月の日から数えた日数で、約29.5日でひとめぐりします。月は2日半ほどで次の星座へ移ります。火・地・風・水は、12の星座を四つの性質に分けたものです。</p></details></div>
+   <div><small>Sun　太陽</small><p>${SIGNS[ss]}の太陽${retro.length?'　'+retro.join('・')+'が逆行中':''}</p><em>今日の空は、${SUN_SIGN_MEAN[ss]}${retro.length?'逆行中の星もあり、先へ急ぐより、いまあるものを見直したり深めたりするのに向く日とされます。':'まっすぐ前へ進めやすい日とされます。'}</em><details class="why"><summary>What's this?</summary><p>太陽は1か月ほどで次の星座へ移ります。逆行は、地球から見ると星が星座の中を後ろへ戻っていくように見える時期のことです。星が本当に戻るわけではありません。</p></details></div>
+   <div><small>East　干支</small><p>${kan}（${['きのえ','きのと','ひのえ','ひのと','つちのえ','つちのと','かのえ','かのと','みずのえ','みずのと'][ji%10]}${['ね','うし','とら','う','たつ','み','うま','ひつじ','さる','とり','いぬ','い'][ji%12]}）の日</p><em>${STEM_EL[ji%10]===BR_EL[ji%12]?`五行では「${STEM_EL[ji%10]}」が重なる日。${GOGYO[STEM_EL[ji%10]]}力が強く出やすいとされます。`:`五行では「${STEM_EL[ji%10]}」と「${BR_EL[ji%12]}」の日。${GOGYO[STEM_EL[ji%10]]}ことと、${GOGYO[BR_EL[ji%12]]}ことが合わさる日とされます。`}</em><details class="why"><summary>What's this?</summary><p>干支は、十干（甲・乙・丙…）と十二支（子・丑・寅…）を組み合わせた60の名前。年だけでなく日にもあり、60日でひとめぐりします。五行は、木・火・土・金・水の五つで、ものごとを見る東洋の考え方です。</p></details></div>
+   <div><small>Number　今日の数</small><p>${u}</p><em>${UD_MEAN[u]}</em><details class="why"><summary>What's this?</summary><p>数秘の数え方で、今日の日付の数字を全部足して一桁にした数です（${[...digs].join('+')}＝${usteps.join('→')}）。だれにとっても同じ「今日の数」です。</p></details></div>
+   <div><small>13 Moon　13の月の暦</small><p>KIN ${kin}　${seal}・音${tone}</p><em>紋章「${seal}」は「${SEAL_MEAN[(kin-1)%20]}」。音${tone}は「${TONE_MEAN[tone]}」。${SEAL_MEAN[(kin-1)%20].split('・')[0]}ことに、${TONE_MEAN[tone]}気持ちで向かう日とされます。</em><details class="why"><summary>What's this?</summary><p>マヤの暦をもとにした「13の月の暦」（ドリームスペル）の数え方。260日をひとめぐりとして、毎日に番号（KIN）がつきます。KINは、20の紋章と13の音の組み合わせです。</p></details></div>
+  </div>
+  <p class="one" style="--el:var(--${({火:'fire',地:'earth',風:'air',水:'water'})[mel]||'water'})"><small>今日のひとこと</small>${TMR[mel]}</p>
+  <p class="src">だれにとっても同じ、今日の暦。太陽と月の位置はこのスマホの時計から計算しています（おおよその時刻）。七十二候は略本暦、13の月の暦はドリームスペルの数え方です。</p>`}
+
+function render(){
+  document.body.classList.toggle('night',dark());document.body.classList.toggle('dusk',bg!=='black'&&isDusk());document.body.classList.toggle('black',bg==='black');GROUNDS.forEach(g=>document.body.classList.toggle('t-'+g,bg!=='black'&&g===ground&&g!=='paper'));document.querySelectorAll('[data-ground]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ground===ground&&bg!=='black')));
+  $('meta[name=theme-color]').content=bg==='black'?'#08090b':isDusk()?'#e4e9ef':'#ffffff';
+  $('#bgBtn').dataset.bg=bg;const GN={paper:'白',atlas:'白',indigo:'白',usuzumi:'白'};$('#bgBtn span').textContent=bg==='black'?'黒':GN[ground];$('#bgBtn').setAttribute('aria-label',`背景を黒と${GN[ground]}で切り替える（いまは${bg==='black'?'黒':GN[ground]}）`);
+  $('#dayNight').innerHTML=isDusk()?'☀&#xFE0E;':'☾&#xFE0E;';$('#dayNight').setAttribute('aria-label',isDusk()?'昼の表示にする':'夜の表示にする');$('#dayNight').setAttribute('aria-pressed',String(isNight()));
+  $('#alm').hidden=view!=='today';if(view==='today')$('#alm').innerHTML=almanac(new Date());
+  const d=data(),{n,counts,list,cy}=drawChart(d);
+  $('#sampleFlag').hidden=demo==='mine';
+  $$('[data-demo]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.demo===demo)));
+  $('#caption').innerHTML=capText(n,cy);
+  {const el=SIGN_EL[Math.floor(longitudes(cy.nmDate||new Date()).Moon/30)%4];$('#monthMsg').hidden=!(cy.day<=2);$('#monthMsg').innerHTML=`<b>今月のあなたへ</b>新しい月（${(cy.nmDate||new Date()).getMonth()+1}月${(cy.nmDate||new Date()).getDate()}日の新月）が始まりました。今月の新月は${el}のエレメント。${MONTH_MSG[el]}`}
+  const done=hasToday(d)&&!pick;
+  $('#ask').hidden=done;$('#after').hidden=!done;
+  if(done){const e=d.entries.at(-1);$('#doneTitle').textContent=`今日のあなたは「${SKIES[e.sky].ja}」。今日の星がひとつ灯りました。`;
+    const quiet=(e.note||'').length<10,lucky=[...e.date].reduce((a,c)=>(a*31+c.charCodeAt(0))%1000003,7)%3===0;$('#thanks').hidden=!(quiet&&(demo!=='mine'||lucky));
+    $('#doneText').textContent=n%7===0?'星座がひとつ、できあがりました。また明日、次の星を。':`また明日、${n+1}つめの星を置きにきてください。`;
+    $('#again').hidden=demo!=='mine';
+    drawFortune(d);drawSign(d);drawIching(d,false);$('#reading').hidden=!isNight();$('#waiting').hidden=isNight();if(isNight())$('#reading').innerHTML=reading(d)}
+  $('#skies').innerHTML=ORDER.map(k=>`<button type="button" data-sky="${k}" aria-pressed="${pick===k}" style="--c:var(${SKIES[k].v});color:var(${SKIES[k].v})"><img class="pl" src="${SKIES[k].img}" alt="" loading="lazy"><span class="lab"><span class="elk" style="font-size:18px">${SKIES[k].el}</span><span style="color:var(--ink)">${SKIES[k].ja}</span></span></button>`).join('');
+  $('#cons').innerHTML=`<h2>気になっていることは？<small>いくつでも。なくても大丈夫</small></h2><div class="chips">${CONS.map(c=>`<button type="button" data-con="${c.k}" aria-pressed="${!!cons[c.k]}">${c.ja}</button>`).join('')}</div>`;
+  $('#note').hidden=!pick;$('#place').disabled=!pick;if(!done){drawWx();autoWx()}
+  // map screen
+  const total=list.length;
+  $('#mapTitle').textContent=demo==='mine'?`今月の星図（${(cy.nmDate||new Date()).getMonth()+1}月${(cy.nmDate||new Date()).getDate()}日の新月から）`:'今月の星図（見本）';
+  $('#mapLead').textContent=total?'星の色は、選んだ気持ちのエレメントです。外側の輪の長さは、それぞれの数を表しています。':'最初の記録をすると、ここに星図ができていきます。';
+  $('#balance').innerHTML=ORDER.map(k=>`<div style="--c:var(${SKIES[k].v})"><b>${counts[k]||0}</b><span>${SKIES[k].el}</span><small>${SKIES[k].ja}</small></div>`).join('');
+  {const bd=baseDate(),bb=birthBase(bd);const top=bb?topEls(bb):null;
+   $('#baseCard').innerHTML=`<h3>生まれた日の空</h3><p>生まれた日を入れると、その日の空の四つのエレメントが、星図のうしろにうっすら広がります。毎日の星は、その上にたまっていきます。生まれた日は、入れなくても大丈夫。</p>`+
+   (demo==='mine'?`<div class="row"><label for="birthIn" style="font-size:13px">生まれた日</label><input type="date" id="birthIn" value="${birth}" min="1900-01-01" max="2099-12-31"></div><div class="row"><label for="btimeIn" style="font-size:13px">生まれた時刻（わかれば）</label><input type="time" id="btimeIn" value="${btime}"></div><div class="row"><label for="bprefIn" style="font-size:13px">生まれた場所</label><select id="bprefIn">${prefOpts(bpref)}</select><button type="button" id="birthSet">星図に重ねる</button>${birth?'<button type="button" id="birthClear">消す</button>':''}</div>`:`<p>見本では、架空の生まれた日（${SAMPLE_BIRTH.replace(/-/g,'.')}）で表示しています。</p>`)+
+   (bb?`<div class="base-tot">${['火','風','水','地'].map(el=>`<div style="--c:var(${ELC[el]})"><b>${bb.tot[el]}</b>${el}</div>`).join('')}</div><p>生まれた日の空では、${top}のエレメントに星が多めに集まっていたようです。</p><div class="base-rows">${bb.rows.map(x=>`<div>${BODY_JA[x.b]}　${x.sign}（${x.el}）${x.near?' *':''}</div>`).join('')}</div><p>見本の値です。天文暦の検算はまだです。${/^\d{2}:\d{2}$/.test(bTime())?`生まれた時刻（${bTime()}）で計算しています。`:'生まれた時刻がわからないときは、正午として計算しています。'}${ascOf(bd)!==null?`アセンダントは${SIGNS[Math.floor(ascOf(bd)/30)]}です。`:''}太陽と月は2点、ほかの8つの星は1点で数えています（INNER ATLASの星霊図と同じ数え方）。${bb.rows.some(x=>x.near)?'＊は星座の境目に近く、生まれた時刻によって隣の星座になることがあります。':''}</p>`:'')}
+  const ending=total>=7&&(demo!=='mine'||cy.left<=3);$('#gentle').hidden=!ending;
+  if(ending){const top=ORDER.slice().sort((a,b)=>(counts[b]||0)-(counts[a]||0))[0];$('#gentle').innerHTML=`<b>今月の星図が、もうすぐひとまわりします。</b>今月は、${SKIES[top].el}のエレメントに星が多く集まりました。星霊図の鑑定では、この偏りをもとに、もう少し深く読むことができます（準備中）。`}
+  $('#days').innerHTML=list.length?list.slice().reverse().map(e=>`<li><time>${e.date.slice(5).replace('-','.')}</time><span class="elk" style="color:var(${SKIES[e.sky].v});font-size:20px" aria-label="${SKIES[e.sky].ja}">${SKIES[e.sky].el}</span><span>${consTxt(e)?`<small style="display:block;font-size:12px;color:var(--soft)">気になること：${consTxt(e)}</small>`:''}${e.wx&&e.wx.w?`<small style="display:block;font-size:12px;color:var(--soft)">${WXN[e.wx.w]}${e.wx.t!==''&&e.wx.t!=null?'　'+esc(e.wx.t)+'℃':''}</small>`:''}${e.note||'<span class="empty">（ひとことなし）</span>'}${e.aff&&(e.aff.text||e.aff.ct)?`<small style="display:block;font-size:12px;color:var(--soft)">自分へ：${esc(e.aff.text||'')}${e.aff.ct?'　'+esc(e.aff.ct)+' come true':''}</small>`:''}${e.sign?`<small style="display:block;color:var(${ELC[byId(e.sign).el]});font-size:12px">しるし：${byId(e.sign).name}（${byId(e.sign).el}）</small>`:''}</span></li>`).join(''):'<li><span></span><span></span><span class="empty">まだ記録はありません。</span></li>';
+  justPlaced=false;
+}
+
+// ---------- light gathers into the new star ----------
+function sparks(from){
+  if(reduce.matches||!from.animate)return;const r=from.getBoundingClientRect(),g=$(`#chart [data-i="${Math.min(data().entries.length,28)-1}"] circle:last-child`);if(!g)return;const t=g.getBoundingClientRect(),tx=t.left+t.width/2,ty=t.top+t.height/2;
+  for(let k=0;k<16;k++){const s=document.createElement('i');s.className='pin';const x=r.left+r.width*(.1+.8*Math.random()),y=r.top+r.height/2;s.style.left=x+'px';s.style.top=y+'px';document.body.appendChild(s);
+    const mx=(Math.random()-.5)*160,my=-(60+Math.random()*120);
+    s.animate([{transform:'translate3d(0,0,0) scale(.3)',opacity:0},{transform:`translate3d(${mx}px,${my}px,0) scale(1.4)`,opacity:1,offset:.35},{transform:`translate3d(${tx-x}px,${ty-y}px,0) scale(.4)`,opacity:.2}],{duration:1100+Math.random()*500,delay:k*35,easing:'cubic-bezier(.5,0,.2,1)'}).onfinish=()=>s.remove()}}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2400)}
+
+// ---------- events ----------
+document.addEventListener('click',e=>{
+  const cb=e.target.closest('[data-con]');if(cb){cons[cb.dataset.con]=!cons[cb.dataset.con];render();return}
+  const sky=e.target.closest('[data-sky]');if(sky){pick=sky.dataset.sky;render();$('#noteText').focus({preventScroll:true});return}
+  const go=e.target.closest('[data-go]');if(go){view=go.dataset.go;$$('[data-go]').forEach(b=>b.setAttribute('aria-pressed',String(b===go)));$$('.screen').forEach(s=>s.hidden=s.dataset.screen!==view);$('#alm').hidden=view!=='today';if(view==='today')$('#alm').innerHTML=almanac(new Date());return}
+  const dm=e.target.closest('[data-demo]');if(dm){demo=dm.dataset.demo;pick=null;peek=false;peekI=null;peekCard=null;render();return}
+  if(e.target.closest('[data-pickcard]')){const a=new Uint32Array(1);crypto.getRandomValues(a);const c=CARDS[a[0]%CARDS.length],t=mine.entries.at(-1);if(demo==='mine'&&t&&t.date===todayKey()){t.sign=c.id;save()}else peekCard=c.id;revealNow=!reduce.matches;justPlaced=false;render();toast(`今日のしるしは「${c.name}」`);return}
+  if(e.target.closest('#castBtn')){const L=castLines(),t=mine.entries.at(-1);if(demo==='mine'&&t&&t.date===todayKey()){t.iching=L;save()}else peekI=L;drawIching(data(),true);return}
+  if(e.target.closest('#drawSign')){const box=$('#sign');if(box.classList.contains('open'))return;box.classList.add('open');const c=cardFor(todayKey());
+    setTimeout(()=>{const t=mine.entries.at(-1);if(demo==='mine'&&t&&t.date===todayKey()){t.sign=c.id;save()}else peek=true;justPlaced=false;render();toast(`今日のしるしは「${c.name}」`)},reduce.matches?0:1150);return}
+});
+$('#place').addEventListener('click',()=>{
+  if(!pick)return;
+  if(demo!=='mine'){demo='mine'}
+  const old=hasToday(mine)?mine.entries.at(-1):{},note=$('#noteText').value.trim().slice(0,80),entry={...old,date:todayKey(),sky:pick,note,wx:wx.w?{...wx}:old.wx,cons:Object.fromEntries(Object.entries(cons).filter(([,v])=>v))};
+  if(hasToday(mine))mine.entries[mine.entries.length-1]=entry;else mine.entries.push(entry);
+  save();pick=null;cons={};$('#noteText').value='';wx={w:null,t:'',auto:false};justPlaced=true;
+  const btn=$('#place');render();sparks(btn.getBoundingClientRect().width?btn:$('#after'));
+  window.scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'});
+  toast('今日の星がひとつ灯りました');
+});
+$('#again').addEventListener('click',()=>{pick=mine.entries.at(-1)?.sky||null;cons={...(mine.entries.at(-1)?.cons||{})};$('#noteText').value=mine.entries.at(-1)?.note||'';render()});
+$('#dayNight').addEventListener('click',()=>{forceNight=!isDusk();render()});
+document.addEventListener('click',e=>{if(e.target.id==='birthSet'){const v=$('#birthIn').value;if(!birthBase(v)){toast('1900年から2099年の日付を選んでください');return}birth=v;btime=$('#btimeIn').value;bpref=$('#bprefIn').value;try{localStorage.setItem('holos-star-birth',v)}catch{}ls('holos-star-btime',btime);ls('holos-star-bpref',bpref);render();toast('星図に重ねました')}
+  if(e.target.id==='birthClear'){birth='';btime='';bpref='';ls('holos-star-btime','');ls('holos-star-bpref','');try{localStorage.removeItem('holos-star-birth')}catch{}render();toast('生まれた日を消しました')}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-ground]');if(!g)return;ground=g.dataset.ground;bg='paper';try{localStorage.setItem('holos-ground',ground);localStorage.setItem('holos-bg',bg)}catch{}render()});
+document.addEventListener('click',e=>{if(e.target.id!=='toBirth')return;view='map';$$('[data-go]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go==='map')));$$('.screen').forEach(x=>x.hidden=x.dataset.screen!=='map');setTimeout(()=>$('#baseCard').scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'}),60)});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-aff]');if(c){$('#affText').value=c.dataset.aff;return}
+  if(e.target.id==='affSave'){const t=mine.entries.at(-1),a={text:$('#affText').value.trim().slice(0,60),ct:$('#ctWord').value.trim().slice(0,30)};if(!a.text&&!a.ct){toast('ひとことを書くか、えらんでください');return}
+    if(demo==='mine'&&t&&t.date===todayKey()){t.aff=a;save();render();toast('今日の自分へのひとことを残しました')}else toast('見本では保存しません')}});
+$('#bgBtn').addEventListener('click',()=>{bg=bg==='black'?'paper':'black';try{localStorage.setItem('holos-bg',bg)}catch{}render()});
+document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('paused',document.hidden));
+reduce.addEventListener?.('change',render);
+const q=new URLSearchParams(location.search);if(q.get('demo'))demo=q.get('demo');if(q.get('bg'))bg=q.get('bg')==='black'?'black':'paper';if(GROUNDS.includes(q.get('ground')))ground=q.get('ground');if(q.get('peek'))peek=true;if(q.get('card'))forceCard=q.get('card');if(q.get('birth'))birth=q.get('birth');if(q.get('night'))forceNight=q.get('night')==='1';if(q.get('view')==='map'){view='map';$$('[data-go]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go==='map')));$$('.screen').forEach(s=>s.hidden=s.dataset.screen!=='map')}
+render();
+})();
+</script>
+<script>
+// shooting stars (ECHO 12/14): one every 9-18 s, from a random spot in the upper part of the screen
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const sky=document.querySelector('.sky');if(!sky)return;
+ const fly=()=>{if(!document.hidden){const m=document.createElement('i');m.className='meteor';m.style.setProperty('--x',(-10+Math.random()*45)+'%');m.style.setProperty('--y',(5+Math.random()*40)+'%');m.style.setProperty('--a',(18+Math.random()*22)+'deg');sky.appendChild(m);setTimeout(()=>m.remove(),1700)}setTimeout(fly,9000+Math.random()*9000)};
+ setTimeout(fly,2500)})();
+</script>
+</body>
+</html>

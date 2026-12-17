@@ -378,7 +378,7 @@ await decoratePublicHtml(englishTarget,'/en/');
 const notFound=`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ページが見つかりません — HOLOS 88</title><meta name="robots" content="noindex"><style>body{margin:0;background:#ece7dc;color:#171714;font-family:serif}.wrap{min-height:100vh;display:grid;place-content:center;padding:2rem}.code{font-size:clamp(6rem,24vw,18rem);line-height:.7;letter-spacing:-.08em}.copy{max-width:34rem;font-size:1rem;line-height:2}.links{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}.links a{color:inherit;border:1px solid;padding:.8rem 1rem;text-decoration:none}</style></head><body><main class="wrap"><p>LOST BETWEEN THE WINDOWS</p><div class="code">404</div><p class="copy">この窓は、移動したか、まだ公開されていません。入口へ戻るか、別の世界を歩いてみてください。</p><nav class="links"><a href="/">HOMEへ</a><a href="/prototype/worlds.html">WORLDS TO ENTERへ</a></nav></main></body></html>`;
 await writeFile(new URL('./dist/404.html',import.meta.url),notFound);
 await writeFile(new URL('./dist/robots.txt',import.meta.url),`User-agent: *\nAllow: /\nDisallow: /prototype/editor-desk\nDisallow: /prototype/publication-preview.html\nSitemap: ${siteOrigin}/sitemap.xml\n`);
-const sitemapPaths=[...new Set(['/',...publicHtml.map(path=>path==='/en/index.html'?'/en/':path).filter(path=>!path.endsWith('/index.html')).sort()])];
+const sitemapPaths=[...new Set(['/','/app/',...publicHtml.map(path=>path==='/en/index.html'?'/en/':path).filter(path=>!path.endsWith('/index.html')).sort()])];
 const lastmod=new Date().toISOString().slice(0,10);
 const sitemap=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map(path=>`  <url><loc>${siteOrigin}${path}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`;
 await writeFile(new URL('./dist/sitemap.xml',import.meta.url),sitemap);
@@ -388,3 +388,5 @@ const rootHome=await readFile(new URL('./dist/index.html',import.meta.url),'utf8
 await writeFile(new URL('./dist/index.html',import.meta.url),rootHome.replaceAll(`${siteOrigin}/prototype/index.html`,`${siteOrigin}/`));
 console.log('Built reconstruction as the public HOME and preserved the legacy HOME at /legacy/.');
 console.log(`Added publication copyright: ${await buildPublicationCopyright(new URL('./dist/',import.meta.url))} pages.`);
+await cp(new URL('./app/',import.meta.url),new URL('./dist/app/',import.meta.url),{recursive:true,force:true});
+console.log('Copied the calendar app to /app/.');

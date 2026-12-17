@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HOLOS の暦のアプリ — 冬至の朝から</title>
+<meta name="description" content="毎朝ひらく、今日の暦と1枚の絵。暮らしの暦と星の記録の2つを、タブで切りかえて使えます。登録もダウンロードもいりません。記録はスマホの中だけに残ります。">
+<link rel="canonical" href="https://holos88.com/app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HOLOS 88">
+<meta property="og:title" content="HOLOS の暦のアプリ — Good Life &amp; Good Luck">
+<meta property="og:description" content="毎朝ひらく、今日の暦と1枚の絵。暮らしの暦と星の記録の2つを、タブで切りかえて使えます。登録もダウンロードもいりません。記録はスマホの中だけに残ります。">
+<meta property="og:url" content="https://holos88.com/app/">
+<meta property="og:image" content="https://holos88.com/app/img/hero-inness.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@500;700;800&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --paper:#ffffff;--ink:#15213f;--grey:#5a6278;--line:rgba(21,33,63,.16);
+  --night:#16254a;--pine:#0f1a17;--cream:#efe8d6;--sun:#e8692a;
+  --g:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --m:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --h:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --b:"Bodoni Moda","Bodoni 72",Didot,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16.5px/1.95 var(--m);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.in-w{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.sample{background:var(--ink);color:#bdbdbd;font:500 12.5px/1.6 var(--g);text-align:center;padding:6px 12px;margin:0}
+
+nav.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .in-w{display:flex;align-items:center;gap:22px;height:62px}
+.mark{font:500 25px/1 var(--b);letter-spacing:.06em;text-decoration:none;margin-right:auto}
+.mark i{font:italic 400 13px/1 var(--b);letter-spacing:0;margin-left:8px;color:var(--grey)}
+nav.top a.l{font:700 14px/1 var(--g);text-decoration:none}
+@media(max-width:720px){nav.top a.l{display:none}}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;font:700 15px/1 var(--g);text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:#fff;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:#15213f}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.small{min-height:40px;padding:0 16px;font-size:13.5px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr);border-bottom:1px solid var(--ink)}
+@media(min-width:980px){.hero{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);min-height:calc(100vh - 92px)}}
+.hero .txt{padding:clamp(36px,6vw,80px) clamp(18px,4vw,56px) 40px;display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.hero .when{font:700 14px/1.6 var(--g);margin:0;display:flex;gap:14px;flex-wrap:wrap}
+.hero .when b{font:800 14px/1.6 var(--h);color:var(--sun)}
+.hero h1{font:900 clamp(44px,6.4vw,100px)/1.04 var(--g);letter-spacing:-.02em;margin:18px 0 0}
+.nb{white-space:nowrap}
+.hero .en{font:400 italic clamp(30px,3.6vw,52px)/1 var(--b);margin:26px 0 0;color:var(--sun)}
+.yy{display:block;margin-top:10px;font-weight:700}
+.gg{display:inline-flex;flex-direction:column;line-height:1}
+.gg .r2{display:flex;align-items:flex-end;margin-top:-.42em;padding-left:.55em}
+.gg .amp{font:400 italic 2.6em/.8 var(--b);color:var(--ink);margin-right:.04em;transform:translateY(.12em)}
+.gg .b{padding-bottom:.08em}
+.gg .hrt{font-style:normal;font-size:.62em;vertical-align:.3em;margin-left:.18em}
+.hero .lead{max-width:30em;margin:0;font-size:17px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hero figure{margin:0;display:flex;flex-direction:column;background:var(--night)}
+.hero figure{justify-content:center}
+.hero figure img{width:100%;object-fit:contain;max-height:calc(100vh - 140px)}
+.hero figcaption{color:#a9a9a9;font:500 12.5px/1.6 var(--g);padding:10px 18px}
+
+.count{background:var(--sun);color:#15213f}
+.count .in-w{display:grid;gap:18px;padding-top:26px;padding-bottom:26px;align-items:center}
+@media(min-width:860px){.count .in-w{grid-template-columns:auto 1fr auto}}
+.count .k{font:900 20px/1.3 var(--g)}
+.nums{display:flex;gap:clamp(14px,3vw,34px);align-items:baseline;flex-wrap:wrap}
+.nums span{font:800 clamp(44px,6vw,78px)/1 var(--h);letter-spacing:-.03em}
+.nums small{font:700 15px/1 var(--g);margin-left:4px}
+.count .d{font:700 14.5px/1.7 var(--g)}
+
+.kou{background:var(--night);color:var(--cream);overflow-x:clip}
+.kou .in-w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.kou div.k3{padding:20px 18px 22px 0}
+.kou .ln{position:relative;height:2px;margin:10px -18px 12px 0;background:var(--sun)}
+.kou .ln::before{content:"";position:absolute;left:0;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--sun)}
+.kou div.k3:last-child .ln{margin-right:calc(-1 * (100vw - 100%));background:linear-gradient(90deg,var(--sun) 0,var(--sun) 40%,rgba(232,105,42,0) 85%)}
+.kou .dt{font:800 15px/1 var(--h);color:var(--sun)}
+.kou .nm{font:600 clamp(19px,2.2vw,28px)/1.4 var(--m);margin:8px 0 2px}
+.kou .ex{font:500 13px/1.6 var(--g);color:#a9a49a}
+
+.why{padding:clamp(72px,10vw,140px) 0}
+.why .in-w{display:grid;gap:48px}
+@media(min-width:980px){.why .in-w{grid-template-columns:auto minmax(0,1fr);gap:80px}}
+.tate{writing-mode:vertical-rl;font:600 clamp(30px,3.4vw,46px)/1.55 var(--m);margin:0;height:fit-content;position:sticky;top:110px;letter-spacing:.06em}
+@media(max-width:979px){.tate{writing-mode:horizontal-tb;position:static;font-size:clamp(28px,7vw,40px);line-height:1.45}}
+.rows{display:grid;gap:clamp(64px,8vw,110px)}
+.row{display:grid;gap:28px;align-items:center}
+@media(min-width:720px){.row{grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:48px}.row.flip{grid-template-columns:minmax(0,1fr) minmax(0,230px)}.row.flip .ph{order:2}}
+.row h3{font:900 clamp(26px,3vw,38px)/1.3 var(--g);margin:0 0 14px;letter-spacing:-.01em}
+.row p{margin:0;max-width:30em}
+.ph{background:#101a33;border-radius:36px;padding:9px;box-shadow:0 34px 60px -28px rgba(0,0,0,.45);max-width:260px;width:100%;margin:0 auto}
+.ph img{border-radius:28px;width:100%}
+
+.needle{font:600 clamp(24px,3vw,34px)/1.6 var(--m);margin:clamp(64px,8vw,110px) 0 0;text-align:center}
+
+.story{padding:clamp(72px,9vw,130px) 0;background:#fdf1e9}
+.story h2{font:900 clamp(30px,3.6vw,48px)/1.25 var(--g);margin:0 0 40px;letter-spacing:-.01em}
+.story .sb{display:grid;gap:36px}
+@media(min-width:980px){.story .sb{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:72px;align-items:start}}
+.story .big{font:600 clamp(23px,2.8vw,40px)/1.65 var(--m);margin:0;color:var(--ink);border-top:3px solid var(--sun);padding-top:22px}
+.story .b2{border-top:0;margin-top:clamp(44px,5vw,80px);padding:0 0 0 18px;border-left:1px solid var(--sun);font:500 clamp(16px,1.5vw,20px)/2 var(--m);color:#4a5470}
+.story .dl{font:400 italic 2.1em/1.1 var(--b);color:var(--sun);display:inline-block;margin-top:4px}
+.story .tx p.last{font:600 clamp(19px,1.8vw,24px)/1.6 var(--m);margin-top:1.6em}
+.sig .who{display:block;font:700 12px/1.4 var(--g);font-style:normal;letter-spacing:.08em;color:var(--grey);margin-bottom:6px}
+.story .tx p{margin:0 0 1.2em}
+.story .sig{font:italic 400 24px/1 var(--b);margin-top:28px;color:var(--sun)}
+.gal{background:var(--night);color:var(--cream);padding:clamp(72px,9vw,120px) 0}
+.gal .hd{display:grid;gap:22px;margin-bottom:48px}
+@media(min-width:900px){.gal .hd{grid-template-columns:1fr 1fr;align-items:end}}
+.gal h2{font:900 clamp(38px,5.6vw,80px)/1.05 var(--g);margin:0;letter-spacing:-.02em}
+.gal h2 .sub{display:block;font:600 clamp(20px,2.2vw,30px)/1.6 var(--m);letter-spacing:0;margin-top:14px;color:var(--cream)}
+.gal .hd p{margin:0;color:#cfc8b6;max-width:32em}.gal .hd .small{margin-top:18px;font-size:13px;line-height:1.8;color:#a9a294}@media(min-width:900px){.gal .hd .small{max-width:none;font-size:12px;letter-spacing:-.01em}.gal .hd .small .ln{display:block;white-space:nowrap}}@media(min-width:1200px){.gal .hd .small{font-size:13px;letter-spacing:0}}
+.mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+@media(min-width:900px){.mosaic{grid-template-columns:repeat(12,minmax(0,1fr));gap:30px 22px}
+ .mosaic figure:nth-child(1){grid-column:1/6}.mosaic figure:nth-child(2){grid-column:6/9;margin-top:90px}.mosaic figure:nth-child(3){grid-column:9/13}
+ .mosaic figure:nth-child(4){grid-column:2/5}.mosaic figure:nth-child(5){grid-column:5/9;margin-top:-40px}.mosaic figure:nth-child(6){grid-column:9/12;margin-top:40px}
+ .mosaic figure:nth-child(7){grid-column:1/4;margin-top:-20px}.mosaic figure:nth-child(8){grid-column:4/9}}
+.mosaic figure{margin:0}
+.mosaic img{width:100%;transition:transform .5s}
+.mosaic figure:hover img{transform:scale(1.02)}
+.mosaic figcaption{font:500 12.5px/1.6 var(--g);color:#a9a49a;margin-top:8px}
+.mosaic figcaption b{display:block;color:var(--cream);font:italic 400 15px/1.4 var(--b)}
+.tag{display:inline-block;background:var(--sun);color:#15213f;font:700 11.5px/1 var(--g);padding:4px 7px;margin-right:6px;vertical-align:2px}
+
+.day{padding:clamp(72px,9vw,130px) 0;border-bottom:1px solid var(--ink)}
+.day h2,.apps h2,.plans h2,.faq h2{font:900 clamp(36px,5vw,68px)/1.08 var(--g);margin:0 0 18px;letter-spacing:-.02em}
+.day .intro{max-width:34em;margin:0 0 40px}
+.arc{width:100%;height:auto;display:none}
+@media(min-width:900px){.arc{display:block;margin-bottom:-30px}}
+.stops{display:grid;gap:44px}
+@media(min-width:700px){.stops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.stops{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}}@media(min-width:1200px){.stops{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}.stops .stop p{font-size:15px}}
+.stop .t{font:800 15px/1 var(--h);color:var(--sun);margin:22px 0 8px}
+.stop h3{font:900 21px/1.4 var(--g);margin:0 0 8px}
+.stop p{margin:0;font-size:15.5px;line-height:1.9}
+.stop .ph{max-width:200px;border-radius:30px;padding:7px}.stop .ph img{border-radius:24px}
+.home{display:grid;gap:18px;margin-top:64px}
+@media(min-width:800px){.home{grid-template-columns:1fr 1fr}}
+.home div{border-top:2px solid var(--ink);padding-top:14px}
+.home h4{font:900 17px/1.5 var(--g);margin:0 0 4px}
+.home p{margin:0;font-size:15.5px}
+
+.apps{display:grid}
+@media(min-width:980px){.apps{grid-template-columns:1fr 1fr}}
+.app{padding:clamp(56px,7vw,100px) clamp(18px,4vw,64px);display:grid;gap:34px;align-content:start}
+.app.life{background:#f4f1ea}
+.app.star{background:var(--pine);color:var(--cream)}
+.app .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:26px;align-items:end}
+.app .ro{font:italic 400 18px/1.2 var(--b);margin:0 0 8px;opacity:.8}
+.app h2{margin:0}
+.app .one{font:600 19px/1.7 var(--m);margin:16px 0 0}
+.app .ph{max-width:190px}
+.meta{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.meta li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid rgba(127,127,127,.35);font-size:16px;line-height:1.75}
+.meta li b{display:block;font:700 17px/1.5 var(--g);margin-bottom:4px}
+.meta svg{width:22px;height:22px;margin-top:4px}
+@media(max-width:600px){.app .top{grid-template-columns:minmax(0,1fr) 118px;gap:16px}}
+.app .for{font:700 15px/1.7 var(--g);margin:0}
+
+.plans{background:var(--sun);color:#15213f;padding:clamp(72px,9vw,130px) 0}
+.plans .grid{display:grid;gap:48px}
+@media(min-width:980px){.plans .grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:start}.plans figure{position:sticky;top:96px}}
+.plans figure{margin:0}
+.plans figcaption{font:500 12.5px/1.6 var(--g);margin-top:8px}
+.plans .lead{margin:0 0 34px;max-width:32em;font-size:17px}
+.plan{border-top:2px solid #15213f;padding:22px 0 26px;display:grid;gap:10px}
+@media(min-width:640px){.plan{grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:24px}}
+.plan .kan{font:600 15px/1 var(--m);letter-spacing:.32em}
+.plan .ro{font:400 clamp(32px,3.1vw,42px)/1.05 var(--b);letter-spacing:.02em;margin-top:6px}
+.plan .free{font:800 13px/1 var(--h);display:inline-block;margin-top:10px;background:#15213f;color:var(--sun);padding:5px 8px}
+.plan .pbtn{justify-self:start;margin-top:6px;font:700 14px/1 var(--g);color:var(--cream);background:var(--ink);padding:12px 18px;text-decoration:none;border-radius:999px}
+.plan .pbtn:hover{background:var(--night)}
+.plan ul{margin:0;padding:0 0 0 1.1em}
+.plan li{margin:0 0 4px;font-size:16px;line-height:1.8}
+.plans .join{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:18px}
+.plans .join p{margin:0;font:700 14.5px/1.7 var(--g);max-width:28em}
+.key{margin-top:34px;padding:20px 22px;background:#15213f;color:var(--cream);font-size:15.5px}
+
+.faq{padding:clamp(72px,9vw,120px) 0}
+.faq .in-w{display:grid;gap:36px}
+@media(min-width:980px){#faqList{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:start}#faqList details:nth-child(2){border-top:1px solid var(--ink)}#faqList details{border-top:0;border-bottom:1px solid var(--ink)}#faqList details:first-child{border-top:1px solid var(--ink)}.faq .side p{max-width:40em}}
+.faq details{border-top:1px solid var(--ink);padding:16px 0}
+.faq details:last-child{border-bottom:1px solid var(--ink)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px;font:700 18px/1.6 var(--g)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:800 24px/1 var(--h);color:var(--sun)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:10px 0 0;color:#3a4560}
+.faq .wish{grid-column:1/-1;margin-top:clamp(24px,4vw,56px);padding-top:36px;border-top:3px solid var(--sun);text-align:center}
+.faq .wish .w1{font:600 clamp(21px,2.4vw,32px)/1.7 var(--m);margin:0 0 18px;color:var(--ink)}
+.faq .wish .ib{display:inline-block}
+.faq .wish .w2{margin:0;color:#3a4560}
+.faq .wish .sig{font:italic 400 24px/1 var(--b);margin:22px 0 0;color:var(--sun)}
+.faq .side p{margin:0;max-width:40em}
+
+.end{background:var(--night);color:var(--cream);padding:clamp(72px,9vw,120px) 0 36px}
+.end h2{font:900 clamp(34px,5vw,64px)/1.15 var(--g);margin:0 0 18px;letter-spacing:-.02em}
+.end .cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0}
+.end .btn.line{color:var(--cream);border-color:var(--cream)}
+.gl{font:400 italic clamp(34px,4.4vw,64px)/1 var(--b);color:var(--sun);margin:72px 0 28px}
+.gl .gg .amp{color:var(--cream)}
+.word{font:400 clamp(90px,21vw,300px)/.8 var(--b);letter-spacing:.02em;margin:20px 0 26px;color:var(--cream)}
+.foot{display:grid;gap:20px;border-top:1px solid rgba(239,232,214,.22);padding-top:22px;font:500 12.5px/1.8 var(--g);color:#a9a49a}
+@media(min-width:900px){.foot{grid-template-columns:auto 1fr}}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 20px;font:700 13px/1.8 var(--h)}
+.foot nav a{text-decoration:none;color:var(--cream)}
+.cred summary{cursor:pointer;list-style:none;color:#a9a49a}.cred summary::-webkit-details-marker{display:none}.cred summary::after{content:" ＋"}.cred[open] summary::after{content:" −"}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn,.mosaic img{transition:none}}
+.beta{margin:28px 0 0;max-width:52em;font-size:14px;line-height:1.9;color:var(--ink);opacity:.8}.beta b{font-weight:700;margin-right:.5em}
+.sf{padding:clamp(72px,10vw,140px) 0 0;text-align:center}.sf .en{font:italic 400 clamp(36px,5vw,72px)/1.1 var(--b);margin:0 0 14px;color:var(--sun);letter-spacing:-.01em}.sf h2 .ib{display:inline-block}@media(max-width:600px){.sf p:not(.en){text-align:left}}.sf h2{font:600 clamp(32px,4.8vw,66px)/1.35 var(--m);margin:0 0 36px}.sf p:not(.en){max-width:34em;margin:0 auto 16px;font:500 clamp(16px,1.4vw,18px)/2 var(--m)}
+.kk{display:inline-block}
+.gal .hd .lead p+p:not(.small){margin-top:1.1em}
+.plan li.inh{padding-bottom:.7em;margin-bottom:.7em;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.keys{margin-top:56px;background:#15213f;color:var(--cream);padding:28px 26px;display:grid;gap:22px 40px;font-size:15px;line-height:1.85}
+.keys .k b{display:block;font:700 15px/1.5 var(--g);padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.keys .k p{margin:0}
+.keys a{color:inherit}
+@media(min-width:900px){.keys{grid-template-columns:repeat(3,minmax(0,1fr));padding:34px 36px}}
+.plan .pbtn{grid-column:1/-1;white-space:nowrap}
+.keylink{margin:40px 0 0;font:700 14.5px/1.7 var(--g)}
+.keylink a{color:#15213f}
+</style>
+<style id="gal-balance">
+/* 1日1枚：左の題と右の説明の釣り合い（ECHO 12/17） */
+.gal .hd .lead p{font-size:clamp(16px,1.35vw,18px);line-height:2.05}
+.gal .hd .small{font-size:14px !important;line-height:1.9;letter-spacing:0 !important;margin-top:clamp(28px,3vw,44px);padding-top:18px;border-top:1px solid rgba(239,232,214,.22);max-width:30em !important}
+.gal .hd .small .ln{white-space:normal}
+@media(max-width:899px){.gal .hd .lt{display:contents}.gal .hd h2{order:1}.gal .hd .lead{order:2}.gal .hd .small{order:3;margin-top:0}}
+@media(min-width:900px){
+ .gal .hd{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start;column-gap:clamp(40px,6vw,96px)}
+}
+</style>
+<style id="story-balance">
+/* なぜ作ったか：左の2つの言葉を、右の本文の上と下に合わせて置く（ECHO 12/17） */
+@media(min-width:980px){
+ .story .sb{align-items:stretch}
+ .story .sb>div:first-child{display:flex;flex-direction:column;justify-content:space-between;position:relative}
+ .story .sb>div:first-child::after{content:"";flex:1;min-height:40px;margin:36px 0 36px 0;border-left:1px solid rgba(232,105,42,.45);order:1}
+ .story .sb>div:first-child .big:not(.b2){order:0}
+ .story .b2{order:2;margin-top:0;padding-bottom:6px}
+ .story .b2{font-size:clamp(18px,1.7vw,23px)}
+ .story .b2 .dl{font-size:clamp(64px,7.2vw,112px);line-height:1;margin-top:14px;letter-spacing:-.01em}
+ .story .big:not(.b2){font-size:clamp(28px,3.3vw,48px)}
+}
+</style>
+</head>
+<body>
+
+
+<nav class="top"><div class="in-w">
+  <a class="mark" href="#">HOLOS<i>calendar app</i></a>
+  <a class="l" href="#day">使い方</a><a class="l" href="#apps">2つの暦</a><a class="l" href="#faq">よくある質問</a><a class="l" href="members/index.html">会員の方</a>
+  <a class="btn small sun" href="#plans">プランを見る</a>
+</div></nav>
+
+<header class="hero">
+  <div class="txt">
+    <div>
+      <p class="when">HOLOS の暦のアプリ<b>2026.12.22　05:50</b></p>
+      <h1><span class="nb">冬至の朝、</span><br><span class="nb">暦がひらく。</span></h1>
+      <p class="en" aria-label="Good Life &amp; Good Luck"><span class="gg"><span class="a">Good Life</span><span class="r2"><span class="amp" aria-hidden="true">&amp;</span><span class="b">Good Luck<span class="hrt">♡</span></span></span></span></p>
+    </div>
+    <div>
+      <p class="lead">毎日の暮らしを、暦と一緒に残していけるアプリを作りました。「暮らしの暦」と「星の記録」、2つの暦を上のタブで切りかえて使います。朝ひらくと、今日の暦と、世界の美術館の古い絵が1枚。体調や気持ちを選ぶだけで記録になり、続けるほど自分の季節の波が見えてきます。記録はあなたのスマホの中だけに残り、名前もメールアドレスもいりません。1年でいちばん夜が長い日、冬至の朝に公開します。</p>
+      <div class="cta"><a class="btn sun" href="#day">1日の使い方</a><a class="btn line" href="#apps">2つの暦を見る</a></div>
+    </div>
+  </div>
+  <figure>
+    <img src="img/hero-inness.jpg" alt="ジョージ・イネス《冬の空》。沈む太陽と、雪の残る野" width="1200" height="874">
+    <figcaption>ジョージ・イネス《冬の空》1866年　クリーブランド美術館（CC0）</figcaption>
+  </figure>
+</header>
+
+<section class="count" aria-label="冬至までの時間"><div class="in-w">
+  <div class="k">冬至まで</div>
+  <div class="nums" id="nums"><span>—</span></div>
+  <div class="d">2026年12月22日 5時50分<br>冬至の瞬間。太陽が山羊座に入るとき<br><span class="yy">一陽来復（いちようらいふく）。<br>ここから、日が少しずつ長くなっていきます。</span></div>
+</div></section>
+
+<section class="kou" aria-label="冬至の3つの候"><div class="in-w" id="kou"></div></section>
+
+<section class="sf" id="self"><div class="in-w rv">
+  <p class="en">Self-facilitation</p>
+  <h2><span class="ib">自分を、</span><span class="ib">ファシリテートする。</span></h2>
+  <p><span class="kk">ファシリテーターは、</span><span class="kk">答えを出す人ではありません。</span><br><span class="kk">話を聞き、</span><span class="kk">流れを見て、</span><span class="kk">場をととのえる人です。</span><br><span class="kk">このアプリは、</span><span class="kk">その役を</span><span class="kk">自分自身に向けるための</span><span class="kk">道具です。</span></p>
+  <p><span class="kk">暦で今日の季節を知る。</span><span class="kk">気分を1つ選ぶ。</span><span class="kk">夜にふりかえる。</span><br><span class="kk">くり返すうちに</span><span class="kk">自分の流れが見えてきて、</span><br><span class="kk">自分で自分を</span><span class="kk">進めていけるようになります。</span></p>
+</div></section>
+
+<section class="why"><div class="in-w">
+  <h2 class="tate">暦は毎日、<br>ちがう顔をしている。</h2>
+  <div>
+    <div class="rows">
+      <div class="row rv">
+        <div class="ph"><img src="img/life/alm.jpg" alt="今日の暦の画面。雪の村の絵、大きな日付、節気と候、太陽の通り道" width="550" height="1100" loading="lazy"></div>
+        <div><h3>今日がどんな日か、わかる。</h3><p>二十四節気と七十二候、月のかたち、干支、13の月の暦。いくつもの暦から、今日がどんな日かをひとことで読みます。暦の仕組みは覚えなくても大丈夫。くわしく知りたい欄だけ、ひらいて読めます。</p></div>
+      </div>
+      <div class="row flip rv">
+        <div class="ph"><img src="img/star/chart.jpg" alt="星の記録の画面。28の星が灯った星図" width="550" height="1100" loading="lazy"></div>
+        <div><h3>1つ選ぶだけで、<br>記録になる。</h3><p>今日の気持ちは、どれに近いですか。「外へ向かう」「動きたい」「落ち着きたい」「浸りたい」の4つから、1つ選ぶだけです。4つには、昔から世界を形づくるものと考えられてきた火・風・地・水の色がついています。選ぶと、その色の星が星図に1つ灯ります。7日で小さな星座に、28日で1か月の星図に。書く気になれない日は、選ぶだけで十分です。</p></div>
+      </div>
+      <div class="row rv">
+        <div class="ph"><img src="img/life/rings.jpg" alt="3年分の記録が年輪になった画面" width="550" height="1100" loading="lazy"></div>
+        <div><h3>記録は、あなたの<br>スマホの中だけ。</h3><p>書いた記録は、あなたのスマホ（またはパソコン）の中にだけ保存されます。インターネットの向こうへは送らないので、HOLOS にも、ほかのだれにも見えません。無料の朔は、登録もログインもいりません。<br>続けていくと、1年分の記録が木の年輪のような1枚の図になります。3年続ければ、輪が3つ。去年の今ごろはどうだったか、自分の季節をいつでもふりかえれます。<br>機種を変えるときのために、暮らしの暦には記録の控えをファイルに書き出すボタンがあります。</p></div>
+      </div>
+    </div>
+    <p class="needle rv">なんでもない日、ありがとう。</p>
+  </div>
+</div></section>
+
+<section class="story" id="story"><div class="in-w">
+  <h2 class="rv">なぜ、このアプリを<br>作ったのか</h2>
+  <div class="sb">
+    <div>
+    <p class="big rv"><span class="nb">なんでもない記録が、</span><br><span class="nb">生きた証。</span><br><span class="nb">生きてるだけで、</span><br><span class="nb">素晴らしい。</span></p>
+    <p class="big b2 rv"><span class="nb">あなたは本当に美しい。</span><br><span class="nb">そう。それに気づくための</span><br><span class="dl">Dialogue</span></p>
+    </div>
+    <div class="tx rv">
+      <p><span class="kk">毎日、</span><span class="kk">少しだけ記録をつける。</span><br><span class="kk">それは、</span><span class="kk">自分の心の声に</span><span class="kk">耳をすますこと。</span><br><span class="kk">自分を知る、</span><span class="kk">いちばん最初の一歩です。</span><br><span class="kk">小さな積み重ねは、</span><span class="kk">いつか自分を支える</span><span class="kk">糧になります。</span></p>
+      <p><span class="kk">いつも笑顔でいるのは、</span><span class="kk">しんどい。</span><br><span class="kk">無理に笑わなくていい。</span><br><span class="kk">記録を見返すと、</span><span class="kk">「そういえば、</span><span class="kk">この時期はいつもこうだった」</span><span class="kk">「前はこんなとき、</span><span class="kk">どうしていたかな」と、</span><span class="kk">自分のことが</span><span class="kk">少しずつわかってきます。</span><br><span class="kk">大きな病気をしたときには、</span><span class="kk">回復への手立てにも</span><span class="kk">なってくれます。</span></p>
+      <p><span class="kk">新年に新しくする</span><span class="kk">スケジュール帳も、</span><span class="kk">2月くらいからは</span><span class="kk">すっからかん。</span><br><span class="kk">日記もジャーナリングも</span><span class="kk">続かない。</span><br><span class="kk">そんなことはありませんか？</span><br><span class="kk">自分との対話を続けることが</span><span class="kk">楽しくなるものを、</span><span class="kk">作りたかった。</span></p>
+      <p><span class="kk">自分の取扱説明書は、</span><span class="kk">どこにも売っていません。</span><br><span class="kk">これは、</span><span class="kk">三日坊主にもなれない</span><span class="kk">ズボラな私が、</span><span class="kk">私らしく生きるために作った、</span><span class="kk">ガイドであり、</span><span class="kk">ダイアログ（対話）の場所です。</span></p>
+      <p><span class="kk">以前、お受けしていたように、</span><span class="kk">ひとりひとりのご相談に</span><span class="kk">お応えすることは、</span><span class="kk">いまはできません。</span><br><span class="kk">だからこそ、</span><span class="kk">毎日そばに置いて、</span><span class="kk">自分の足元を固めて</span><span class="kk">生きるための道具を</span><span class="kk">作りました。</span></p>
+      <p class="last">あなたの毎日にも。</p>
+      <p class="sig"><span class="who">HOLOS 発行人</span>hachico</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="gal"><div class="in-w">
+  <div class="hd rv">
+    <div class="lt"><h2>1日1枚、<span class="sub">その季節の、どこかの、<br>いつかの絵。</span></h2><p class="small"><span class="ln">絵は節気のあいだ、毎日かわります。私個人の好みが強めで、馬の絵がたくさんです。</span><span class="ln">どれも、世界の美術館がだれでも使えるように公開している絵です。</span></p></div>
+    <div class="lead"><p><span class="kk">いまと同じ季節を、</span><br><span class="kk">どこかの国の、いつかの時代の</span><br><span class="kk">画家が描いた絵です。</span></p><p><span class="kk">忙しなく情報過多な、こんな時代に、</span><br><span class="kk">のどかで美しい風景をながめていると、</span><br><span class="kk">「これでいいんだ」と思えてきます。</span><br><span class="kk">多くを望むよりも、</span><br><span class="kk">足元の暮らしに戻ってこられる。</span><br><span class="kk">そんな絵を、季節ごとに集めています。</span></p></div>
+  </div>
+  <div class="mosaic" id="mosaic"></div>
+</div></section>
+
+<section class="day" id="day"><div class="in-w">
+  <h2 class="rv">1日の使い方</h2>
+  <p class="intro rv"><span class="kk">朝ひらいて、</span><span class="kk">昼に1つ選び、</span><span class="kk">夜に読む。</span><br><span class="kk">続けるほど、</span><span class="kk">あとから見えるものが</span><span class="kk">増えていきます。</span></p>
+  <svg class="arc" viewBox="0 0 1200 170" aria-hidden="true"><path d="M30 160 Q600 -60 1170 160" fill="none" stroke="#15213f" stroke-width="1.2"/><circle cx="160" cy="105" r="9" fill="#e8692a"/><circle cx="450" cy="52" r="9" fill="#15213f"/><circle cx="750" cy="52" r="9" fill="#15213f"/><circle cx="1040" cy="105" r="9" fill="none" stroke="#15213f" stroke-width="1.6"/></svg>
+  <div class="stops">
+    <div class="stop rv"><div class="ph"><img src="img/star/top.jpg" alt="今日の暦。雪の村の絵と大きな日付" width="550" height="1100" loading="lazy"></div><p class="t">Morning</p><h3>朝、ひらく</h3><p>いちばん上に今日の暦。<br>今日という日を、いくつもの見方で読めます。<br>季節の絵／二十四節気と七十二候／太陽の通り道（次の節気まであと何日）／月の形と、月のいる星座／今日の空（太陽の星座、逆行中の星）／干支と五行／今日の数／マヤの暦の紋章と音。<br>気になった欄は「What's this?」で、その見方の成り立ちから読めます。</p></div>
+    <div class="stop rv"><div class="ph"><img src="img/star/skies.jpg" alt="今日のあなたは？ 火・風・地・水の4つの絵から1つを選ぶ画面" width="550" height="1100" loading="lazy"></div><p class="t">Day</p><h3>気持ちを1つ選ぶ</h3><p>今日の気分を、4つから1つ選びます。外へ向かう（火）、動きたい（風）、落ち着きたい（地）、浸りたい（水）。<br>4つのエレメントに呼応した選び方です。<br>暮らしの暦では、睡眠・食事・体調と、その日のお天気もいっしょに残せます。<br>見返すと、予定と体調がどう連動していたか、自分の得意な季節や苦手な天候など、いろんなことがよくわかります。</p></div>
+    <div class="stop rv"><div class="ph"><img src="img/life/sched.jpg" alt="暮らしの暦の予定のカレンダー。予定を書く、Googleカレンダーから取りこむのボタン" width="550" height="1100" loading="lazy"></div><p class="t">Schedule</p><h3>予定も、ここで</h3><p>毎日の予定も、同じアプリに書けます。<br>Googleカレンダーの予定を取りこむこともできます。<br>予定と、体調・眠り・気分が同じ場所に並ぶので、「人に会った次の日は、ひとりになりたくなる」「雨の前の晩は、眠りが浅い」など、行動と心身のつながりが見えてきます。<br>玉章の毎月の便りでは、控えを送ってくださった方に、1か月のふりかえりをお届けします。</p></div>
+    <div class="stop rv"><div class="ph"><img src="img/star/night.jpg" alt="夜9時のメッセージ GOOD LUCK &amp; GOOD NIGHT" width="550" height="1100" loading="lazy"></div><p class="t">Night</p><h3>夜9時ごろ、読む</h3><p>夜9時ごろ、アプリに夜のメッセージが届きます（月読プランから）。<br>中身は、その日に選んだ気分によって変わります。<br>今日1日をふりかえって、よくやった自分をねぎらう時間。<br>そして、明日の自分へ向けた短い言葉。<br>最後に、今日の自分へのひとことを残せます。<br>そしてその残したひとことが、記録が、未来のあなたに語りかけてくれます。</p></div>
+    <div class="stop rv"><div class="ph"><img src="img/star/map.jpg" alt="今月の星図。4つの気持ちの数" width="550" height="1100" loading="lazy"></div><p class="t">Later</p><h3>ふりかえる</h3><p>たまった記録は、3つの形で見返せます。<br>1か月分はカレンダーに、星の記録は夜空の星の図に、1年分は木の年輪のような円に。<br>並べてみると、元気な時期、疲れやすい時期など、自分の調子の移り変わりが見えてきます。<br>病院にかかるときは、記録をまとめた「からだのカルテ」も出せます（月読プランから）。</p></div>
+  </div>
+  <div class="home rv">
+    <div><h4>iPhone で、ホーム画面に置く</h4><p>Safari でひらき、下の共有ボタン（四角から上向きの矢印）から「ホーム画面に追加」。アプリのように、ひと押しでひらけます。</p></div>
+    <div><h4>Android で、ホーム画面に置く</h4><p>Chrome でひらき、右上の「︙」から「ホーム画面に追加」。</p></div>
+  </div>
+  <p class="beta rv"><b>いまは β版です。</b>App Store や Google Play で配る正式なアプリではなく、ページをひらいて使う形の、<br>試しの版です。使っていただきながら、画面や中身を少しずつ整えていきます。</p>
+</div></section>
+
+<section class="apps" id="apps">
+  <article class="app life">
+    <div class="top rv">
+      <div><p class="ro">Kurashi no Koyomi</p><h2>暮らしの暦</h2><p class="one">からだと暮らしを、<br>毎日1つずつ。</p></div>
+      <div class="ph"><img src="img/life/sheet.jpg" alt="からだのカルテの画面" width="550" height="1100" loading="lazy"></div>
+    </div>
+    <ul class="meta rv" id="lifeMeta"></ul>
+    <p class="for rv">体調の波を知りたい人に。通院や服薬の記録にも。<br>忙しすぎる方にも。大切な方の記録にも。<br>朔（無料）から、今日の暦と毎日の記録はずっと使えます。<br>まずは冬至の朝、1日目をひらいてみてください。</p>
+  </article>
+  <article class="app star">
+    <div class="top rv">
+      <div><p class="ro">Hoshi no Kiroku</p><h2>星の記録</h2><p class="one">気持ちと星まわりを、<br>毎日1つずつ。</p></div>
+      <div class="ph"><img src="img/star/fortune.jpg" alt="あなたの今日の星まわりの画面" width="550" height="1100" loading="lazy"></div>
+    </div>
+    <ul class="meta rv" id="starMeta"></ul>
+    <p class="for rv">気持ちの移り変わりを、星図で眺めたい人に。<br>星まわりを、自分をふりかえる物差しとして使いたい人に。<br>朔（無料）から使えます。前の月までの星図と年輪のふりかえりは、月読プランから。<br>暮らしの暦とは、上のタブで切りかえます。気分の記録は、2つの暦で1つにつながっています。</p>
+  </article>
+</section>
+
+<section class="plans" id="plans"><div class="in-w"><div class="grid">
+  <figure class="rv">
+    <img src="img/kroll.jpg" alt="レオン・クロール《冬の公園》。雪の公園の池でスケートをする人たち" width="900" height="675" loading="lazy">
+    <figcaption>レオン・クロール《冬の公園》1923年　クリーブランド美術館（CC0）</figcaption>
+  </figure>
+  <div>
+    <h2 class="rv">3つのプラン</h2>
+    <p class="lead rv">暮らしの暦も星の記録も、今日の暦と毎日の記録はずっと無料です。<br>夜のメッセージや、前の月までの星図・年輪のふりかえりは月読プランから。ダウンロードはいりません。holos88.com のページをひらけば、そのまま使えます。月の満ち欠けにあわせてもう少し深く読みたい人には月読。毎月、自分のための便りを受けとりたい人には玉章。申し込みは PayPal から（準備中）。</p>
+    <div id="plansList"></div>
+    <div class="join rv"><p>大切な方をご招待いただくと、お二人ともご優待価格でお使いいただけます。<br>ご継続中は、ずっとこの価格のままです。一度ご解約のうえ、あらためてご加入いただく場合は、通常の価格となります。</p></div>
+    
+  </div>
+</div>
+  <p class="keylink rv"><a href="members/index.html#guide">月読・玉章の使いはじめ方、アプリの中の見え方、玉章の便りと個人情報の扱いは、会員の方の入口のページに →</a></p>
+</div></section>
+
+<section class="faq" id="faq"><div class="in-w">
+  <div class="side rv"><h2>よくある質問</h2><p>わからないことがあれば、HOLOS の Instagram かメールで。</p></div>
+  <div id="faqList"></div>
+  <div class="wish rv"><p class="w1"><span class="ib">このアプリが、</span><span class="ib">あなたの手元にあって、</span><br><span class="ib">足元を少しずつ</span><span class="ib">確かめられる場所に</span><span class="ib">なりますように。</span></p><p class="w2"><span class="ib">うまくいった日も、</span><span class="ib">そうでない日も、</span><span class="ib">なんでもない日も。</span><br><span class="ib">ここに残していけば、</span><span class="ib">それはぜんぶ、</span><span class="ib">心の声の記録、</span><span class="ib">美しい軌跡。</span></p><p class="sig"><span class="who">HOLOS 発行人</span>hachico</p></div>
+</div></section>
+
+<footer class="end"><div class="in-w">
+  <h2 class="rv">12月22日、冬至の朝。<br>今日の星を、1つ。</h2>
+  <p class="rv" style="margin:0;max-width:30em;color:#cfc8b6">いつものスケジュール管理も、ダイアリーも、ここにあります。<br>登録も、ダウンロードもいりません。<br>ページをひらいて、今日を1つ残すところから。</p>
+  <div class="cta rv"><a class="btn sun" href="open/?tab=life">暮らしの暦をひらく</a><a class="btn line" href="open/?tab=star">星の記録をひらく</a></div>
+  <p class="gl rv" aria-label="Good Life &amp; Good Luck"><span class="gg"><span class="a">Good Life</span><span class="r2"><span class="amp" aria-hidden="true">&amp;</span><span class="b">Good Luck<span class="hrt">♡</span></span></span></span></p>
+  <div class="word" aria-hidden="true">HOLOS</div>
+  <div class="foot">
+    <nav><a href="members/index.html">会員の方の入口</a><a href="https://holos88.com/">holos88.com</a><a href="https://note.com/holos88_hachico">note</a><a href="https://www.instagram.com/holos88_hachico/">Instagram</a><a href="https://holos88.com/prototype/legal-commercial.html">特定商取引法に基づく表示</a><a href="https://holos88.com/prototype/terms.html">利用規約</a><a href="https://holos88.com/prototype/privacy.html">プライバシー</a><span>© HOLOS88</span></nav>
+    <details class="cred"><summary>このページの絵について</summary><p style="margin:8px 0 0" id="credits"></p></details>
+  </div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+const T=Date.UTC(2026,11,21,20,50);
+const tickNow=()=>{const ms=T-Date.now();if(ms<=0){$('#nums').innerHTML='<span style="font-size:clamp(28px,4vw,48px)">冬至を過ぎました</span>';return}
+ const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+ $('#nums').innerHTML=`<span>${d}<small>日</small></span><span>${h}<small>時間</small></span><span>${m}<small>分</small></span>`};
+tickNow();const timer=setInterval(tickNow,20000);
+
+const K=[['12.22','乃東生','なつかれくさしょうず','夏枯草が芽を出すころ'],['12.27','麋角解','さわしかのつのおつる','鹿が角を落とすころ'],['01.01','雪下出麦','ゆきわたりてむぎのびる','雪の下で麦が芽を出すころ']];
+$('#kou').innerHTML=K.map(k=>`<div class="k3"><div class="dt">${k[0]}</div><div class="nm">${esc(k[1])}</div><div class="ln" aria-hidden="true"></div><div class="ex">${esc(k[2])}<br>${esc(k[3])}</div></div>`).join('');
+
+const P=[
+ ['w01','ジョージ・イネス','冬の空','1866年','クリーブランド美術館','冬至'],
+ ['t07','ヴィルヘルム・フォン・コベル','雪の中、馬に乗る御者','1798年ごろ','メトロポリタン美術館','大雪',1],
+ ['t01','ヴィクトール・シャルトン','雪のミュロル','1920年ごろ','クリーブランド美術館','大雪'],
+ ['w08','クリストッフェル・ファン・デン・ベルヘ','スケートをする人々のいる冬景色','1615〜20年ごろ','メトロポリタン美術館','冬至'],
+ ['h-degas','エドガー・ドガ','競馬の前','1887〜89年ごろ','クリーブランド美術館','春（予定）',1],
+ ['t05','ヤコブ・カッツ','オランダの町の冬の夜','1797年','クリーブランド美術館','大雪'],
+ ['w03','ギュスターヴ・クールベ','アルプスの眺め、ダン・デュ・ミディ','1877年','クリーブランド美術館','冬至'],
+ ['h-bonheur','ローザ・ボヌール','馬市の帰り','1873年','クリーブランド美術館','秋（予定）',1]];
+$('#mosaic').innerHTML=P.map(p=>`<figure class="rv"><img src="img/paint/${p[0]}.jpg" alt="${esc(p[1]+'《'+p[2]+'》')}" loading="lazy"><figcaption>${esc(p[5])}<b>${esc(p[2])}</b>${esc(p[1])}　${esc(p[3])}</figcaption></figure>`).join('');
+
+const ic={sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.4 5.6 6 .5-4.6 4 1.4 5.9L12 16l-5.2 3 1.4-5.9-4.6-4 6-.5z"/></svg>',
+ note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6"/></svg>'};
+const li=a=>a.map(([i,h,d])=>`<li>${ic[i]}<span><b>${esc(h)}</b>${esc(d)}</span></li>`).join('');
+$('#lifeMeta').innerHTML=li([
+ ['sun','今日の暦と、毎日かわる絵','二十四節気・七十二候と、季節の絵が毎朝かわります。今日がどんな季節の、どんな日かがわかり、1日の始まりに少し立ちどまれます。'],
+ ['note','毎日の記録','睡眠・食事・体調・気分、食べたもの、仕事を、選ぶだけで残せます。あとで見返すと、眠れなかった日と食べたもの、忙しさと体調のつながりに気づけます。'],
+ ['cal','予定のカレンダー','Googleカレンダーの予定を取りこめます。予定と体調を同じ画面で見られるので、水曜日だけなぜか調子が落ちる、といった、自分では気づきにくい傾向が見えてきます。'],
+ ['star','月の暦と、1年の年輪','28日ごとの月の暦と、1年分を木の年輪のような円にした図で、記録を見返せます。季節ごとの自分の調子の波が、ひと目でわかります。'],
+ ['phone','からだのカルテ','期間を選ぶと、その間の体調・眠り・服薬などの記録が1枚の表になります。病院で「いつから、どんなふうに」をうまく話せないときの手がかりになります。']]);
+$('#starMeta').innerHTML=li([
+ ['sun','今日の暦と、毎日かわる絵','二十四節気・七十二候と、季節の絵が毎朝かわります。今日がどんな季節の、どんな日かを知ってから、今日の気持ちを選べます。'],
+ ['star','4つの気持ちから選んで、星図に','今日の気持ちに近いものを1つ選ぶと、星が1つ灯ります。7日で小さな星座、28日で自分だけの星図に。書く気になれない日も、気持ちの流れが残ります。'],
+ ['cal','生まれた日の星と、今日の星まわり','生まれた日の星の配置と、今日の星の動きを並べて見られます。今日を少しちがう角度から眺める、手がかりの1つです。'],
+ ['note','今日のしるし','古いタロットの絵札22枚と、易の六十四卦から、今日の1枚が出ます。当てるためではなく、今日の自分に問いかけるきっかけとして。'],
+ ['phone','夜9時ごろのメッセージ','その日の記録に合わせた短いメッセージが出ます。1日をふりかえって自分をねぎらい、明日へ気持ちを切りかえる時間に。']]);
+
+const PL=[
+ ['朔','SAKU',1,['今日の暦と、毎日かわる絵','毎日の記録','予定のカレンダー']],
+ ['月読','TSUKUYOMI',0,['朔のすべてと、POOR HOLOS ALMANAC の深読み','夜9時のメッセージと、今日のしるし','前の月までの星図と年輪のふりかえり、からだのカルテ','新月ごとの「今月の提言」と、あなたの今月の読み','「気になっていること」への読み']],
+ ['玉章','TAMAZUSA',0,['月読のすべてと、WATCH THE NOW の有料版','毎月、8つの柱の便り。表紙はあなたの今月の星図、hachico の手紙、1か月のふりかえり、来月の養生と星まわり ほか','月に1度、メンバーの集まり（オンライン・準備中）']]];
+$('#plansList').innerHTML=PL.map(p=>`<div class="plan rv"><div><div class="kan">${esc(p[0])}</div><div class="ro">${esc(p[1])}</div>${p[2]?'<span class="free">FREE</span>':''}</div><ul>${p[3].map(x=>`<li${x.includes('のすべて')?' class="inh"':''}>${esc(x)}</li>`).join('')}</ul><a class="pbtn" href="${p[2]?'open/':'#plans'}">${p[2]?'無料でひらく':esc(p[0])+'に申し込む（PayPal・準備中）'}</a></div>`).join('');
+
+const F=[
+ ['どんなことに役立ちますか','朝ひらいて今日の暦と絵を見るだけでも、季節に目が向いて、1日の始まりに少し立ちどまれます。毎日の記録を残しておくと、眠りや食事、忙しさと体調のつながりなど、ふだんは気づきにくい自分の傾向が見えてきます。病院で体調を伝えるときの手がかりにもなります。'],
+ ['長く続けると、何がいいですか','1か月続けると、日ごとの調子の波が見えてきます。1年続けると、季節ごとの自分の傾向がわかります。「毎年この時期は眠りが浅い」「冬のはじめは疲れやすい」などがわかると、早めに休んだり、予定をゆるめたりと、先回りして自分をいたわれます。何年分もの記録は、そのまま、あなたが生きてきた日々の記録になります。'],
+ ['記録はどこに残りますか','あなたのスマホのブラウザの中だけです。外へは送りません。ブラウザのデータを消すと、記録も消えます。'],
+ ['スマホを機種変更したら、記録はどうなりますか','記録の控えをファイルに書き出して、新しいスマホで読みこめます。ときどき控えをとっておくと安心です。'],
+ ['スマホとパソコンの両方で使えますか','使えます。ただ、いまのβ版では、記録はそれぞれの機械の中に別々に残るので、自動ではつながりません。片方で控えを書き出して、もう片方で戻すと、同じ記録を移せます。ふだん使う1台を決めておくのがおすすめです。'],
+ ['料金はかかりますか','今日の暦と毎日の記録（朔）は、無料でお使いいただけます。夜9時のメッセージや、星図・年輪のふりかえりなどは、月読からお使いいただけます。月読・玉章は、PayPal での月ごとのお支払いです。新月ごとの号は、ご加入の日からすぐにお読みいただけます。はじめての方は、アプリをひらいた日から7日間、月読までお試しいただけます。'],
+ ['やめたいときは、すぐにやめられますか','はい。月読・玉章は、PayPal の画面から、いつでも定期のお支払いを止めていただけます。止めると、月読・玉章の読みものと、会員だけの部屋はご覧いただけなくなります。今日の暦と毎日の記録（朔）は、そのまま無料でお使いいただけます。書いた記録も消えません。再度ご加入いただくと、前回までの星図やふりかえりも、そのまま続けてお使いいただけます。お休みのあいだにスマホを変えるときも、控えを書き出して新しいスマホで読みこめば、続きからお使いいただけます。<br>なお、記録はあなたのスマホの中だけにあるため、ブラウザのデータを消したり、ホーム画面のアイコンとあわせてサイトのデータを削除したりすると、書いた記録はすべて消えます。HOLOS の側でも元にもどすことはできません。残しておきたい記録は、控えを書き出しておいてください。'],
+ ['占いですか','当てるためのものではありません。暦や星、古い絵札を手がかりに、今日を少しちがう角度から見るための記録です。'],
+ ['体調のことを相談できますか','このアプリは記録のためのもので、診断や治療の代わりにはなりません。気になる症状は、医師に相談してください。からだのカルテは、そのときの手がかりに使えます。'],
+ ['アプリストアから入れるものですか','いいえ。今はβ版です。holos88.com のページをひらくだけで使えます。ホーム画面に置くと、アプリのようにひらけます。']];
+$('#faqList').innerHTML=F.map(f=>`<details class="rv"><summary>${esc(f[0])}</summary><p>${esc(f[1]).replace(/&lt;br&gt;/g,'<br>')}</p></details>`).join('');
+
+$('#credits').textContent='絵：'+[['ジョージ・イネス','冬の空','1866年','クリーブランド美術館'],['レオン・クロール','冬の公園','1923年','クリーブランド美術館'],...P.slice(1).map(p=>[p[1],p[2],p[3],p[4]])].map(c=>`${c[0]}《${c[1]}》${c[2]}　${c[3]}`).join('／')+'。どれも美術館のオープンアクセス（CC0）。';
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+<script>
+// 冬至の朝（2026-12-22 5:50）までは、アプリをひらくボタンを「冬至の朝にひらきます」に（LPは先に公開して告知から見られるように）
+(()=>{const T=Date.UTC(2026,11,21,20,50);if(Date.now()>=T)return;
+document.querySelectorAll('a[href^="open/"]').forEach(a=>{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.style.cursor='default';a.style.opacity='.75';
+ if(a.classList.contains('pbtn'))a.textContent='12月22日 冬至の朝から';else a.textContent=a.textContent.replace('をひらく','は冬至の朝から')})})();
+</script>
+</body>
+</html>

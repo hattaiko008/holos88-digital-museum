@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HOLOS の暦 — 暮らしの暦・星の記録</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<style>
+html,body{margin:0;height:100%;background:#fff;color:#1a1a1a}
+body{display:flex;flex-direction:column;font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
+nav{display:flex;justify-content:center;gap:0;border-bottom:1px solid #1a1a1a;padding-top:env(safe-area-inset-top);background:#fff;flex:none}
+nav button{appearance:none;border:0;background:none;font:inherit;font-size:15px;letter-spacing:.12em;padding:11px 18px 9px;color:#777;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav button[aria-selected="true"]{color:#1a1a1a;border-bottom-color:#1a1a1a}
+nav button:focus-visible{outline:2px solid #1a1a1a;outline-offset:-4px}
+main{flex:1;position:relative}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#fff}
+iframe.on{display:block}
+</style>
+</head>
+<body>
+<script>
+// 冬至の朝（2026-12-22 5:50 JST）より前は、お知らせだけ出す（?preview=1 で中を確かめられる）
+if(Date.now()<Date.UTC(2026,11,21,20,50)&&!/[?&]preview=1/.test(location.search)){document.write('<p style="margin:auto;padding:40px 24px;text-align:center;line-height:2;font-size:17px">暦のアプリは、<br>12月22日 冬至の朝にひらきます。<br><a href="../" style="color:inherit">アプリの紹介へ →</a></p><style>nav,main{display:none}</style>');}
+</script>
+<nav role="tablist" aria-label="アプリの切りかえ">
+  <button role="tab" id="t-life" aria-controls="f-life" aria-selected="true" data-app="life">暮らしの暦</button>
+  <button role="tab" id="t-star" aria-controls="f-star" aria-selected="false" data-app="star">星の記録</button>
+</nav>
+<main>
+  <iframe id="f-life" title="暮らしの暦" data-src="life/"></iframe>
+  <iframe id="f-star" title="星の記録" data-src="star/"></iframe>
+</main>
+<script>
+// 2つのアプリは同じ場所にあるので、記録（このスマホの中）を共有できる。
+// 気分（sky）は1つ：タブを切りかえるたびに、片方だけにある日をもう片方へ写す。
+const LK='holos-life-01',SK='holos-star-01',TAB='holos-app-tab';
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+function syncMood(){
+  const L=rd(LK)||{entries:{},marks:[]},S=rd(SK)||{entries:[]};
+  L.entries=L.entries||{};S.entries=S.entries||[];
+  const sByDate=new Map(S.entries.map(e=>[e.date,e]));
+  let cl=false,cs=false;
+  for(const [d,e] of Object.entries(L.entries)){
+    if(!e||!e.sky)continue;
+    const s=sByDate.get(d);
+    if(!s){const n={date:d,sky:e.sky,note:''};S.entries.push(n);sByDate.set(d,n);cs=true}
+    else if(!s.sky){s.sky=e.sky;cs=true}
+  }
+  for(const s of S.entries){
+    if(!s||!s.sky||!s.date)continue;
+    const e=L.entries[s.date];
+    if(!e){L.entries[s.date]={sky:s.sky,body:{},opt:{},work:{},cons:{},note:'',memo:'',food:{}};cl=true}
+    else if(!e.sky){e.sky=s.sky;cl=true}
+  }
+  if(cs){S.entries.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);localStorage.setItem(SK,JSON.stringify(S))}
+  if(cl)localStorage.setItem(LK,JSON.stringify(L));
+  return cl||cs;
+}
+function show(app){
+  const changed=syncMood();
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.app===app)));
+  document.querySelectorAll('iframe').forEach(f=>{
+    const on=f.id==='f-'+app;
+    if(on&&(!f.src||changed))f.src=f.dataset.src; // 写したときは読みなおす
+    f.classList.toggle('on',on);
+  });
+  try{localStorage.setItem(TAB,app)}catch{}
+}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.app)});
+const q=new URLSearchParams(location.search).get('tab');
+show(q==='star'||q==='life'?q:(localStorage.getItem(TAB)||'life'));
+</script>
+</body>
+</html>
