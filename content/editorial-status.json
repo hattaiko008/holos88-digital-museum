@@ -2247,6 +2247,38 @@
       },
       "note": "公開の準備（ECHO 2026-12-07「掲載準備して」）。公開は GO のあと。",
       "updated": "2026-12-15T09:05:00+09:00"
+    },
+    {
+      "file": "pages/watch-the-now-2026-12-20.html",
+      "title": "WATCH THE NOW 12月20日号 — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-19「完成ぶんをとりあえず公開」）。ISSUE 004。G20・89兆円・税収と防衛費・文民統制・バフェット。",
+      "updated": "2026-12-19T09:00:00+09:00"
+    },
+    {
+      "file": "pages/watch-the-now-2026-12-20-subscriber.html",
+      "title": "さらに深くWATCH｜WATCH THE NOW 12月20日号 — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-19「完成ぶんをとりあえず公開」）。今週号の「さらに深くWATCH」6本を見本として公開。",
+      "updated": "2026-12-19T09:00:00+09:00"
     }
   ]
 }
