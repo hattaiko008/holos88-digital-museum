@@ -2279,6 +2279,38 @@
       },
       "note": "公開OK（ECHO 2026-12-19「完成ぶんをとりあえず公開」）。今週号の「さらに深くWATCH」6本を見本として公開。",
       "updated": "2026-12-19T09:00:00+09:00"
+    },
+    {
+      "file": "pages/whole-earth-now-12.html",
+      "title": "別冊 WHOLE EARTH, NOW? 12　分散と自律は、なぜ新しい経済と相性がよかったのか — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開の準備（12/20 分、ECHO 2026-12-20「公開＆SNS準備して」）。",
+      "updated": "2026-12-20T19:00:00+09:00"
+    },
+    {
+      "file": "pages/whole-earth-now-13.html",
+      "title": "別冊 WHOLE EARTH, NOW? 13　無料の場所で、私たちは何を渡しているのか　広告とデータ — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開の準備（12/21 分、ECHO 2026-12-20「公開＆SNS準備して」）。",
+      "updated": "2026-12-20T19:00:00+09:00"
     }
   ]
 }
