@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HOLOS 気分の方眼</title>
+<style>
+:root{--serif:Didot,"Bodoni 72","Bodoni Moda","Times New Roman",serif;--jp:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+ --fire:#b4532a;--air:#4f73a3;--water:#2d7470;--earth:#a27a2a;--bg:#fff;--ink:#151817;--soft:#5b5f5d;--line:rgba(21,24,23,.18);--card:rgba(255,255,255,.92);--mark:#72293e}
+body.dusk{--bg:#e4e9ef;--card:rgba(255,255,255,.74)}
+body.black,body.night{--bg:#08090b;--ink:#eee8da;--soft:#a9a597;--line:rgba(238,232,218,.18);--card:rgba(20,22,26,.8);--fire:#ef8a5c;--air:#8fb1e0;--water:#6cc3b8;--earth:#e6c063;--mark:#f0a3b4}
+body.night:not(.black){--bg:#0f1a17;--card:rgba(22,37,31,.78)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 var(--jp)}
+.app{max-width:540px;margin:0 auto;padding:6px 20px 48px}
+.q{font:400 clamp(24px,6.6vw,32px)/1.4 var(--jp);margin:18px 0 2px}
+.sub{color:var(--soft);font-size:14px;margin:0 0 12px}
+.box{position:relative;padding:28px}
+.lb{position:absolute;font-size:13px;line-height:1.2;text-align:center}
+.t{top:4px;left:0;right:0;color:var(--fire)}.b{bottom:4px;left:0;right:0;color:var(--water)}
+.l{left:0;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;color:var(--earth)}
+.r{right:0;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;color:var(--air)}
+svg{display:block;width:100%;height:auto;border:1px solid var(--line);background:var(--card);border-radius:4px;color:var(--ink)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.opts button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;min-height:40px;padding:4px 16px;font:13px var(--jp);cursor:pointer}
+.opts button[aria-pressed=true]{border-color:var(--mark);color:var(--mark)}
+.opts span{font-size:12.5px;color:var(--soft);align-self:center;margin-right:2px}
+.read{margin-top:18px;padding:18px 20px;border:1px solid var(--line);background:var(--card);border-radius:20px;font-size:15px}
+.read p{margin:0 0 8px}
+.kari{font-size:12.5px;color:var(--soft);margin-top:12px}
+.rr{position:relative;display:inline-block}.rr i{position:absolute;left:50%;top:-.78em;transform:translateX(-50%);font:400 .5em/1 sans-serif;font-style:normal;letter-spacing:0;white-space:nowrap;opacity:.85}
+</style>
+</head>
+<body>
+<div class="app">
+ <h1 class="q">4つのあいだの、いまの場所</h1>
+ <p class="sub">毎日の気持ちが、4つのどのあたりにあったか。1日に朝・昼・夜と置いた日は、その日の最後の点で数えます。● は体調がふつうかよい日、○ はすぐれない日。</p>
+ <div class="box"><span class="lb t">火　外へ向かう</span><span class="lb b">水　浸りたい</span><span class="lb l">地　落ち着きたい</span><span class="lb r">風　動きたい</span><svg id="sq" viewBox="0 0 400 400" role="img" aria-label="4つのあいだの、いまの場所"></svg></div>
+ <div class="opts" id="way"><span>見せ方</span><button type="button" data-way="dot" aria-pressed="true">印</button><button type="button" data-way="cell" aria-pressed="false">枠を塗る</button><button type="button" data-way="move" aria-pressed="false">1日の動き</button></div>
+ <div class="opts" id="sea"><span>季節</span><button type="button" data-sea="all" aria-pressed="true">ぜんぶ</button><button type="button" data-sea="冬" aria-pressed="false">冬</button><button type="button" data-sea="春" aria-pressed="false">春</button><button type="button" data-sea="夏" aria-pressed="false">夏</button><button type="button" data-sea="秋" aria-pressed="false">秋</button></div>
+ <div class="opts" id="who"><span>重ねる</span><button type="button" data-who="1" aria-pressed="false">だれと</button></div>
+ <div class="read" id="read"></div>
+ <p class="kari" id="kari"></p>
+</div>
+<script>
+{
+const q=new URLSearchParams(location.search),demo=q.get('demo')==='1';
+const bg=q.get('bg')||(()=>{try{return localStorage.getItem('holos-bg')}catch{return''}})();
+const fn=q.get('night'),h=new Date().getHours(),dusk=fn?fn==='1':(h>=17||h<5);
+document.body.classList.toggle('black',bg==='black');document.body.classList.toggle('dusk',bg!=='black'&&dusk&&!fn);document.body.classList.toggle('night',fn==='1');
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+const POS={sun:[0,.55],wind:[.55,0],fog:[-.55,0],rain:[0,-.55]};
+const seaOf=d=>{const m=+d.slice(5,7);return m===12||m<=2?'冬':m<=5?'春':m<=8?'夏':'秋'};
+let pts=[];
+if(demo){let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647,g=()=>{let t=0;for(let i=0;i<4;i++)t+=r();return(t-2)/2};
+ const plan={冬:[-.35,-.45],春:[.35,.1],夏:[.3,.45],秋:[-.2,.15]},ord=['冬','春','夏','秋'];
+ for(let i=0;i<88;i++){const se=ord[Math.floor(i/22)],[cx,cy]=plan[se];const x=Math.max(-.95,Math.min(.95,cx+g()*.6)),y=Math.max(-.95,Math.min(.95,cy+g()*.6));
+  const mv=r()<.4?[[Math.max(-.95,Math.min(.95,x+g()*.5)),Math.max(-.95,Math.min(.95,y-.25+g()*.3))],[x,y]]:null;pts.push({x,y,se,ok:r()>(y<-.2?.45:.15),who:y>.2?(r()<.55?2:1):(y<-.2?(r()<.6?0:1):Math.floor(r()*2)),set:true,mv})}}
+else{let L=null,X={};try{L=JSON.parse(localStorage.getItem('holos-life-01'));X=JSON.parse(localStorage.getItem('holos-ui-extra'))||{}}catch{}
+ for(const[d,e]of Object.entries(L?.entries||{})){if(!e?.sky||!POS[e.sky])continue;const x0=X[d]||{};let x,y,set=!!x0.sq;
+  let mv=null;if(set){const q=Array.isArray(x0.sq)?{n:x0.sq}:x0.sq,L3=['m','d','n'].map(t=>q[t]).filter(Boolean);set=L3.length>0;if(set){[x,y]=L3[L3.length-1];if(L3.length>1)mv=L3}}if(set){}else{const k=[...d].reduce((a,c)=>(a*31+c.charCodeAt(0))%9973,3);[x,y]=POS[e.sky];x+=((k%17)-8)/40;y+=(((k>>4)%17)-8)/40}
+  pts.push({x,y,se:seaOf(d),ok:!(e.body?.cond===1),who:x0.who,set,mv})}}
+let way='dot',sea='all',who=false;
+const col=p=>{const d={'--fire':p.y,'--water':-p.y,'--air':p.x,'--earth':-p.x};return css(Object.keys(d).sort((a,b)=>d[b]-d[a])[0])};
+const side=p=>Math.abs(p.y)>=Math.abs(p.x)?(p.y>0?'火':'水'):(p.x>0?'風':'地');
+function draw(){const N=10,S=40,list=pts.filter(p=>sea==='all'||p.se===sea);let s='';
+ if(way==='cell'){const m={};list.forEach(p=>{const i=Math.min(N-1,Math.floor((p.x+1)/2*N)),j=Math.min(N-1,Math.floor((1-p.y)/2*N)),k=i+','+j;(m[k]=m[k]||[]).push(p)});
+  const mx=Math.max(1,...Object.values(m).map(a=>a.length));for(const[k,a]of Object.entries(m)){const[i,j]=k.split(',').map(Number);s+=`<rect x="${i*S}" y="${j*S}" width="${S}" height="${S}" fill="${col(a[0])}" opacity="${(.18+.67*a.length/mx).toFixed(2)}"/>`}}
+ for(let i=1;i<N;i++){const v=i*S,c=i===N/2;s+=`<line x1="${v}" y1="0" x2="${v}" y2="400" stroke="currentColor" stroke-opacity="${c?.45:.12}"/><line x1="0" y1="${v}" x2="400" y2="${v}" stroke="currentColor" stroke-opacity="${c?.45:.12}"/>`}
+ if(way==='move'){list.forEach(p=>s+=`<circle cx="${200+p.x*200}" cy="${200-p.y*200}" r="3" fill="currentColor" opacity=".18"/>`);list.filter(p=>p.mv).forEach(p=>{const q=p.mv.map(([a,b])=>[200+a*200,200-b*200]),c=col(p);s+=`<polyline points="${q.map(v=>v.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="1.4"/><circle cx="${q[0][0]}" cy="${q[0][1]}" r="3" fill="none" stroke="${c}"/><circle cx="${q.at(-1)[0]}" cy="${q.at(-1)[1]}" r="4.5" fill="${c}"/>`})}
+ if(way==='dot')list.forEach(p=>{const x=200+p.x*200,y=200-p.y*200,c=col(p),o=p.set?1:.55;s+=p.ok?`<circle cx="${x}" cy="${y}" r="5.5" fill="${c}" opacity="${o}"/>`:`<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="${c}" stroke-width="1.7" opacity="${o}"/>`;
+  if(who&&p.who>=1)s+=`<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="${c}" stroke-width=".9"/>`;if(who&&p.who>=2)s+=`<circle cx="${x}" cy="${y}" r="14" fill="none" stroke="${c}" stroke-width=".9"/>`});
+ document.getElementById('sq').innerHTML=s;
+ const c={火:0,風:0,地:0,水:0};list.forEach(p=>c[side(p)]++);const top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0],bad=list.filter(p=>!p.ok);
+ document.getElementById('read').innerHTML=list.length?`<p>${list.length}日のうち、いちばん多いのは${top}の側（${c[top]}日）。火${c.火}・風${c.風}・地${c.地}・水${c.水}。</p><p>体調がすぐれない日（○）は${bad.length}日${bad.length?`で、そのうち${bad.filter(p=>p.y<0).length}日が下半分（浸りたい側）にあります`:''}。</p>${who?'<p>輪ひとつは家族・親しい人と、輪ふたつは仕事・用事の人や大勢の中で過ごした日です。</p>':''}${way==='move'?`<p>1日に2つ以上置いた日は${list.filter(p=>p.mv).length}日。線の白い丸が朝、色の丸がその日の最後です。</p>`:''}`:'<p>まだ記録がありません。「<span class="rr">記<i>しる</i></span>す」で今日の気分を選ぶと、ここに印がたまっていきます。</p>';
+ document.querySelectorAll('[data-way]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.way===way)));
+ document.querySelectorAll('[data-sea]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sea===sea)));
+ document.querySelector('[data-who]').setAttribute('aria-pressed',String(who));
+}
+document.getElementById('kari').textContent=demo?'見本の記録を表示しています（架空の1年分、88日）。':'方眼に置いていない日は、選んだ気分の場所に薄く置いています。';
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.way)way=b.dataset.way;if(b.dataset.sea)sea=b.dataset.sea;if(b.dataset.who)who=!who;draw()});
+draw();
+}
+</script>
+</body>
+</html>

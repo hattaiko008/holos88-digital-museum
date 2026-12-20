@@ -8,6 +8,36 @@ if(window.top===window&&Date.now()<Date.UTC(2026,11,21,20,50)&&!HK())location.re
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>HOLOS 暮らしの暦</title>
+<script>/* 見本（タブ5つ）：?part= で画面の一部だけを見せる */(function(){var p=new URLSearchParams(location.search).get('part');if(p)document.documentElement.dataset.part=p})();</script>
+<style>
+html[data-part] header,html[data-part] nav.tabs,html[data-part] .demo,html[data-part] #swbar,html[data-part] footer{display:none!important}
+html[data-part] .app{padding-top:6px;padding-bottom:48px}
+html[data-part=today] #form,html[data-part=today] #done,html[data-part=today] #hero{display:none!important}
+html[data-part=write] #alm,html[data-part=write] #plans,html[data-part=write] #fortune,html[data-part=write] #waiting,html[data-part=write] #reading{display:none!important}
+html[data-part=read] #alm,html[data-part=read] #chartWrap,html[data-part=read] #caption,html[data-part=read] #monthMsg,html[data-part=read] #ask,html[data-part=read] #again{display:none!important}
+html[data-part=today] .app{display:block!important;max-width:780px}
+.p-band{margin:6px 0 16px;padding:4px 0 14px;border-bottom:1px solid var(--line)}
+.p-band h3{margin:0 0 10px;font-weight:400}
+.p-four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.p-four button{border:0;border-radius:14px;background:var(--c);color:var(--bg);padding:10px 4px 9px;font:400 12px/1.4 var(--jp,sans-serif);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px}
+.p-four button b{font:400 19px var(--serif)}
+.p-band small{display:block;margin-top:8px;font-size:12px;color:var(--soft)}
+.p-band.is-done{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:0;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:4px 12px 12px 4px}
+.p-band.is-done p{margin:0;font-size:15px}.p-band .el{color:var(--c);font-size:20px;margin-right:6px}
+.p-rec{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.p-rec h3{margin:0!important}
+.p-rec .el{font-size:22px;margin-right:6px}
+.p-btn{border:1px solid var(--ink);background:var(--btn);color:var(--btnink);border-radius:999px;min-height:42px;padding:4px 18px;font:14px var(--jp);cursor:pointer}
+.p-sq{position:relative;padding:26px;margin:8px auto 0;max-width:340px}
+.p-sq svg{display:block;width:100%;height:auto;border:1px solid var(--line);background:var(--card);touch-action:manipulation;cursor:crosshair;border-radius:4px}
+.p-sq .lb{position:absolute;font-size:12.5px;line-height:1.2;text-align:center}
+.p-sq .t{top:2px;left:0;right:0;color:var(--fire)}.p-sq .b{bottom:2px;left:0;right:0;color:var(--water)}
+.p-sq .l{left:0;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;color:var(--earth)}
+.p-sq .r{right:0;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;color:var(--air)}
+.p-wait{text-align:center;padding:40px 10px}
+.p-wait p{color:var(--soft);font-size:14px;margin:0 0 16px}
+</style>
+
 <style>
 /* HOLOS life-01: the deeper version of "a star a day". Same paper / night sky, same stars,
    plus a body record, a 28-day moon calendar, year rings, marks, and a sheet to show a doctor.
@@ -175,6 +205,15 @@ body.night .taps button[aria-pressed=true]{color:#14201c}
 .alm .ex{font-size:12.5px;line-height:1.8;color:var(--soft);margin:6px 0 0}
 .alm .facts em{display:block;font-style:normal;font-size:12px;line-height:1.75;color:var(--soft);margin-top:4px}
 .alm .one small{display:block;font:italic 11px var(--serif);letter-spacing:.18em;color:var(--soft)}
+.alm .facts .p-maya{display:grid;grid-template-columns:1fr;column-gap:24px;grid-column:1/-1;border-right:0!important;padding-left:0!important}
+.p-maya .mx{display:block;min-width:0}
+.p-maya .tz{display:block;width:104px;height:auto;margin:10px 0 4px}
+@media(min-width:700px){.alm .facts .p-maya{grid-template-columns:1fr auto}.p-maya .tz{grid-column:2;grid-row:1;width:120px;margin-top:22px}.p-maya details{grid-column:1/-1}}
+.p-maya .m3{display:grid;grid-template-columns:7.5em 1fr;gap:4px 12px;margin:6px 0 2px;font-size:13.5px}
+.p-maya .m3 dt{color:var(--soft);font-size:12px;padding-top:2px}
+.p-maya .m3 dd{margin:0}
+.p-maya .mdeep{display:block;margin-top:8px;font-size:12px;color:var(--soft);border-left:2px solid var(--line);padding-left:8px}
+.p-maya .m3 i{display:block;font-style:normal;font-size:12px;color:var(--soft)}
 .alm .facts{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line);margin-top:12px}
 .alm .facts div{padding:10px 0 10px;border-bottom:1px solid var(--line)}
 .alm .facts small{display:block;font:italic 10.5px var(--serif);letter-spacing:.18em;color:var(--soft);text-transform:uppercase}
@@ -190,6 +229,12 @@ body.night .taps button[aria-pressed=true]{color:#14201c}
 .plans .pcal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
 .plans .pcal em{font:italic 11px var(--serif);color:var(--soft);padding:4px 0}
 .plans .pcal button{position:relative;aspect-ratio:1;max-height:52px;border:0;border-radius:50%;background:none;color:var(--ink);font:400 14px var(--serif);cursor:pointer}
+.plans .pcal button{aspect-ratio:auto;max-height:none;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:7px 1px 4px;border-radius:10px;overflow:hidden}
+.plans .pcal button b{font-weight:400;line-height:1.2}
+.plans .pcal .pt{display:block;max-width:100%;margin-top:2px;font:400 9.5px/1.2 var(--jp,sans-serif);color:var(--soft);opacity:.8;text-decoration:none;white-space:nowrap;overflow:hidden}
+.plans .pcal .is-sel .pt{color:var(--bg);opacity:.85}
+@media(min-width:700px){.plans .pcal button{min-height:54px}.plans .pcal .pt{font-size:10.5px}}
+.plans .pnext{margin:10px 0 4px}.plans .pnext small{display:block;font-size:12px;color:var(--soft);margin-bottom:2px}.plans .pnext p{margin:4px 0;font-size:13.5px}.plans .pnext .pd{font-size:12.5px;color:var(--soft)}.plans .pnext .more{font-size:12px;color:var(--soft)}
 .plans .pcal button i{position:absolute;left:50%;bottom:14%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
 .plans .pcal .is-today{box-shadow:inset 0 0 0 1px var(--ink)}
 .plans .pcal .is-sel{background:var(--ink);color:var(--bg)}
@@ -350,7 +395,7 @@ body.black .sky i.meteor{background:linear-gradient(90deg,rgba(255,246,220,0),rg
       <span class="pulse" id="pulse" aria-hidden="true" hidden></span>
     </div>
     <div class="cal-nav"><button type="button" id="prev" aria-label="前の28日">‹</button><span id="calLabel"></span><button type="button" id="next" aria-label="次の28日">›</button></div>
-    <div class="legend"><span><i style="--c:var(--t-sleep)"></i>睡眠</span><span><i style="--c:var(--t-meal)"></i>食事</span><span><i style="--c:var(--t-cond)"></i>体調</span><span><i style="--c:var(--t-mood)"></i>気分</span><span>● 月経　■ 服薬　◆ しるし</span></div>
+    <div class="legend"><span><i style="--c:var(--t-sleep)"></i>睡眠</span><span><i style="--c:var(--t-meal)"></i>食事</span><span><i style="--c:var(--t-cond)"></i>体調</span><span><i style="--c:var(--t-mood)"></i>気分</span><span>● 月経　■ 服薬　◆ できごと</span></div>
   </div>
 
   <main>
@@ -359,9 +404,10 @@ body.black .sky i.meteor{background:linear-gradient(90deg,rgba(255,246,220,0),rg
       <div id="form">
         <h1 class="q">今日のあなたは？</h1>
         <p class="sub">いまの気持ちに近いものを、ひとつ。</p>
-        <p class="sub" style="margin-top:-6px">毎日の記録が、月の暦の星になります。28日で月の暦、13の暦で一年の年輪に。</p>
+        <p class="sub" style="margin-top:-6px">毎日の記録が、月の暦の星になります。<br>28日で月の暦、13の暦で一年の年輪に。</p>
         <div class="skies" id="skies"></div>
         <p class="plate-src">絵：クリーブランド美術館（CC0）</p>
+        <details class="why p-elw"><summary>火・地・風・水って？</summary><p>世界は火・地・風・水の4つからできている、という古代ギリシャの考え方です。西洋占星術では、<b style="color:var(--fire)">火</b>は始める力と情熱、<b style="color:var(--earth)">地</b>はからだと暮らし、<b style="color:var(--air)">風</b>はことばと人とのつながり、<b style="color:var(--water)">水</b>は気持ちと共感を表します。毎朝ひとつ選ぶと、いまのあなたがどれに寄っているかが、月の暦と年輪に見えてきます。くわしくは「読み物」の「暦と星の読み方」に。</p></details>
         <div class="cons" id="cons"></div>
         <div class="wx" id="wx"></div>
         <div class="step">
@@ -396,7 +442,7 @@ body.black .sky i.meteor{background:linear-gradient(90deg,rgba(255,246,220,0),rg
       </div>
       <div id="done" hidden>
         <div class="card"><h2 id="doneTitle"></h2><p id="doneText"></p><p class="thanks" id="thanks" hidden>なんでもない日、ありがとう。</p>
-          <div class="actions"><button class="ghost-btn" id="edit" type="button">今日の記録を直す</button><button class="ghost-btn" type="button" data-open-mark>しるしを置く</button></div></div>
+          <div class="actions"><button class="ghost-btn" id="edit" type="button">今日の記録を直す</button><button class="ghost-btn" type="button" data-open-mark>できごとを書く</button></div></div>
         <div id="fortune"></div>
         <div class="waiting" id="waiting"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M15 3a8 8 0 1 0 4 14A7 7 0 0 1 15 3z" fill="none" stroke="currentColor"/></svg><span>今夜9時ごろ、GOOD LUCK &amp; GOOD NIGHT のメッセージが届きます。</span></div>
         <article class="reading" id="reading" hidden></article>
@@ -448,13 +494,13 @@ body.black .sky i.meteor{background:linear-gradient(90deg,rgba(255,246,220,0),rg
   </main>
 
   <div class="card" id="markBox" hidden>
-    <h3>しるしを置く</h3>
-    <p>予定・受診・薬・検査・大きなできごとを、日付に残します。</p>
+    <h3>できごとを書く</h3>
+    <p>病院に行った日、薬を変えた日、検査、旅行や引っ越しなど。日付に残しておくと、あとで気持ちやからだの記録と見くらべられます。</p>
     <div class="markform">
       <label>日付<input type="date" id="markDate"></label>
       <div class="chips" id="markKind"></div>
       <label>メモ<input type="text" id="markText" maxlength="40" placeholder="例：内科で血液検査"></label>
-      <div class="actions"><button class="place" id="markSave" type="button" style="margin:0">しるしを置く</button><button class="ghost-btn" id="markCancel" type="button">やめる</button></div>
+      <div class="actions"><button class="place" id="markSave" type="button" style="margin:0">残す</button><button class="ghost-btn" id="markCancel" type="button">やめる</button></div>
     </div>
   </div>
 
@@ -479,16 +525,16 @@ const OPT=[{k:'period',ja:'月経'},{k:'meds',ja:'服薬'},{k:'bowel',ja:'お通
 const FOOD=[{k:'m',ja:'朝'},{k:'l',ja:'昼'},{k:'d',ja:'夜'},{k:'s',ja:'間食'}];
 const foodTxt=e=>FOOD.filter(f=>e?.food?.[f.k]).map(f=>f.ja+'：'+e.food[f.k]).join('／');
 const setFood=o=>FOOD.forEach(f=>{const el=document.querySelector(`[data-food="${f.k}"]`);if(el)el.value=o?.[f.k]||''});
-const WORK=[{k:'smooth',ja:'順調'},{k:'trouble',ja:'問題発生'},{k:'meeting',ja:'会議'},{k:'trip',ja:'出張'},{k:'busy',ja:'忙しい'},{k:'calm',ja:'ゆったり'},{k:'home',ja:'在宅'},{k:'overtime',ja:'残業'},{k:'people',ja:'人間関係'},{k:'off',ja:'お休み'}];
+const WORK=[{k:'smooth',ja:'はかどった'},{k:'usual',ja:'いつもどおり'},{k:'trouble',ja:'思うように進まない'},{k:'meeting',ja:'会議'},{k:'trip',ja:'出張'},{k:'busy',ja:'忙しい'},{k:'calm',ja:'ゆったり'},{k:'home',ja:'在宅'},{k:'overtime',ja:'残業'},{k:'people',ja:'人間関係'},{k:'off',ja:'お休み'}];
 const workTxt=e=>WORK.filter(w=>e?.work?.[w.k]).map(w=>w.ja).join('・');
 const CONS=[{k:'work',ja:'仕事'},{k:'money',ja:'お金'},{k:'love',ja:'恋愛'},{k:'family',ja:'家族・人間関係'},{k:'health',ja:'健康'},{k:'other',ja:'その他'}];
 const CONSMSG={
- work:{火:'仕事は、自分から一歩動くと進みやすい日かもしれません。気になっていた連絡を、一つ先にすませてみましょう。',風:'仕事は、人と話すことで進みやすい日かもしれません。ひとりで抱えていることを、だれかに相談してみましょう。',地:'仕事は、目の前の作業をこつこつ進めるのが合う日かもしれません。大きなことを決めるのは、急がなくて大丈夫です。',水:'仕事は、無理に急がないほうがよい日かもしれません。疲れているときは、早めに区切りをつけましょう。'},
- money:{火:'お金は、勢いで使いやすい日かもしれません。大きな買い物は、一晩おいてから決めましょう。',風:'お金は、人から聞いた話が役に立つ日かもしれません。うのみにせず、自分でも確かめてから動きましょう。',地:'お金は、家計を見直すのに合う日かもしれません。毎月出ていくものを、一つ確かめてみましょう。',水:'お金は、気持ちで使いやすい日かもしれません。疲れて何か買いたくなったら、少し待ってみましょう。'},
- love:{火:'恋愛は、気持ちを素直に伝えやすい日かもしれません。短い言葉でも、自分から送ってみましょう。',風:'恋愛は、会話を楽しむのが合う日かもしれません。答えを急がず、話す時間を大切にしましょう。',地:'恋愛は、いつもの過ごし方を大事にしたい日かもしれません。特別なことより、ていねいなひとことを。',水:'恋愛は、気持ちがゆれやすい日かもしれません。相手の言葉を、悪いほうに読みすぎないようにしましょう。'},
- family:{火:'家族や人間関係は、自分の考えを言いやすい日かもしれません。言い方だけ、やわらかくしましょう。',風:'家族や人間関係は、しばらく話していない人に連絡するのに合う日かもしれません。',地:'家族や人間関係は、小さな約束を守ることが、信頼につながる日かもしれません。',水:'家族や人間関係は、相手の気持ちに気づきやすい日かもしれません。自分の気持ちも、同じくらい大切にしましょう。'},
- other:{火:'気になっていることは、思いきって手をつけると軽くなる日かもしれません。まず一つ、小さく始めてみましょう。',風:'気になっていることは、だれかに話すと整理しやすい日かもしれません。',地:'気になっていることは、紙に書き出すと、落ち着いて考えやすい日かもしれません。',水:'気になっていることは、答えを急がなくてよい日かもしれません。今日は、気持ちを休めることを先にしましょう。'},
- health:{火:'健康は、体を動かすと気分も上向きやすい日かもしれません。がんばりすぎには気をつけましょう。',風:'健康は、予定がつまって疲れがたまりやすい日かもしれません。合間に、深く息をしましょう。',地:'健康は、食事と睡眠をととのえるのに合う日かもしれません。いつもより少し早く休みましょう。',水:'健康は、冷えや疲れを感じやすい日かもしれません。温かいものを飲んで、体を休めましょう。'}};
+ work:{火:'仕事は、自分から一歩動くと進みやすい日です。気になっていた連絡を、一つ先にすませてみましょう。',風:'仕事は、人と話すことで進みやすい日です。ひとりで抱えていることを、だれかに相談してみましょう。',地:'仕事は、目の前の作業をこつこつ進めるのが合う日です。大きなことを決めるのは、急がなくて大丈夫です。',水:'仕事は、無理に急がないほうがよい日です。疲れているときは、早めに区切りをつけましょう。'},
+ money:{火:'お金は、勢いで使いやすい日です。大きな買い物は、一晩おいてから決めましょう。',風:'お金は、人から聞いた話が役に立つ日です。うのみにせず、自分でも確かめてから動きましょう。',地:'お金は、家計を見直すのに合う日です。毎月出ていくものを、一つ確かめてみましょう。',水:'お金は、気持ちで使いやすい日です。疲れて何か買いたくなったら、少し待ってみましょう。'},
+ love:{火:'恋愛は、気持ちを素直に伝えやすい日です。短い言葉でも、自分から送ってみましょう。',風:'恋愛は、会話を楽しむのが合う日です。答えを急がず、話す時間を大切にしましょう。',地:'恋愛は、いつもの過ごし方を大事にしたい日です。特別なことより、ていねいなひとことを。',水:'恋愛は、気持ちがゆれやすい日です。相手の言葉を、悪いほうに読みすぎないようにしましょう。'},
+ family:{火:'家族や人間関係は、自分の考えを言いやすい日です。言い方だけ、やわらかくしましょう。',風:'家族や人間関係は、しばらく話していない人に連絡するのに合う日です。',地:'家族や人間関係は、小さな約束を守ることが、信頼につながる日です。',水:'家族や人間関係は、相手の気持ちに気づきやすい日です。自分の気持ちも、同じくらい大切にしましょう。'},
+ other:{火:'気になっていることは、思いきって手をつけると軽くなる日です。まず一つ、小さく始めてみましょう。',風:'気になっていることは、だれかに話すと整理しやすい日です。',地:'気になっていることは、紙に書き出すと、落ち着いて考えやすい日です。',水:'気になっていることは、答えを急がなくてよい日です。今日は、気持ちを休めることを先にしましょう。'},
+ health:{火:'健康は、体を動かすと気分も上向きやすい日です。がんばりすぎには気をつけましょう。',風:'健康は、予定がつまって疲れがたまりやすい日です。合間に、深く息をしましょう。',地:'健康は、食事と睡眠をととのえるのに合う日です。いつもより少し早く休みましょう。',水:'健康は、冷えや疲れを感じやすい日です。温かいものを飲んで、体を休めましょう。'}};
 function consDl(e,wrap){const ks=CONS.filter(c=>e?.cons?.[c.k]);if(!ks.length)return'';const el=SIGN_EL[Math.floor(longitudes(new Date()).Moon/30)%4];
   const h=ks.map(c=>`<dt>気になっていること（${c.ja}）</dt><dd>${CONSMSG[c.k][el]}</dd>`).join('');return wrap?`<dl style="margin-top:14px">${h}</dl>`:h}
 const consTxt=e=>CONS.filter(c=>e?.cons?.[c.k]).map(c=>c.ja).join('・');
@@ -500,7 +546,7 @@ const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
 const add=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
 const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
-const TODAY=iso(new Date());
+const TODAY=(()=>{const t=iso(new Date()),y=iso(new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()-1)),q=new URLSearchParams(location.search).get('day');return document.documentElement.dataset.part==='write'&&q===y?y:t})();
 const short=s=>s.slice(5).replace('-','.');
 
 // ---------- state ----------
@@ -592,7 +638,7 @@ function drawRings(d){
  $('#rings').innerHTML=h;
  function arc(r,c){const a0=YA(c/13)+.02,a1=YA((c+1)/13)-.02;return`M${200+Math.cos(a0)*r} ${200+Math.sin(a0)*r}A${r} ${r} 0 0 1 ${200+Math.cos(a1)*r} ${200+Math.sin(a1)*r}`}
  const ms=d.marks.slice().reverse();
- $('#marksList').innerHTML=`<h3>しるし</h3>`+(ms.length?ms.map(m=>`<p><span class="mk">${KINDS[m.kind]}</span>${m.date.replace(/-/g,'.')}　${esc(m.text)}</p>`).join(''):'<p>まだしるしはありません。受診や薬、検査の日を残しておくと、年輪の上に小さな点で出ます。</p>')+`<div class="actions"><button class="ghost-btn" type="button" data-open-mark>しるしを置く</button></div>`;
+ $('#marksList').innerHTML=`<h3>できごと</h3>`+(ms.length?ms.map(m=>`<p><span class="mk">${KINDS[m.kind]}</span>${m.date.replace(/-/g,'.')}　${esc(m.text)}</p>`).join(''):'<p>まだできごとはありません。病院に行った日や薬を変えた日を書いておくと、年輪の上に小さな点で出ます。</p>')+`<div class="actions"><button class="ghost-btn" type="button" data-open-mark>できごとを書く</button></div>`;
 }
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -600,7 +646,7 @@ const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 function drawDetail(d){
  const date=sel||(d.entries[TODAY]?TODAY:dates(d).at(-1));const e=d.entries[date],ms=d.marks.filter(m=>m.date===date);
  if(!date){$('#detail').innerHTML='<h3>まだ記録はありません</h3><p>今日を記録すると、ここに一日ずつ並びます。</p>';return}
- $('#detail').innerHTML=`<h3>${parse(date).toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'short'})}</h3>`+(e?`<dl><dt>気持ち</dt><dd>${SKIES[e.sky].ja}</dd>${consTxt(e)?`<dt>気になること</dt><dd>${consTxt(e)}</dd>`:''}${workTxt(e)?`<dt>仕事</dt><dd>${workTxt(e)}</dd>`:''}<dt>外のお天気</dt><dd>${e.wx&&e.wx.w?WXN[e.wx.w]+(e.wx.t!==''&&e.wx.t!=null?'　'+esc(e.wx.t)+'℃':''):'—'}</dd>${BODY.map(b=>`<dt>${b.ja}</dt><dd>${e.body?.[b.k]?b.lv[e.body[b.k]-1]:'—'}</dd>`).join('')}<dt>そのほか</dt><dd>${OPT.filter(o=>e.opt?.[o.k]).map(o=>o.ja).join('・')||'—'}</dd><dt>ひとこと</dt><dd>${esc(e.note)||'—'}</dd><dt>食べたもの</dt><dd>${esc(foodTxt(e))||'—'}</dd><dt>自分メモ</dt><dd style="white-space:pre-wrap">${esc(e.memo)||'—'}</dd><dt hidden></dt><dd hidden>${esc(e.note)||'—'}</dd></dl>`:'<p>この日の記録はありません。</p>')+(ms.length?`<p style="margin-top:10px">${ms.map(m=>`<span class="mk">${KINDS[m.kind]}</span>${esc(m.text)}`).join('<br>')}</p>`:'')+`<div class="actions"><button class="ghost-btn" type="button" data-open-mark="${date}">この日にしるしを置く</button></div>`;
+ $('#detail').innerHTML=`<h3>${parse(date).toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'short'})}</h3>`+(e?`<dl><dt>気持ち</dt><dd>${SKIES[e.sky].ja}</dd>${consTxt(e)?`<dt>気になること</dt><dd>${consTxt(e)}</dd>`:''}${workTxt(e)?`<dt>仕事</dt><dd>${workTxt(e)}</dd>`:''}<dt>外のお天気</dt><dd>${e.wx&&e.wx.w?WXN[e.wx.w]+(e.wx.t!==''&&e.wx.t!=null?'　'+esc(e.wx.t)+'℃':''):'—'}</dd>${BODY.map(b=>`<dt>${b.ja}</dt><dd>${e.body?.[b.k]?b.lv[e.body[b.k]-1]:'—'}</dd>`).join('')}<dt>そのほか</dt><dd>${OPT.filter(o=>e.opt?.[o.k]).map(o=>o.ja).join('・')||'—'}</dd><dt>ひとこと</dt><dd>${esc(e.note)||'—'}</dd><dt>食べたもの</dt><dd>${esc(foodTxt(e))||'—'}</dd><dt>自分メモ</dt><dd style="white-space:pre-wrap">${esc(e.memo)||'—'}</dd><dt hidden></dt><dd hidden>${esc(e.note)||'—'}</dd></dl>`:'<p>この日の記録はありません。</p>')+(ms.length?`<p style="margin-top:10px">${ms.map(m=>`<span class="mk">${KINDS[m.kind]}</span>${esc(m.text)}`).join('<br>')}</p>`:'')+`<div class="actions"><button class="ghost-btn" type="button" data-open-mark="${date}">この日のできごとを書く</button></div>`;
 }
 
 // ---------- export sheet ----------
@@ -609,11 +655,11 @@ function rowsFor(d){const all=dates(d);const from=period==='all'?(all[0]||TODAY)
 function drawSheet(d){
  const days=rowsFor(d),rec=days.filter(k=>d.entries[k]),ms=d.marks.filter(m=>m.kind!=='plan'&&m.date>=days[0]&&m.date<=TODAY);
  const n=(f)=>rec.filter(k=>f(d.entries[k])).length;
- const head=['日付','お天気','気温','気持ち','気になること',...BODY.map(b=>b.ja),...OPT.map(o=>o.ja),'仕事','しるし','ひとこと',...(withFood?['食べたもの']:[]),...(withMemo?['自分メモ']:[])];
+ const head=['日付','お天気','気温','気持ち','気になること',...BODY.map(b=>b.ja),...OPT.map(o=>o.ja),'仕事','できごと','ひとこと',...(withFood?['食べたもの']:[]),...(withMemo?['自分メモ']:[])];
  const rows=days.map(k=>{const e=d.entries[k],m=d.marks.filter(x=>x.kind!=='plan'&&x.date===k);return{k,m,cells:[k.replace(/-/g,'.'),e?.wx?.w?WXN[e.wx.w]:'',e?.wx&&e.wx.t!==''&&e.wx.t!=null?e.wx.t+'℃':'',e?SKIES[e.sky].ja:'',consTxt(e),...BODY.map(b=>e?SYM[e.body?.[b.k]||0]:''),...OPT.map(o=>e?.opt?.[o.k]?'●':''),workTxt(e),m.map(x=>KINDS[x.kind]+'：'+x.text).join(' / '),e?.note||'',...(withFood?[foodTxt(e)]:[]),...(withMemo?[e?.memo||'']:[])]}});
  sheetRows=[head,...rows.map(r=>r.cells)];
  $('#sheetBox').innerHTML=`<h3>暮らしと体調の記録</h3><p class="meta">${days[0].replace(/-/g,'.')} – ${TODAY.replace(/-/g,'.')}（${days.length}日間）${demo!=='mine'?'　※架空の見本です':''}</p>
- <div class="sum"><span>記録した日<b>${rec.length}</b></span><span>体調「すぐれない」<b>${n(e=>e.body?.cond===1)}</b></span><span>睡眠「浅い」<b>${n(e=>e.body?.sleep===1)}</b></span><span>服薬の日<b>${n(e=>e.opt?.meds)}</b></span><span>月経の日<b>${n(e=>e.opt?.period)}</b></span><span>しるし<b>${ms.length}</b></span></div>
+ <div class="sum"><span>記録した日<b>${rec.length}</b></span><span>体調「すぐれない」<b>${n(e=>e.body?.cond===1)}</b></span><span>睡眠「浅い」<b>${n(e=>e.body?.sleep===1)}</b></span><span>服薬の日<b>${n(e=>e.opt?.meds)}</b></span><span>月経の日<b>${n(e=>e.opt?.period)}</b></span><span>できごと<b>${ms.length}</b></span></div>
  <div class="tbl"><table><thead><tr>${head.map((h,i)=>`<th${i>=head.length-(withMemo?3:2)-(withFood?1:0)?' class="l"':''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr${r.m.length?' class="has-mark"':''}>${r.cells.map((c,i)=>`<td${i>=head.length-(withMemo?3:2)-(withFood?1:0)?' class="l"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
  <p class="foot">◎ よい／しっかり　○ ふつう　△ 浅い・少なめ・すぐれない・沈む　● あり。本人がつけた記録を並べたものです。診断ではありません。</p>`}
 let sheetRows=[],withMemo=false,withFood=false;
@@ -718,15 +764,15 @@ function birthBase(date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return null;co
 const topEls=bb=>{const mx=Math.max(...Object.values(bb.tot));return['火','風','水','地'].filter(el=>bb.tot[el]===mx).join('と')};
 const baseDate=()=>demo==='mine'?birth:SAMPLE_BIRTH;
 const READINGS={
- sun:['外に向かう日','「外へ向かう」を選んだ日は、人に会ったり、出かけたり、何かを始めたくなったりする日だったのかもしれません。今夜は、今日うまくいったことを一つだけ思い出してから、眠りましょう。'],
- wind:['あちこち動き回る日','「動きたい」を選んだ日は、用事で出かけることが多かったり、移動が続いたり、考えごとで忙しかったりした日かもしれません。今夜は、明日にまわすことを一つだけ紙に書いて、頭を休めましょう。'],
- fog:['身のまわりを整えたい日','「落ち着きたい」を選んだ日は、先のことより、家のことや目の前のことを大事にしたい日だったのかもしれません。今夜は、手の届くところを一つだけ片づけてみてはどうでしょう。'],
- rain:['ひとりの時間がほしい日','「浸りたい」を選んだ日は、人と会うより、自分の気持ちと向き合いたい日だったのかもしれません。今夜は、温かいものを飲んで、ゆっくりすごしてください。']};
+ sun:['外に向かう日','「外へ向かう」を選んだ日は、人に会ったり、出かけたり、何かを始めたくなったりする日だったのですね。今夜は、今日うまくいったことを一つだけ思い出してから、眠りましょう。'],
+ wind:['あちこち動き回る日','「動きたい」を選んだ日は、用事で出かけることが多かったり、移動が続いたり、考えごとで忙しかったりした日です。今夜は、明日にまわすことを一つだけ紙に書いて、頭を休めましょう。'],
+ fog:['身のまわりを整えたい日','「落ち着きたい」を選んだ日は、先のことより、家のことや目の前のことを大事にしたい日だったのですね。今夜は、手の届くところを一つだけ片づけてみてはどうでしょう。'],
+ rain:['ひとりの時間がほしい日','「浸りたい」を選んだ日は、人と会うより、自分の気持ちと向き合いたい日だったのですね。今夜は、温かいものを飲んで、ゆっくりすごしてください。']};
 function tomorrowLine(){const t=new Date();t.setDate(t.getDate()+1);t.setHours(12,0,0,0);const bd=baseDate();
   if(birthBase(bd)){const n=personalDay(bd,t);return`明日のあなたの数は${n}。明日は、${NUMMSG[n]}`}
   const mk=Math.floor(longitudes(t).Moon/30),el=SIGN_EL[mk%4];return`明日の月は${SIGNS[mk]}、${el}のエレメント。${TMR[el]}`}
-const MONTH_MSG={火:'何かを始めるのに合う月かもしれません。',風:'人と会ったり、話したりすることから何かが動きそうな月かもしれません。',地:'暮らしや身のまわりを整えるのに合う月かもしれません。',水:'自分の気持ちを大切にしたい月かもしれません。'};
-const TMR={火:'気持ちが前に向きやすい日かもしれません。',風:'人と話すと、ものごとが進みやすい日かもしれません。',地:'手を動かして、こつこつ進めるのが合う日かもしれません。',水:'気持ちを大切にして、ゆっくり進むのが合う日かもしれません。'};
+const MONTH_MSG={火:'何かを始めるのに合う月です。',風:'人と会ったり、話したりすることから何かが動きそうな月です。',地:'暮らしや身のまわりを整えるのに合う月です。',水:'自分の気持ちを大切にしたい月です。'};
+const TMR={火:'気持ちが前に向きやすい日です。',風:'人と話すと、ものごとが進みやすい日です。',地:'手を動かして、こつこつ進めるのが合う日です。',水:'気持ちを大切にして、ゆっくり進むのが合う日です。'};
 const AFF=['よくやった、わたし。','今日はこれで十分。','明日もわたしの味方でいる。'];
 function lastCt(){const l=dates(mine).reverse().map(k=>mine.entries[k]).find(x=>x.aff&&x.aff.ct);return l?l.aff.ct:''}
 function affBox(e){
@@ -740,17 +786,17 @@ function reading(d){const e=lastE(d);if(!e)return'';const[t,b]=READINGS[e.sky];
 
 const ASP=[[0,'重なる',8],[60,'やわらかく助け合う',4],[90,'少しぶつかる',6],[120,'調和する',6],[180,'向かい合う',6]];
 const ASPMSG={
- 'Sun-重なる':'今日の月が、生まれた日の太陽に重なっています。自分らしさを出しやすい日かもしれません。',
- 'Moon-重なる':'今日の月が、生まれた日の月に重なっています。気持ちが素直に出やすい日かもしれません。',
- 'Sun-調和する':'今日の月が、生まれた日の太陽と調和する位置にあります。ものごとを進めやすい日かもしれません。',
- 'Moon-調和する':'今日の月が、生まれた日の月と調和する位置にあります。気持ちが落ち着きやすい日かもしれません。',
- 'Sun-やわらかく助け合う':'今日の月が、生まれた日の太陽をやわらかく後押しする位置にあります。人の手を借りるとうまくいきやすい日かもしれません。',
- 'Moon-やわらかく助け合う':'今日の月が、生まれた日の月をやわらかく後押しする位置にあります。人と話すと、気持ちが楽になる日かもしれません。',
+ 'Sun-重なる':'今日の月が、生まれた日の太陽に重なっています。自分らしさを出しやすい日です。',
+ 'Moon-重なる':'今日の月が、生まれた日の月に重なっています。気持ちが素直に出やすい日です。',
+ 'Sun-調和する':'今日の月が、生まれた日の太陽と調和する位置にあります。ものごとを進めやすい日です。',
+ 'Moon-調和する':'今日の月が、生まれた日の月と調和する位置にあります。気持ちが落ち着きやすい日です。',
+ 'Sun-やわらかく助け合う':'今日の月が、生まれた日の太陽をやわらかく後押しする位置にあります。人の手を借りるとうまくいきやすい日です。',
+ 'Moon-やわらかく助け合う':'今日の月が、生まれた日の月をやわらかく後押しする位置にあります。人と話すと、気持ちが楽になる日です。',
  'Sun-少しぶつかる':'今日の月が、生まれた日の太陽と少しぶつかる位置にあります。思いどおりにいかないことがあっても、あせらずにいきましょう。',
- 'Moon-少しぶつかる':'今日の月が、生まれた日の月と少しぶつかる位置にあります。気持ちがゆれやすい日かもしれません。',
- 'Sun-向かい合う':'今日の月が、生まれた日の太陽の向かい側にあります。人の意見と自分の考えのあいだで、つり合いをとる日かもしれません。',
+ 'Moon-少しぶつかる':'今日の月が、生まれた日の月と少しぶつかる位置にあります。気持ちがゆれやすい日です。',
+ 'Sun-向かい合う':'今日の月が、生まれた日の太陽の向かい側にあります。人の意見と自分の考えのあいだで、つり合いをとる日です。',
  'Moon-向かい合う':'今日の月が、生まれた日の月の向かい側にあります。人に合わせすぎて、疲れないようにしましょう。'};
-const NUMMSG=['','新しいことを、一つ始めやすい日かもしれません。','人と力を合わせると、うまくいきやすい日かもしれません。','話したり、楽しんだりすることが合う日かもしれません。','こつこつ片づけたり、整えたりするのに向いた日かもしれません。','いつもと少しちがうことを、してみたくなる日かもしれません。','家族や身近な人を、大切にしたくなる日かもしれません。','ひとりで考えたり、ふり返ったりするのに合う日かもしれません。','やってきたことを、形にしやすい日かもしれません。','ひと区切りをつけて、手放すのに合う日かもしれません。'];
+const NUMMSG=['','新しいことを、一つ始めやすい日です。','人と力を合わせると、うまくいきやすい日です。','話したり、楽しんだりすることが合う日です。','こつこつ片づけたり、整えたりするのに向いた日です。','いつもと少しちがうことを、してみたくなる日です。','家族や身近な人を、大切にしたくなる日です。','ひとりで考えたり、ふり返ったりするのに合う日です。','やってきたことを、形にしやすい日です。','ひと区切りをつけて、手放すのに合う日です。'];
 const red=n=>{while(n>9)n=String(n).split('').reduce((a,c)=>a+ +c,0);return n};
 function personalDay(birthDate,now){const[,bm,bd]=birthDate.split('-').map(Number);const py=red(bm+bd+String(now.getFullYear()).split('').reduce((a,c)=>a+ +c,0));const pm=red(py+now.getMonth()+1);return red(pm+now.getDate())}
 function natalLon(date){return longitudes(birthUTC(date))}
@@ -758,9 +804,9 @@ function dailySky(birthDate,now){
   const nat=natalLon(birthDate),tr=longitudes(now),bb=birthBase(birthDate);
   let best=null;for(const t of ['Sun','Moon']){const dd=Math.abs(((tr.Moon-nat[t]+540)%360)-180);for(const[a,name,orb]of ASP){const off=Math.abs(dd-a);if(off<=orb&&(!best||off<best.off))best={t,name,off}}}
   const mk=Math.floor(tr.Moon/30),mel=SIGN_EL[mk%4],top=topEls(bb);
-  const elLine=top.includes(mel)?`今日の月は${SIGNS[mk]}で、${mel}のエレメント。あなたの生まれた日の空に多い${mel}と同じなので、いつもの自分のままで動きやすい日かもしれません。`:`今日の月は${SIGNS[mk]}で、${mel}のエレメント。あなたの生まれた日の空に多い${top}とはちがう性質なので、いつもとちがう気分を楽しめるかもしれません。`;
+  const elLine=top.includes(mel)?`今日の月は${SIGNS[mk]}で、${mel}のエレメント。あなたの生まれた日の空に多い${mel}と同じなので、いつもの自分のままで動きやすい日です。`:`今日の月は${SIGNS[mk]}で、${mel}のエレメント。あなたの生まれた日の空に多い${top}とはちがう性質なので、いつもとちがう気分を楽しめます。`;
   const mr=lastMoonReturn(now,nat.Moon),mrEl=mr?SIGN_EL[Math.floor(longitudes(mr).Sun/30)%4]:null;
-  return{mr,mrEl,asc:ascOf(birthDate),nat,tr,best,asp:best?ASPMSG[best.t+'-'+best.name]:'今日の月は、生まれた日の太陽とも月とも、とくに強い角度をつくっていません。ふだんどおりの一日になりやすいかもしれません。',elLine,num:personalDay(birthDate,now)}}
+  return{mr,mrEl,asc:ascOf(birthDate),nat,tr,best,asp:best?ASPMSG[best.t+'-'+best.name]:'今日の月は、生まれた日の太陽とも月とも、とくに強い角度をつくっていません。ふだんどおりの一日になりそうです。',elLine,num:personalDay(birthDate,now)}}
 
 const GL={Sun:'☉',Moon:'☽',Mercury:'☿',Venus:'♀',Mars:'♂',Jupiter:'♃',Saturn:'♄',Uranus:'♅',Neptune:'♆',Pluto:'♇'},ZG='♈♉♊♋♌♍♎♏♐♑♒♓';
 function wheel(nat,tr,best,asc){const C=130,pt=(lon,r)=>{const a=(180+lon)*Math.PI/180;return[C+r*Math.cos(a),C-r*Math.sin(a)]};
@@ -841,7 +887,8 @@ function almanac(now){
   const ms=Math.floor(lon.Moon/30),mel=SIGN_EL[ms%4],ss=Math.floor(lon.Sun/30);
   const retro=Object.keys(PL_JA).filter(p=>((lon[p]-prev[p]+540)%360)-180<0).map(p=>PL_JA[p]);
   const digs=`${y}${pad(m)}${pad(d)}`;let u=[...digs].reduce((a,c)=>a+ +c,0);const usteps=[u];while(u>9){u=[...String(u)].reduce((a,c)=>a+ +c,0);usteps.push(u)}
-  const kin=kinOf(y,m,d),seal=SEALS[(kin-1)%20],tone=(kin-1)%13+1;
+  const kin=kinOf(y,m,d),seal=SEALS[(kin-1)%20],tone=(kin-1)%13+1,wsKin=((kin-tone)%260+260)%260+1,wsSeal=SEALS[(wsKin-1)%20];
+  let tzSvg='<svg class="tz" viewBox="0 0 130 200" role="img" aria-label="ツォルキン260日の表。今日はKIN '+kin+'">';for(let k=1;k<=260;k++){const c=Math.floor((k-1)/20),r=(k-1)%20,inW=((k-wsKin+260)%260)<13;tzSvg+=`<rect x="${c*10+1}" y="${r*10+1}" width="8" height="8" rx="1.5" fill="${k===kin?'var(--ink)':inW?'var(--soft)':'var(--line)'}"${k!==kin&&inW?' fill-opacity=".55"':''}/>`}tzSvg+='</svg>';
   // arc: three solar terms across 30 degrees, sun where it is now; moon phases inside the window
   const W=320,X=a=>20+(a/30)*(W-40),Y=a=>{const u=a/30;return 118-4*92*u*(1-u)},ang=((lon.Sun-L0)%360+360)%360;
   const win0=t0?t0.getTime():now-15*864e5,win1=t2?t2.getTime():now+30*864e5;
@@ -863,7 +910,7 @@ function almanac(now){
    <div><small>Sun　太陽</small><p>${SIGNS[ss]}の太陽${retro.length?'　'+retro.join('・')+'が逆行中':''}</p><em>今日の空は、${SUN_SIGN_MEAN[ss]}${retro.length?'逆行中の星もあり、先へ急ぐより、いまあるものを見直したり深めたりするのに向く日とされます。':'まっすぐ前へ進めやすい日とされます。'}</em><details class="why"><summary>What's this?</summary><p>太陽は1か月ほどで次の星座へ移ります。逆行は、地球から見ると星が星座の中を後ろへ戻っていくように見える時期のことです。星が本当に戻るわけではありません。</p></details></div>
    <div><small>East　干支</small><p>${kan}（${['きのえ','きのと','ひのえ','ひのと','つちのえ','つちのと','かのえ','かのと','みずのえ','みずのと'][ji%10]}${['ね','うし','とら','う','たつ','み','うま','ひつじ','さる','とり','いぬ','い'][ji%12]}）の日</p><em>${STEM_EL[ji%10]===BR_EL[ji%12]?`五行では「${STEM_EL[ji%10]}」が重なる日。${GOGYO[STEM_EL[ji%10]]}力が強く出やすいとされます。`:`五行では「${STEM_EL[ji%10]}」と「${BR_EL[ji%12]}」の日。${GOGYO[STEM_EL[ji%10]]}ことと、${GOGYO[BR_EL[ji%12]]}ことが合わさる日とされます。`}</em><details class="why"><summary>What's this?</summary><p>干支は、十干（甲・乙・丙…）と十二支（子・丑・寅…）を組み合わせた60の名前。年だけでなく日にもあり、60日でひとめぐりします。五行は、木・火・土・金・水の五つで、ものごとを見る東洋の考え方です。</p></details></div>
    <div><small>Number　今日の数</small><p>${u}</p><em>${UD_MEAN[u]}</em><details class="why"><summary>What's this?</summary><p>数秘の数え方で、今日の日付の数字を全部足して一桁にした数です（${[...digs].join('+')}＝${usteps.join('→')}）。だれにとっても同じ「今日の数」です。</p></details></div>
-   <div><small>13 Moon　13の月の暦</small><p>KIN ${kin}　${seal}・音${tone}</p><em>紋章「${seal}」は「${SEAL_MEAN[(kin-1)%20]}」。音${tone}は「${TONE_MEAN[tone]}」。${SEAL_MEAN[(kin-1)%20].split('・')[0]}ことに、${TONE_MEAN[tone]}気持ちで向かう日とされます。</em><details class="why"><summary>What's this?</summary><p>マヤの暦をもとにした「13の月の暦」（ドリームスペル）の数え方。260日をひとめぐりとして、毎日に番号（KIN）がつきます。KINは、20の紋章と13の音の組み合わせです。</p></details></div>
+   <div class="p-maya"><span class="mx"><small>Tzolkin　マヤ暦（13の月の暦）</small><p>KIN ${kin}</p><dl class="m3"><dt>太陽の紋章</dt><dd>${seal}<i>${SEAL_MEAN[(kin-1)%20]}</i></dd><dt>ウェイブスペル</dt><dd>${wsSeal}<i>13日のうち${tone}日目。テーマは${SEAL_MEAN[(wsKin-1)%20]}</i></dd><dt>銀河の音</dt><dd>音${tone}<i>${TONE_MEAN[tone]}</i></dd></dl><em>「${wsSeal}」の13日（${SEAL_MEAN[(wsKin-1)%20]}）の${tone}日目。${SEAL_MEAN[(kin-1)%20].split('・')[0]}ことに、${TONE_MEAN[tone].split('・')[0]}気持ちで向かう日とされます。</em><span class="mdeep">ガイド・反対・類似・神秘のKINは、月読の深読みで読めます。</span></span>${tzSvg}<details class="why"><summary>What's this?</summary><p>マヤの暦をもとにした「13の月の暦」（ドリームスペル）の数え方。ツォルキンは260日のめぐりで、毎日に番号（KIN）がつきます。KINは、20の太陽の紋章と13の銀河の音の組み合わせです。音1から音13までの13日のまとまりをウェイブスペルと呼び、はじまりの日の紋章がその13日のテーマになります。右の表はツォルキンの260日で、黒いマスが今日、薄い色のマスが今のウェイブスペルです。古代マヤの元の数え方とは日付がずれます。</p></details></div>
   </div>
   <p class="one" style="--el:var(--${({火:'fire',地:'earth',風:'air',水:'water'})[mel]||'water'})"><small>今日のひとこと</small>${TMR[mel]}</p>
   <p class="src">だれにとっても同じ、今日の暦。太陽と月の位置はこのスマホの時計から計算しています（おおよその時刻）。七十二候は略本暦、13の月の暦はドリームスペルの数え方です。</p>`}
@@ -874,13 +921,15 @@ function drawPlans(d){
   const plans=d.marks.filter(x=>x.kind==='plan'),by={};plans.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));
   const first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();let cells='';
   for(let i=0;i<first;i++)cells+='<span></span>';
-  for(let k=1;k<=dim;k++){const ds=`${ym}-${p2(k)}`,n=(by[ds]||[]).length;cells+=`<button type="button" data-pday="${ds}" class="${ds===TODAY?'is-today ':''}${ds===pday?'is-sel ':''}${n?'has':''}" aria-label="${m+1}月${k}日${n?'、予定'+n+'件':''}">${k}${n?'<i></i>':''}</button>`}
+  const PL=innerWidth<700?3:6;for(let k=1;k<=dim;k++){const ds=`${ym}-${p2(k)}`,ls=(by[ds]||[]).slice().sort((a,b)=>(a.time||'')<(b.time||'')?-1:1),n=ls.length;cells+=`<button type="button" data-pday="${ds}" class="${ds===TODAY?'is-today ':''}${ds===pday?'is-sel ':''}${n?'has':''}" aria-label="${m+1}月${k}日${n?'、予定'+n+'件':''}"><b>${k}</b>${n?`<s class="pt">${esc([...ls[0].text].slice(0,PL).join(''))}${n>1?'＋':''}</s>`:''}</button>`}
+  const nx7=[];for(let i=0;i<7;i++){const t=new Date(TODAY+'T00:00');t.setDate(t.getDate()+i);const ds=`${t.getFullYear()}-${p2(t.getMonth()+1)}-${p2(t.getDate())}`;(by[ds]||[]).slice().sort((a,b)=>(a.time||'')<(b.time||'')?-1:1).forEach(x=>nx7.push([t,x]))}
   const list=(by[pday]||[]).slice().sort((a,b)=>(a.time||'')<(b.time||'')?-1:1);
   const [,pmn,pdd]=pday.split('-');
   $('#plans').innerHTML=`<h3>予定</h3>
   <div class="pcal-head"><button type="button" class="pnav" data-pm="-1" aria-label="前の月">‹</button><b>${MON_EN[m]} ${y}</b><button type="button" class="pnav" data-pm="1" aria-label="次の月">›</button></div>
   <div class="pcal"><em>S</em><em>M</em><em>T</em><em>W</em><em>T</em><em>F</em><em>S</em>${cells}</div>
   <div class="pday"><small>${+pmn}月${+pdd}日${pday===TODAY?'　今日':''}</small>${list.length?list.map(x=>`<p><span class="pd">${x.time||'—'}</span>${esc(x.text)}</p>`).join(''):'<p class="none">予定はありません。</p>'}</div>
+  ${nx7.length?`<div class="pnext"><small>これから7日の予定</small>${nx7.slice(0,3).map(([t,x])=>`<p><span class="pd">${t.getMonth()+1}/${t.getDate()}（${'日月火水木金土'[t.getDay()]}）${x.time?' '+x.time:''}</span>${esc(x.text)}</p>`).join('')}${nx7.length>3?`<p class="more">ほか${nx7.length-3}件</p>`:''}</div>`:''}
   <div class="actions"><button class="ghost-btn" type="button" data-open-mark data-markkind="plan">予定を書く</button><label class="ghost-btn ics">Googleカレンダーから取りこむ<input type="file" accept=".ics,text/calendar" id="icsIn" hidden></label></div>
   <details class="why"><summary>What's this?</summary><p>Googleカレンダーの予定は、パソコンのGoogleカレンダーの「設定」→「インポート/エクスポート」→「エクスポート」で書き出せます。届いたzipを開いた中の .ics ファイルを、ここから選んでください。前の月から1年先までの予定を取りこみます。同じ日の同じ予定は二重になりません。</p></details>
   <p class="kari">予定は、このスマホの中だけに保存されます。どこにも送りません。病院に見せる一枚には入りません。</p>`}
@@ -942,7 +991,7 @@ document.addEventListener('click',ev=>{const t=ev.target;
  if(b=t.closest('[data-day]')){sel=b.dataset.day;if(view!=='cal'){view='cal'}render();$('#detail').scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'});return}
  if(b=t.closest('[data-cycle]')){cycle=+b.dataset.cycle;sel=null;view='cal';render();window.scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'});return}
  if(b=t.closest('[data-p]')){period=b.dataset.p;render();return}
- if(b=t.closest('[data-open-mark]')){if(demo!=='mine'){toast('見本では、しるしを保存しません');return}$('#markDate').value=b.dataset.openMark||TODAY;if(b.dataset.markkind)markKind=b.dataset.markkind;$('#markBox').hidden=false;drawKinds();$('#markBox').scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});return}
+ if(b=t.closest('[data-open-mark]')){if(demo!=='mine'){toast('見本では、できごとを保存しません');return}$('#markDate').value=b.dataset.openMark||TODAY;if(b.dataset.markkind)markKind=b.dataset.markkind;$('#markBox').hidden=false;drawKinds();$('#markBox').scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});return}
  if(b=t.closest('[data-kind]')){markKind=b.dataset.kind;drawKinds();return}
 });
 document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('[data-cycle]')){ev.preventDefault();ev.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
@@ -960,7 +1009,7 @@ $('#dayNight').addEventListener('click',()=>{forceNight=!isDusk();render()});
 $('#bgBtn').addEventListener('click',()=>{bg=bg==='black'?'paper':'black';try{localStorage.setItem('holos-bg',bg)}catch{}render()});
 $('#markCancel').addEventListener('click',()=>$('#markBox').hidden=true);
 $('#markSave').addEventListener('click',()=>{const date=$('#markDate').value,text=$('#markText').value.trim().slice(0,40);if(!date){toast('日付を選んでください');return}
- mine.marks.push({date,kind:markKind,text});mine.marks.sort((a,b)=>a.date<b.date?-1:1);save();$('#markText').value='';$('#markBox').hidden=true;sel=date;render();toast(`${KINDS[markKind]}のしるしを置きました`)});
+ mine.marks.push({date,kind:markKind,text});mine.marks.sort((a,b)=>a.date<b.date?-1:1);save();$('#markText').value='';$('#markBox').hidden=true;sel=date;render();toast(`${KINDS[markKind]}を書きました`)});
 $('#withMemo').addEventListener('change',e=>{withMemo=e.target.checked;render()});
 $('#withFood').addEventListener('change',e=>{withFood=e.target.checked;render()});
 $('#copy').addEventListener('click',async()=>{const tsv=sheetRows.map(r=>r.join('\t')).join('\n');try{await navigator.clipboard.writeText(tsv);toast('表をコピーしました')}catch{toast('この画面ではコピーできませんでした')}});
@@ -980,5 +1029,286 @@ render();
  const fly=()=>{if(!document.hidden){const m=document.createElement('i');m.className='meteor';m.style.setProperty('--x',(-10+Math.random()*45)+'%');m.style.setProperty('--y',(5+Math.random()*40)+'%');m.style.setProperty('--a',(18+Math.random()*22)+'deg');sky.appendChild(m);setTimeout(()=>m.remove(),1700)}setTimeout(fly,9000+Math.random()*9000)};
  setTimeout(fly,2500)})();
 </script>
+<style>
+/* 見本 v2（12/20 ECHOのコメント1〜6） */
+.skies button{background:var(--c)!important;border-color:var(--c)!important}
+.skies button .lab span,.skies button .lab .elk{color:var(--bg)!important}
+.skies button .pl{opacity:.95}
+.skies button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.p-slot{display:flex;gap:6px;justify-content:center;margin:10px 0 0}
+.p-slot button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;min-height:38px;padding:2px 16px;font:13px var(--jp)}
+.p-slot button[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.p-clear{display:block;margin:4px auto 0;border:0;background:none;color:var(--soft);font:12.5px var(--jp);text-decoration:underline;min-height:32px}
+.p-nu{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:4px 0 10px;font-size:14px}
+.p-nu label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.p-nu input{width:18px;height:18px;accent-color:var(--mark)}
+.p-nu select{max-width:100%;font:13px var(--jp);padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink)}
+.p-svs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px 18px;width:100%}
+.p-sv{display:inline-flex;align-items:center;gap:4px;font-size:13px}
+.p-sv b{font-weight:400;min-width:6.4em;white-space:nowrap}
+.p-chips .p-sv button{min-height:32px;min-width:32px;padding:0;border-radius:50%;font-size:15px;line-height:1}
+.p-sv output{min-width:1.4em;text-align:center;font:400 16px var(--serif)}
+.p-chips button em{font-style:normal;font-weight:600;margin-right:3px}
+.p-time,.p-bed input{font:14px var(--jp);padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink)}
+.p-bed{display:flex;align-items:center;gap:8px;font-size:13px;width:100%;margin-top:6px}
+.p-dayn{margin:10px 0 4px;padding-top:8px;border-top:1px dashed var(--line)}
+.p-fine{font-size:12px!important;color:var(--soft);line-height:1.7}
+.p-nut .p-tbl td:nth-child(2),.p-nut .p-tbl td:nth-child(3),.p-nut .p-tbl th{white-space:nowrap}
+.p-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.p-nd{display:grid;grid-template-columns:6.5em 1fr;gap:6px 10px;margin:14px 0 6px;font-size:13.5px}
+.p-nd dt{color:var(--soft);font-size:12.5px;padding-top:2px}.p-nd dd{margin:0}
+.p-nd b{font:400 17px var(--serif)}
+.p-nd span{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border:1px solid var(--line);border-radius:50%;margin:0 2px;font-size:12px;color:var(--soft)}
+.p-nd span.on{background:var(--mark);border-color:var(--mark);color:var(--bg)}
+.p-scroll{position:relative}
+.p-scroll.more::after{content:'';position:absolute;top:0;right:0;bottom:0;width:40px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--sheet) 85%)}
+.p-hint{font-size:12px;color:#5a625c;margin:0 0 6px}
+.sheet td:first-child,.sheet th:first-child{position:sticky;left:0;background:var(--sheet);z-index:1}
+.sheet th:first-child{z-index:2}
+.sheet tr.has-mark td:first-child{background:#f6ecea}
+details.p-more{margin-top:8px}
+.p-elw{margin:6px 0 4px;font-size:13px}.p-elw summary{cursor:pointer;color:var(--soft)}.p-elw p{font-size:14px;line-height:1.9;margin:6px 0 0}
+.rr{position:relative;display:inline-block}.rr i{position:absolute;left:50%;top:-.78em;transform:translateX(-50%);font:400 .5em/1 sans-serif;font-style:normal;letter-spacing:0;white-space:nowrap;opacity:.85}
+.p-day{font-size:13.5px;color:var(--soft);margin:14px 0 6px;padding:8px 12px;border:1px dashed var(--line);border-radius:12px}
+.p-day b{color:var(--ink);font-weight:400}
+.p-link{border:0;background:none;color:var(--ink);font:13.5px var(--jp);text-decoration:underline;padding:4px 2px;margin-left:4px;min-height:32px}
+.p-done{margin:0 0 8px;font-size:14px;color:var(--soft)}
+.p-done b{color:var(--mark);font-weight:400;font-size:16px}
+.p-tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.p-tbl th,.p-tbl td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.p-tbl th{font-weight:400;color:var(--soft)}
+.p-tbl td:first-child{white-space:nowrap}
+details.p-more summary{cursor:pointer;list-style:none;display:inline-block;font-size:13px;color:var(--soft);border-bottom:1px dotted var(--soft);padding:4px 0}
+details.p-more summary::-webkit-details-marker{display:none}
+details.p-more[open] summary{color:var(--ink)}
+details.p-more input{width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);font:16px/1.7 var(--jp);padding:6px 2px;margin-top:4px}
+.p-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.p-chips small{width:100%;font-size:12px;color:var(--soft)}
+.p-chips button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;min-height:36px;padding:2px 12px;font:13px var(--jp)}
+.p-chips button[aria-pressed=true]{border-color:var(--mark);color:var(--mark);background:color-mix(in srgb,var(--mark) 10%,transparent)}
+.p-chips button i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}
+.food details.p-more{margin:0 0 10px 3.2em}
+.p-pies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0}
+.p-pies figure{margin:0;text-align:center}
+.p-pies svg{width:100%;max-width:170px;height:auto}
+.p-pies figcaption{font-size:13px;color:var(--soft)}
+.p-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;justify-content:center;margin-top:4px}
+.p-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;border:1px solid rgba(0,0,0,.2)}
+</style>
+<script>
+/* 見本（タブ5つ）v2：画面の一部に、ほかのタブへの道と、新しい欄を足す */
+(()=>{const P=document.documentElement.dataset.part;if(!P)return;
+const $=s=>document.querySelector(s);
+const go=t=>{try{parent.postMessage({holos:'go',tab:t},'*')}catch{}};
+const mk=h=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild};
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const pad=n=>String(n).padStart(2,'0'),dk=n=>`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`,_n=new Date(),YDAY=dk(new Date(_n.getFullYear(),_n.getMonth(),_n.getDate()-1)),ISY=P==='write'&&new URLSearchParams(location.search).get('day')===YDAY,dkey=()=>ISY?YDAY:dk(new Date());
+const toDay=y=>{const q=new URLSearchParams(location.search);if(y)q.set('day',YDAY);else q.delete('day');location.search=q.toString()};
+const md=d=>`${+d.slice(5,7)}月${+d.slice(8,10)}日`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SK={sun:['火','外へ向かう','--fire'],wind:['風','動きたい','--air'],fog:['地','落ち着きたい','--earth'],rain:['水','浸りたい','--water']};
+const GROUPS=[['g1','主食','#c9a227'],['g2','副菜','#4f7a3a'],['g3','主菜','#b4532a'],['g4','牛乳・乳製品','#d9d2c3'],['g5','果物','#c2507a']];
+const COLORS=[['red','赤','#b8402f'],['yellow','黄','#e0b32a'],['green','緑','#4f7a3a'],['white','白','#f4f0e6'],['black','黒','#2a2622']];
+const MEALS=[['m','朝'],['l','昼'],['d','夜'],['s','間食']];
+const OTHER=[['sweet','お菓子'],['salty','しょっぱいもの'],['drink','飲みもの'],['alcohol','お酒']];
+const OTHER_IN={s:['sweet','salty','drink','alcohol'],d:['alcohol']};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p-go]');if(b)go(b.dataset.pGo)});
+// ---- 栄養をくわしく（12/20 ECHO：8つ＋糖分） ----
+const NUTRI=()=>localStorage.getItem('holos-ui-nutri')==='on';
+const BANDS={a:['1,400〜2,000kcal','活動量の低い女性、70歳以上の女性など',{g1:[4,5],g2:[5,6],g3:[3,4],g4:[2,2],g5:[2,2]}],b:['2,200±200kcal（基本形）','活動量ふつう以上の女性、活動量の低い男性など',{g1:[5,7],g2:[5,6],g3:[3,5],g4:[2,2],g5:[2,2]}],c:['2,400〜3,000kcal','活動量ふつう以上の男性など',{g1:[6,8],g2:[6,7],g3:[4,6],g4:[2,3],g5:[2,3]}]};
+const BAND=()=>BANDS[localStorage.getItem('holos-ui-band')]?localStorage.getItem('holos-ui-band'):'a';
+const MAGO=[['ma','ま','豆'],['go','ご','ごま・種実'],['wa','わ','海藻'],['ya','や','野菜'],['sa','さ','魚'],['shi','し','きのこ'],['i','い','いも']];
+const FERM=[['miso','みそ'],['natto','納豆'],['yog','ヨーグルト'],['tsuke','漬物'],['cheese','チーズ'],['fother','そのほか']];
+const PROT=[['meat','肉'],['fish','魚'],['egg','卵'],['soy','大豆'],['milk','乳']];
+const GRAIN=[['w','白いごはん・パン・めん'],['b','玄米・全粒粉・雑穀']];
+const NOVA=[['home','手づくり・ほぼ素材'],['mix','手づくり＋市販のもの'],['proc','できあい・加工食品が中心']];
+
+
+if(P==='today'){
+ const e=(rd('holos-life-01')||{}).entries?.[dkey()],s=e&&SK[e.sky];
+ const c=mk(s?`<div class="p-band is-done" style="--c:var(${s[2]})"><p><span class="el">${s[0]}</span>今日は「${s[1]}」を記録しました。</p><button class="p-btn" type="button" data-p-go="read">今日のことばへ</button></div>`
+  :`<div class="p-band"><h3>今日のあなたは？</h3><div class="p-four">${Object.entries(SK).map(([k,v])=>`<button type="button" data-pick="${k}" style="--c:var(${v[2]})"><b>${v[0]}</b>${v[1]}</button>`).join('')}</div><small>押すと「<span class="rr">記<i>しる</i></span>す」がひらきます。</small></div>`);
+ $('#alm').before(c);
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;localStorage.setItem('holos-ui-pick',b.dataset.pick);go('write')});
+}
+
+if(P==='write'){
+ const acts=$('#done .actions');if(acts)acts.append(mk('<button class="p-btn" type="button" data-p-go="read">今日のことばへ</button>'));
+ const X=rd('holos-ui-extra')||{},k=dkey(),cur=X[k]||{};
+ if(Array.isArray(cur.sq))cur.sq={n:cur.sq};cur.sq=cur.sq||{};cur.food=cur.food||{};
+ const save=()=>{X[k]=cur;try{localStorage.setItem('holos-ui-extra',JSON.stringify(X))}catch{}};
+ const h=new Date().getHours();let slot=h>=5&&h<11?'m':h>=11&&h<17?'d':'n';
+ const SLOT=[['m','朝'],['d','昼'],['n','夜']];
+ const more=(id,ph,val)=>`<details class="p-more"${val?' open':''}><summary>くわしく ＋</summary><input id="${id}" maxlength="80" placeholder="${ph}" value="${esc(val)}"></details>`;
+ // いまの場所（方眼）とだれと
+ const box=mk(`<div><div class="step"><h2>4つのあいだの、<span style="white-space:nowrap">いまの場所</span> <span class="tag">Where you are, if you like</span></h2><p class="sub" style="margin:0">4つの気持ちの、どのあたりにいるか。朝・昼・夜に1つずつ置けます。置かなくても大丈夫です。</p>
+  <div class="p-slot" id="pSlot"></div>
+  <div class="p-sq"><span class="lb t">火　外へ向かう</span><span class="lb b">水　浸りたい</span><span class="lb l">地　落ち着きたい</span><span class="lb r">風　動きたい</span><svg id="pSq" viewBox="0 0 400 400" role="img" aria-label="4つのあいだの、いまの場所"></svg></div>
+  <button type="button" class="p-clear" id="pClear">この時間の点を消す</button></div>
+  <div class="step"><h2>だれと <span class="tag">With whom</span></h2><div class="opts" id="pWho"></div>${more('pWhoT','例：母と、仕事の仲間と、馬たちと',cur.whoText)}</div></div>`);
+ $('#form .plate-src').after(box);
+ // 気になっていること・仕事のくわしく
+ $('#cons').after(mk(`<div>${more('pConsT','例：来月の更新のこと、母の通院',cur.consText)}</div>`));
+ $('#work').after(mk(`<div>${more('pWorkT','例：新しい案件の打ち合わせ、締め切り2つ',cur.workText)}</div>`));
+ // 食べたもの：食事ごとに種類と色（くわしくモードでは栄養も）
+ const stp=(key,sub,n,lab)=>`<span class="p-sv"><b>${lab}</b><button type="button" data-st="${key}"${sub?` data-sub="${sub}"`:''} data-d="-1" aria-label="${lab}を減らす">−</button><output>${n||0}</output><button type="button" data-st="${key}"${sub?` data-sub="${sub}"`:''} data-d="1" aria-label="${lab}を増やす">＋</button></span>`;
+ const chips=(key,list,f,one)=>list.map(x=>`<button type="button" data-${one?'one':'ch'}="${key}" data-v="${x[0]}" aria-pressed="${one?f[key]===x[0]:(f[key]||[]).includes(x[0])}">${x.length>2?`<em>${x[1]}</em>${x[2]}`:x[1]}</button>`).join('');
+ function buildFood(){
+  document.querySelectorAll('.p-food,.p-dayn').forEach(x=>x.remove());const NU=NUTRI();
+  document.querySelectorAll('.food label').forEach(l=>{const m=l.querySelector('[data-food]').dataset.food,f=cur.food[m]||{},has=(f.g||[]).length||(f.c||[]).length||(f.o||[]).length||f.sv,
+   oth=OTHER.filter(o=>(OTHER_IN[m]||[]).includes(o[0])&&!(NU&&(o[0]==='sweet'||o[0]==='drink')));
+   const simple=`<small>種類</small>${GROUPS.map(g=>`<button type="button" data-fg="${g[0]}" aria-pressed="${(f.g||[]).includes(g[0])}">${g[1]}</button>`).join('')}`;
+   const sv=`<small>つ（SV）　皿の数で</small><div class="p-svs">${GROUPS.map(g=>stp('sv',g[0],(f.sv||{})[g[0]],g[1])).join('')}</div>`;
+   const more=NU?`<small>まごわやさしい</small>${chips('mg',MAGO,f)}<small>発酵食品</small>${chips('fe',FERM,f)}<small>たんぱく質の出どころ</small>${chips('pr',PROT,f)}<small>主食</small>${chips('gr',GRAIN,f,1)}<small>つくり方</small>${chips('nv',NOVA,f,1)}<small>糖分</small><div class="p-svs">${stp('su','',f.su,'甘いもの')}${stp('sd','',f.sd,'うち甘い飲みもの')}</div><small>食べた時刻</small><input type="time" class="p-time" data-ft value="${f.t||''}">`:'';
+   l.after(mk(`<details class="p-more p-food"${has?' open':''}><summary>${NU?'種類と色・栄養 ＋':'種類と色 ＋'}</summary><div class="p-chips" data-meal="${m}">${NU?sv:simple}<small>色</small>${COLORS.map(c=>`<button type="button" data-fc="${c[0]}" aria-pressed="${(f.c||[]).includes(c[0])}"><i style="background:${c[2]}"></i>${c[1]}</button>`).join('')}${oth.length?`<small>そのほか</small>${oth.map(o=>`<button type="button" data-fo="${o[0]}" aria-pressed="${(f.o||[]).includes(o[0])}">${o[1]}</button>`).join('')}`:''}${more}</div></details>`))});
+  const last=[...document.querySelectorAll('.p-food')].at(-1);
+  if(NU&&last)last.after(mk(`<div class="p-dayn p-chips"><small>1日ぶん</small><div class="p-svs">${stp('water','',cur.water,'水分（杯）')}</div><label class="p-bed">前の夜に寝た時刻<input type="time" id="pBed" value="${cur.bed||''}"></label><small class="p-fine">水分はコップ1杯（約200ml）を1杯として。寝た時刻は、前の日の夕食から寝るまでの時間を出すのに使います。</small></div>`));
+ }
+ const tg=mk(`<div class="p-nu"><label><input type="checkbox" id="pNutri"${NUTRI()?' checked':''}> 栄養をくわしく記録する</label><select id="pBand" aria-label="1日の目安"${NUTRI()?'':' hidden'}>${Object.entries(BANDS).map(([k,v])=>`<option value="${k}"${BAND()===k?' selected':''}>目安：${v[0]}（${v[1]}）</option>`).join('')}</select></div>`);
+ $('.food').before(tg);buildFood();
+ $('#pNutri').addEventListener('change',e=>{localStorage.setItem('holos-ui-nutri',e.target.checked?'on':'off');$('#pBand').hidden=!e.target.checked;buildFood()});
+ $('#pBand').addEventListener('change',e=>localStorage.setItem('holos-ui-band',e.target.value));
+ document.addEventListener('click',e=>{let b;
+  if(b=e.target.closest('[data-st]')){const k=b.dataset.st,sub=b.dataset.sub,d=+b.dataset.d,mealEl=b.closest('[data-meal]');
+   if(k==='water'){cur.water=Math.max(0,Math.min(20,(cur.water||0)+d));b.parentNode.querySelector('output').textContent=cur.water;save();return}
+   const m=mealEl.dataset.meal,f=cur.food[m]=cur.food[m]||{g:[],c:[]};
+   if(k==='sv'){f.sv=f.sv||{};f.sv[sub]=Math.max(0,Math.min(9,(f.sv[sub]||0)+d));f.g=GROUPS.map(g=>g[0]).filter(g=>f.sv[g]>0);b.parentNode.querySelector('output').textContent=f.sv[sub]}
+   else{f[k]=Math.max(0,Math.min(20,(f[k]||0)+d));if(k==='su'&&f.sd>f.su){f.sd=f.su;mealEl.querySelectorAll('[data-st=sd]')[0].parentNode.querySelector('output').textContent=f.sd}if(k==='sd'&&f.sd>(f.su||0)){f.su=f.sd;mealEl.querySelectorAll('[data-st=su]')[0].parentNode.querySelector('output').textContent=f.su}b.parentNode.querySelector('output').textContent=f[k]}
+   save();return}
+  if(b=e.target.closest('[data-ch],[data-one]')){const m=b.closest('[data-meal]').dataset.meal,f=cur.food[m]=cur.food[m]||{g:[],c:[]},v=b.dataset.v;
+   if(b.dataset.ch){const k=b.dataset.ch;f[k]=f[k]||[];f[k]=f[k].includes(v)?f[k].filter(x=>x!==v):[...f[k],v];b.setAttribute('aria-pressed',String(f[k].includes(v)))}
+   else{const k=b.dataset.one;f[k]=f[k]===v?undefined:v;b.parentNode.querySelectorAll(`[data-one="${k}"]`).forEach(x=>x.setAttribute('aria-pressed',String(f[k]===x.dataset.v)))}
+   save()}});
+ document.addEventListener('input',e=>{if(e.target.matches('[data-ft]')){const m=e.target.closest('[data-meal]').dataset.meal,f=cur.food[m]=cur.food[m]||{g:[],c:[]};f.t=e.target.value;save()}if(e.target.id==='pBed'){cur.bed=e.target.value;save()}});
+ $('.food').parentNode.querySelector('.kari').textContent='書けるところだけで大丈夫です。「種類と色」を選ぶと、カルテに1週間の偏りが出ます。';
+ const N=10,S=40,css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+ const colOf=(x,y)=>{const d={'--fire':y,'--water':-y,'--air':x,'--earth':-x};return Object.keys(d).sort((a,b)=>d[b]-d[a])[0]};
+ const P2=([x,y])=>[200+x*200,200-y*200];
+ function draw(){let s='';const pts=SLOT.filter(t=>cur.sq[t[0]]);
+  if(cur.sq[slot]){const[x,y]=cur.sq[slot],i=Math.min(N-1,Math.floor((x+1)/2*N)),j=Math.min(N-1,Math.floor((1-y)/2*N));s+=`<rect x="${i*S}" y="${j*S}" width="${S}" height="${S}" fill="${css(colOf(x,y))}" opacity=".45"/>`}
+  for(let i=1;i<N;i++){const v=i*S,m=i===N/2;s+=`<line x1="${v}" y1="0" x2="${v}" y2="400" stroke="currentColor" stroke-opacity="${m?.45:.12}"/><line x1="0" y1="${v}" x2="400" y2="${v}" stroke="currentColor" stroke-opacity="${m?.45:.12}"/>`}
+  if(pts.length>1)s+=`<polyline points="${pts.map(t=>P2(cur.sq[t[0]]).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+  pts.forEach(t=>{const[x,y]=cur.sq[t[0]],[cx,cy]=P2(cur.sq[t[0]]),on=t[0]===slot;s+=`<circle cx="${cx}" cy="${cy}" r="${on?10:7}" fill="${css(colOf(x,y))}" ${on?'':'opacity=".6"'}/><text x="${cx+13}" y="${cy+5}" font-size="15" fill="currentColor" font-family="serif">${t[1]}</text>`});
+  const sv=$('#pSq');sv.style.color=css('--ink');sv.innerHTML=s;
+  $('#pSlot').innerHTML=SLOT.map(t=>`<button type="button" data-pslot="${t[0]}" aria-pressed="${slot===t[0]}">${t[1]}${cur.sq[t[0]]?' ●':''}</button>`).join('');
+  $('#pClear').hidden=!cur.sq[slot];
+  $('#pWho').innerHTML=['ひとり','家族・親しい人','仕事・用事の人','大勢の中で'].map((w,i)=>`<button type="button" data-pwho="${i}" aria-pressed="${cur.who===i}">${w}</button>`).join('');
+ }
+ $('#pSq').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect(),x=((e.clientX-r.left)/r.width)*2-1,y=1-((e.clientY-r.top)/r.height)*2;cur.sq[slot]=[Math.max(-1,Math.min(1,+x.toFixed(2))),Math.max(-1,Math.min(1,+y.toFixed(2)))];save();draw()});
+ $('#pClear').addEventListener('click',()=>{delete cur.sq[slot];save();draw()});
+ document.addEventListener('click',e=>{let b;
+  if(b=e.target.closest('[data-pslot]')){slot=b.dataset.pslot;draw();return}
+  if(b=e.target.closest('[data-pwho]')){const v=+b.dataset.pwho;cur.who=cur.who===v?undefined:v;save();draw();return}
+  if(b=e.target.closest('[data-fg],[data-fc],[data-fo]')){const m=b.closest('[data-meal]').dataset.meal,f=cur.food[m]=cur.food[m]||{g:[],c:[]},key=b.dataset.fg?'g':b.dataset.fc?'c':'o',v=b.dataset.fg||b.dataset.fc||b.dataset.fo;f[key]=f[key]||[];
+   f[key]=f[key].includes(v)?f[key].filter(x=>x!==v):[...f[key],v];b.setAttribute('aria-pressed',String(f[key].includes(v)));save()}});
+ document.addEventListener('input',e=>{const t=e.target,map={pWhoT:'whoText',pConsT:'consText',pWorkT:'workText'};if(map[t.id]){cur[map[t.id]]=t.value.trim();save()}});
+ // からだ：くわしく
+ const BP=['頭','首と肩','腰','おなか','のど','目','肌','こころ'];cur.bodyPlaces=cur.bodyPlaces||[];
+ $('#opts').after(mk(`<details class="p-more"${cur.bodyPlaces.length||cur.bodyText?' open':''}><summary>くわしく ＋</summary><div class="p-chips"><small>気になる場所</small>${BP.map(b=>`<button type="button" data-bp="${b}" aria-pressed="${cur.bodyPlaces.includes(b)}">${b}</button>`).join('')}</div><input id="pBodyT" maxlength="80" placeholder="例：夕方から頭が重い、右の肩がこる" value="${esc(cur.bodyText)}"></details>`));
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-bp]');if(!b)return;const v=b.dataset.bp;cur.bodyPlaces=cur.bodyPlaces.includes(v)?cur.bodyPlaces.filter(x=>x!==v):[...cur.bodyPlaces,v];b.setAttribute('aria-pressed',String(cur.bodyPlaces.includes(v)));save()});
+ document.addEventListener('input',e=>{if(e.target.id==='pBodyT'){cur.bodyText=e.target.value.trim();save()}});
+ // 昨日の分：翌日まで
+ const yb=mk(ISY?`<div class="p-day"><b>昨日（${md(YDAY)}）の記録</b>を直しています。<button type="button" class="p-link" id="pToday">今日の記録へ</button></div>`
+  :`<div class="p-day">昨日（${md(YDAY)}）の分も、今日のうちなら直したり足したりできます。<button type="button" class="p-link" id="pYday">昨日の記録へ</button></div>`);
+ const placeY=()=>{if(ISY){$('#form').before(yb);return}const dn=$('#done');(dn.hidden?$('#form'):dn).append(yb)};placeY();new MutationObserver(placeY).observe($('#done'),{attributes:true,attributeFilter:['hidden']});
+ const pk=localStorage.getItem('holos-ui-pick');if(pk){localStorage.removeItem('holos-ui-pick');const b=$(`[data-sky="${pk}"]`);if(b&&!$('#form').closest('[hidden]')&&!$('#form').hidden){b.click()}}
+ document.addEventListener('click',e=>{if(e.target.id==='pYday')toDay(true);if(e.target.id==='pToday')toDay(false)});
+ // 記録した手ごたえ：記録のカードを輪より上に、選んだものを短く
+ const hero=$('#hero');$('#done').after(hero);
+ const sumUp=()=>{const d=$('#done');if(d.hidden)return;const e=(rd('holos-life-01')||{}).entries?.[dkey()];if(!e)return;const x=(rd('holos-ui-extra')||{})[dkey()]||{},sk=SK[e.sky];
+  const BL={sleep:['睡眠',['浅い','ふつう','よく眠れた']],cond:['体調',['すぐれない','ふつう','よい']],mood:['気分',['沈む','ふつう','軽い']]};
+  const parts=[sk?`${sk[0]}・${sk[1]}`:'',...Object.entries(BL).filter(([k])=>e.body?.[k]).map(([k,v])=>`${v[0]} ${v[1][e.body[k]-1]}`),e.food?.m?`朝 ${e.food.m}`:'',x.whoText||'',x.bodyText||''].filter(Boolean);
+  let c=$('#pDone');if(!c){c=mk('<p class="p-done" id="pDone"></p>');$('#doneTitle').before(c)}
+  c.innerHTML=`<b>✓ 記録しました</b>　${md(dkey())}<br><span>${esc(parts.join('／'))}</span>`;
+  if(ISY)$('#doneTitle').textContent=`昨日（${md(YDAY)}）の記録です。`;
+  const ed=$('#edit');if(ed)ed.textContent=ISY?'昨日の記録を直す':'今日の記録を直す';};
+ new MutationObserver(sumUp).observe($('#done'),{attributes:true,attributeFilter:['hidden']});sumUp();
+ draw();
+}
+
+if(P==='read'){
+ const w=mk('<div class="p-wait" hidden><p>まず「<span class="rr">記<i>しる</i></span>す」で今日の気分を選ぶと、<br>ここに今日のカード・易・星のことばが出ます。</p><button class="p-btn" type="button" data-p-go="write">今日を<span class="rr">記<i>しる</i></span>す</button></div>');
+ $('#after').before(w);const up=()=>{w.hidden=!$('#after').hidden};up();
+ new MutationObserver(up).observe($('#after'),{attributes:true,attributeFilter:['hidden']});
+}
+
+if(P==='sheet'){
+ const demo=new URLSearchParams(location.search).get('demo');const cnt={g:{},c:{},o:{}};let days=0;
+ if(demo){let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;const pg=[.95,.55,.8,.35,.3],pc=[.5,.6,.35,.9,.2];
+  for(let d=0;d<7;d++){days++;for(let m=0;m<3;m++){GROUPS.forEach((g,i)=>{if(r()<pg[i])cnt.g[g[0]]=(cnt.g[g[0]]||0)+1});COLORS.forEach((c,i)=>{if(r()<pc[i])cnt.c[c[0]]=(cnt.c[c[0]]||0)+1})}if(r()<.6)cnt.o.sweet=(cnt.o.sweet||0)+1;if(r()<.25)cnt.o.salty=(cnt.o.salty||0)+1;if(r()<.8)cnt.o.drink=(cnt.o.drink||0)+1;if(r()<.3)cnt.o.alcohol=(cnt.o.alcohol||0)+1}}
+ else{const X=rd('holos-ui-extra')||{},n=new Date();for(let i=0;i<7;i++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-i),f=X[dk(d)]?.food;if(!f)continue;let any=false;
+  Object.values(f).forEach(m=>{(m.g||[]).forEach(v=>{cnt.g[v]=(cnt.g[v]||0)+1;any=true});(m.c||[]).forEach(v=>{cnt.c[v]=(cnt.c[v]||0)+1;any=true});(m.o||[]).forEach(v=>{cnt.o[v]=(cnt.o[v]||0)+1;any=true})});if(any)days++}}
+ const pie=(list,c)=>{const tot=list.reduce((a,x)=>a+(c[x[0]]||0),0);if(!tot)return'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="var(--line)" stroke-width="18"/></svg>';
+  let a=-Math.PI/2,s='';list.forEach(x=>{const v=c[x[0]]||0;if(!v)return;if(v===tot){s+=`<circle cx="50" cy="50" r="38" fill="none" stroke="${x[2]}" stroke-width="18"/>`;return}const b=a+v/tot*Math.PI*2,lg=b-a>Math.PI?1:0,p=t=>[50+38*Math.cos(t),50+38*Math.sin(t)];const[x1,y1]=p(a),[x2,y2]=p(b-.0001);
+   s+=`<path d="M${x1.toFixed(2)},${y1.toFixed(2)} A38,38 0 ${lg} 1 ${x2.toFixed(2)},${y2.toFixed(2)}" fill="none" stroke="${x[2]}" stroke-width="18"/>`;a=b});
+  return`<svg viewBox="0 0 100 100" role="img">${s}<circle cx="50" cy="50" r="28.5" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".6"/></svg>`};
+ const leg=list=>`<div class="p-leg">${list.map(x=>`<span><i style="background:${x[2]}"></i>${x[1]}</span>`).join('')}</div>`;
+ const low=(list,c)=>list.slice().sort((a,b)=>(c[a[0]]||0)-(c[b[0]]||0))[0];
+ const TIP={red:'トマトや鮭、にんじん',yellow:'かぼちゃや卵、さつまいも',green:'青菜やブロッコリー',white:'大根や豆腐、かぶ',black:'海藻やきのこ、黒豆',g1:'ごはんやパン、めん',g2:'野菜・きのこ・海藻のおかず',g3:'魚や肉、卵、大豆のおかず',g4:'牛乳やヨーグルト、チーズ',g5:'みかんなどの果物'};
+ const any=Object.keys(cnt.c).length||Object.keys(cnt.g).length;
+ const lc=low(COLORS,cnt.c),lg=low(GROUPS,cnt.g);
+ const card=mk(`<div class="card"><h3>食べたもの　直近7日</h3>
+  <div class="p-pies"><figure>${pie(GROUPS,cnt.g)}<figcaption>種類</figcaption>${leg(GROUPS)}</figure><figure>${pie(COLORS,cnt.c)}<figcaption>色</figcaption>${leg(COLORS)}</figure></div>
+  <p>${any&&days<3?'あと何日か「種類と色」を選ぶと、1週間の偏りが見えてきます。':any?`この7日は、色では「${lc[1]}」、種類では「${lg[1]}」が少なめでした。${TIP[lc[0]]}を一皿、${TIP[lg[0]]}を一品どうでしょう。`:'「<span class="rr">記<i>しる</i></span>す」の食べたもので「種類と色」を選ぶと、ここに1週間の偏りが出ます。'}</p>
+  <p>そのほか：${OTHER.map(o=>`${o[1]} ${cnt.o[o[0]]||0}回`).join('、')}</p>
+  <p style="font-size:12.5px">並べて見せるだけで、足りない・多すぎるの判断はしません。種類の分け方は国の「食事バランスガイド」（厚生労働省・農林水産省）、色の分け方は和食や薬膳でいう五色によります。1日の目安の数は、原文で確かめてから入れます。${demo?'<br>見本の記録（架空）を表示しています。':''}</p></div>`);
+ $('#sheetBox').after(card);
+ // からだのメモ（直近28日）
+ const X2=rd('holos-ui-extra')||{},n2=new Date(),rows=[];
+ if(demo)rows.push(['12月18日','首と肩','夕方から右の肩がこる'],['12月14日','頭','雨の前に頭が重い'],['12月9日','おなか','朝、少し痛む']);
+ else for(let i=0;i<28;i++){const d=dk(new Date(n2.getFullYear(),n2.getMonth(),n2.getDate()-i)),x=X2[d];if(x&&((x.bodyPlaces||[]).length||x.bodyText))rows.push([md(d),(x.bodyPlaces||[]).join('・'),x.bodyText||''])}
+ card.after(mk(`<div class="card"><h3>からだのメモ　直近28日</h3>${rows.length?`<table class="p-tbl"><tr><th>日</th><th>場所</th><th>メモ</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table>`:'<p>「<span class="rr">記<i>しる</i></span>す」のからだで「くわしく ＋」に書くと、ここに日ごとに並びます。病院で「いつ頃から」を見せるときに。</p>'}${demo?'<p style="font-size:12.5px">見本の記録（架空）を表示しています。</p>':''}</div>`));
+ // 栄養のまとめ（直近7日）
+ if(NUTRI()||demo){
+  const days7=[];const Xn=rd('holos-ui-extra')||{},nn=new Date();
+  if(demo){let q=7;const r=()=>(q=(q*16807)%2147483647)/2147483647,pick=(l,p)=>l.filter(()=>r()<p).map(x=>x[0]);
+   for(let i=6;i>=0;i--){const day={food:{},water:4+Math.floor(r()*5),bed:`${22+Math.floor(r()*2)}:${r()<.5?'00':'30'}`};
+    [['m','7:'],['l','12:'],['d','19:']].forEach(([m,h],k)=>{day.food[m]={sv:{g1:1+Math.floor(r()*2),g2:Math.floor(r()*3),g3:k?1+Math.floor(r()*2):Math.floor(r()*2),g4:r()<.4?1:0,g5:r()<.35?1:0},mg:pick(MAGO,.05),fe:pick(FERM.slice(0,5),.09),pr:pick(PROT,.3),gr:r()<.25?'b':'w',nv:r()<.2?'proc':r()<.5?'mix':'home',t:m==='d'?`${18+Math.floor(r()*3)}:${r()<.5?'00':'30'}`:h+'30',su:r()<.35?1:0,sd:0};day.food[m].sd=day.food[m].su&&r()<.5?1:0});
+    day.food.s={su:r()<.6?1:0,sd:r()<.3?1:0};if(day.food.s.sd>day.food.s.su)day.food.s.su=day.food.s.sd;days7.push(day)}}
+  else for(let i=6;i>=0;i--){const x=Xn[dk(new Date(nn.getFullYear(),nn.getMonth(),nn.getDate()-i))];if(x)days7.push(x);else days7.push(null)}
+  const meals=[];days7.forEach(d=>d&&Object.entries(d.food||{}).forEach(([m,f])=>meals.push([m,f])));
+  const recD=days7.filter(d=>d&&Object.values(d.food||{}).some(f=>f.sv)).length;
+  const T=BANDS[BAND()][2],sum={};GROUPS.forEach(g=>sum[g[0]]=0);meals.forEach(([,f])=>GROUPS.forEach(g=>sum[g[0]]+=(f.sv||{})[g[0]]||0));
+  const svRows=GROUPS.map(g=>{const av=recD?sum[g[0]]/recD:0,[lo,hi]=T[g[0]],tx=!recD?'—':av<lo?`${(lo-av).toFixed(1)}つ少なめ`:av>hi?`${(av-hi).toFixed(1)}つ多め`:'目安の中';return[g,av,lo,hi,tx,av<lo?(lo-av)/lo:0]});
+  const mg=new Set();meals.forEach(([,f])=>(f.mg||[]).forEach(v=>mg.add(v)));
+  const feDays=days7.filter(d=>d&&Object.values(d.food||{}).some(f=>(f.fe||[]).length)).length;
+  const pc={};meals.forEach(([,f])=>(f.pr||[]).forEach(v=>pc[v]=(pc[v]||0)+1));
+  const grs=meals.filter(([,f])=>f.gr),grB=grs.filter(([,f])=>f.gr==='b').length;
+  const nvs=meals.filter(([,f])=>f.nv),nvP=nvs.filter(([,f])=>f.nv==='proc').length;
+  const hm=t=>{if(!t)return null;const[a,b]=t.split(':').map(Number);return a+b/60};
+  const dn=days7.map(d=>d?hm(d.food?.d?.t):null);const dnv=dn.filter(x=>x!=null);
+  const gaps=[];for(let i=0;i<days7.length-1;i++){const a=dn[i],bd=hm(days7[i+1]?.bed);if(a!=null&&bd!=null){let b=bd<12?bd+24:bd;gaps.push(b-a)}}
+  const wt=days7.filter(d=>d&&d.water!=null),su=meals.reduce((a,[,f])=>a+(f.su||0),0)+meals.reduce((a,[,f])=>a+((f.o||[]).includes('sweet')?1:0),0),sd=meals.reduce((a,[,f])=>a+(f.sd||0),0);
+  const fmt=h=>`${Math.floor(h)}時間${Math.round((h%1)*60)?Math.round((h%1)*60)+'分':''}`;
+  const worst=svRows.slice().sort((a,b)=>b[5]-a[5])[0],miss=MAGO.filter(x=>!mg.has(x[0]));
+  const tip=worst&&worst[5]>0?`いちばん目安から離れていたのは「${worst[0][1]}」でした。${TIP[worst[0][0]]}を、1日に1つ足してみてください。`:miss.length?`まごわやさしいでは「${miss[0][2]}」がまだでした。次の買いものに1つどうでしょう。`:'この7日は、どの区分も目安の中でした。';
+  const nc=mk(`<div class="card p-nut"><h3>栄養のまとめ　直近7日</h3>
+   <p class="p-fine">目安：${BANDS[BAND()][0]}（${BANDS[BAND()][1]}）</p>
+   <table class="p-tbl"><tr><th>区分</th><th>1日平均</th><th>目安</th><th>目安と比べて</th></tr>${svRows.map(([g,av,lo,hi,tx])=>`<tr><td><i class="p-dot" style="background:${g[2]}"></i>${g[1]}</td><td>${recD?av.toFixed(1)+'つ':'—'}</td><td>${lo===hi?lo:lo+'〜'+hi}つ</td><td>${tx}</td></tr>`).join('')}</table>
+   <dl class="p-nd">
+    <dt>まごわやさしい</dt><dd><b>${mg.size}</b>/7　${MAGO.map(x=>`<span class="${mg.has(x[0])?'on':''}">${x[1]}</span>`).join('')}</dd>
+    <dt>発酵食品</dt><dd><b>${feDays}</b>日／7日</dd>
+    <dt>たんぱく質</dt><dd>${PROT.map(x=>`${x[1]} ${pc[x[0]]||0}`).join('・')}</dd>
+    <dt>主食</dt><dd>${grs.length?`玄米・全粒粉・雑穀が <b>${grB}</b>/${grs.length}食`:'—'}</dd>
+    <dt>つくり方</dt><dd>${nvs.length?`できあい・加工食品が中心の食事 <b>${nvP}</b>/${nvs.length}食`:'—'}</dd>
+    <dt>食べた時刻</dt><dd>${dnv.length>1?`夕食は ${fmt(Math.min(...dnv)).replace('時間','時').replace('分','分')}〜${fmt(Math.max(...dnv)).replace('時間','時')}（日による差 ${fmt(Math.max(...dnv)-Math.min(...dnv))}）`:'—'}${gaps.length?`<br>夕食から寝るまで 平均 ${fmt(gaps.reduce((a,b)=>a+b,0)/gaps.length)}`:''}</dd>
+    <dt>水分</dt><dd>${wt.length?`1日平均 <b>${(wt.reduce((a,d)=>a+d.water,0)/wt.length).toFixed(1)}</b>杯`:'—'}</dd>
+    <dt>糖分</dt><dd>甘いもの <b>${su}</b>回（うち甘い飲みもの ${sd}回）</dd>
+   </dl>
+   <p>${recD?tip:'「<span class="rr">記<i>しる</i></span>す」で「栄養をくわしく記録する」を選ぶと、ここに1週間のまとめが出ます。'}</p>
+   <p class="p-fine">並べて見せるだけで、良い悪いの判断はしません。1日の目安の数は、農林水産省・厚生労働省「食事バランスガイド」の表によります。1つの量は、主食が炭水化物約40g、副菜が野菜などの重さ約70g、主菜がたんぱく質約6g、牛乳・乳製品がカルシウム約100mg、果物が重さ約100gです。糖分について、WHOは、砂糖やはちみつ、果汁などの糖類を、1日にとるエネルギーの10%未満にすることをすすめています（2,000kcalなら約50g、小さじ約12杯）。${demo?'<br>見本の記録（架空）を表示しています。':''}</p></div>`);
+  card.after(nc);
+ }
+ // カルテの表：横にずらせることを自然に知らせる
+ const enh=()=>{const t=$('#sheetBox .tbl');if(!t||t.dataset.p)return;t.dataset.p=1;const w=mk('<div class="p-scroll"></div>');t.before(w);w.append(t);
+  const hint=mk('<p class="p-hint">横にずらすと、ほかの項目も見られます　→</p>');w.before(hint);let nudging=false;
+  const upd=()=>{const over=t.scrollWidth>t.clientWidth+2;w.classList.toggle('more',over&&t.scrollWidth-t.clientWidth-t.scrollLeft>4);if(!over||localStorage.getItem('holos-ui-scrolled'))hint.hidden=true};
+  t.addEventListener('scroll',()=>{if(!nudging&&t.scrollLeft>10){localStorage.setItem('holos-ui-scrolled','1');hint.hidden=true}upd()});addEventListener('resize',upd);upd();
+  if(!localStorage.getItem('holos-ui-nudged')&&t.scrollWidth>t.clientWidth+2){localStorage.setItem('holos-ui-nudged','1');nudging=true;setTimeout(()=>{t.scrollTo({left:70,behavior:'smooth'});setTimeout(()=>{t.scrollTo({left:0,behavior:'smooth'});setTimeout(()=>nudging=false,700)},800)},900)}};
+ enh();new MutationObserver(enh).observe($('#sheetBox'),{childList:true});
+}
+})();
+</script>
+
 </body>
 </html>
