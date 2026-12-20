@@ -121,6 +121,13 @@ body.black .sky .moon{opacity:.7}
 
 /* I Ching: six lines rise from the bottom, then the hexagram's words */
 .iching{margin-top:14px}
+.goal{margin-top:16px;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:20px}
+.goal h3{margin:0;font-size:18px;font-weight:500}.goal .en{margin:2px 0 10px;font:italic 13px var(--serif);opacity:.7}
+.goal p{margin:0 0 10px;font-size:15px;line-height:1.85}.goal input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;font:17px/1.7 var(--jp);padding:6px 2px}
+.goal .save{margin-top:12px;border:0;border-radius:999px;background:var(--ink,#29332e);color:var(--paper,#faf9f5);min-height:42px;padding:2px 20px;font-size:14px}
+.goal .kept{font-size:18px;margin:4px 0 8px}.goal small{display:block;font-size:12.5px;opacity:.72;line-height:1.8}
+.goals{list-style:none;margin:0 0 18px;padding:0}.goals li{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.goals time{font-variant-numeric:tabular-nums;opacity:.7;min-width:4.5em}
+.reading .flow{border-top:1px solid rgba(239,232,214,.18);margin-top:14px;padding-top:10px}.reading .flow summary{cursor:pointer;font-size:13px;color:#e2b866;letter-spacing:.08em;list-style:none;min-height:34px;display:flex;align-items:center}.reading .flow summary::-webkit-details-marker{display:none}.reading .flow summary::after{content:"＋";margin-left:auto}.reading .flow[open] summary::after{content:"－"}.reading .flow ol{margin:6px 0 4px;padding-left:1.3em;font-size:14.5px;line-height:1.9}.reading .flow small{display:block;font-size:12px;opacity:.7;line-height:1.8}
 .iching .ask{width:100%;border:1px solid var(--line);background:transparent;border-radius:22px;min-height:64px;padding:10px 14px;font-size:14px;color:var(--soft);line-height:1.6}.iching .ask b{display:block;font-weight:400;font-size:18px;color:var(--ink);letter-spacing:.08em}
 .iching .ask small{display:block;font:italic 11px var(--serif);letter-spacing:.12em;color:var(--soft)}
 .ic{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:start;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:20px}
@@ -432,6 +439,7 @@ body.black .sky i.meteor{background:linear-gradient(90deg,rgba(255,246,220,0),rg
         <div id="fortune"></div>
         <div class="sign" id="sign"></div>
         <div class="iching" id="iching"></div>
+        <div id="goal"></div>
         <div class="waiting" id="waiting"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M15 3a8 8 0 1 0 4 14A7 7 0 0 1 15 3z" fill="none" stroke="currentColor"/></svg><span>今夜9時ごろ、GOOD LUCK &amp; GOOD NIGHT のメッセージが届きます。</span></div>
         <article class="reading" id="reading" hidden></article>
       </div>
@@ -444,6 +452,7 @@ body.black .sky i.meteor{background:linear-gradient(90deg,rgba(255,246,220,0),rg
       <p class="lead" style="font-size:12px">四つの気持ちとエレメントの対応（外へ向かう＝火、動きたい＝風、落ち着きたい＝地、浸りたい＝水）は、仮の案です。</p>
       <div class="gentle" id="gentle" hidden></div>
       <div class="base-card" id="baseCard"></div>
+      <div id="goalList"></div>
       <h2 class="h">これまでの星</h2>
       <ol class="days" id="days"></ol>
       <div class="about"><h2 class="h">このアプリについて</h2><p>毎日ひとつ、今日の気持ちを選んで記録すると、星図に星がひとつ灯ります。7日で小さな星座に、28日で自分だけの星図に。星を置いたら、今日のしるしを一枚ひけます。夜には、短い読みがひとつ届きます。</p><p class="thanks-sign">なんでもない日、ありがとう。</p></div>
@@ -569,6 +578,16 @@ const consTxt=e=>CONS.filter(c=>e?.cons?.[c.k]).map(c=>c.ja).join('・');
 let cons={};
 const TMR={火:'気持ちが前に向きやすい日です。',風:'人と話すと、ものごとが進みやすい日です。',地:'手を動かして、こつこつ進めるのが合う日です。',水:'気持ちを大切にして、ゆっくり進むのが合う日です。'};
 const AFF=['よくやった、わたし。','今日はこれで十分。','明日もわたしの味方でいる。'];
+const FLOW=`<details class="flow"><summary>眠る前に、からだを巡る1分</summary><ol><li>楽に座るか、横になって、目を閉じます。</li><li>息を吸いながら、頭のてっぺんに意識を置きます。</li><li>息を吐きながら、その意識を、首のうしろ、背中、腰、足の裏へと下ろしていきます。</li><li>足の裏から床へ、その下の地面へ、遠くまで広げます。</li><li>次の吸う息で、こんどは空の高いところまで広げて、吐く息で、頭のてっぺんに戻ります。</li></ol><small>3回くりかえしたら、ふだんの息に戻ります。うまくできなくても大丈夫です。考えごとから、からだの感覚に戻ってから眠るための1分です。</small></details>`;
+const ymd=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+function moonNow(){const nm=lastNewMoon(new Date());if(!nm)return null;const nx=lastNewMoon(new Date(nm.getTime()+31*864e5))||new Date(nm.getTime()+29.53*864e5);return{key:ymd(nm),days:(Date.now()-nm.getTime())/864e5,next:nx}}
+const gmd=t=>`${t.getMonth()+1}月${t.getDate()}日`;
+function drawGoal(){const box=$('#goal');const m=moonNow();if(!m){box.innerHTML='';return}
+  const goals=(demo==='mine'?mine.goals:null)||[],g=goals.find(x=>x.moon===m.key);
+  if(g){box.innerHTML=`<div class="goal"><h3>今月のゴール</h3><p class="en">Goal for this moon</p><p class="kept">${esc(g.text)}</p><small>毎日の「come true」は、このゴールを思い出すための一行です。次の新月（${gmd(m.next)}）に、また書き直せます。</small></div>`;return}
+  if(m.days>3){box.innerHTML='';return}
+  box.innerHTML=`<div class="goal"><h3>新月のゴール</h3><p class="en">A goal for the new moon</p><p>新しい月が始まりました。いまの自分の延長では届かないところに、ゴールを1つ置いてみてください。できるかどうかは、まだ考えなくて大丈夫です。心から「やりたい」と思えることを。</p><input id="goalIn" maxlength="60" placeholder="例：自分の作ったものを、知らない人に届ける" aria-label="新月のゴール"><button class="save" type="button" id="goalSave">ゴールを置く</button><small>新月から3日のあいだ、ここに出ます。書いたゴールは「ふりかえる」に並びます。</small></div>`}
+function drawGoalList(){const goals=(demo==='mine'?mine.goals:null)||[];$('#goalList').innerHTML=goals.length?`<h2 class="h">新月のゴール</h2><ol class="goals">${goals.slice().reverse().map(x=>`<li><time>${x.moon.slice(0,7).replace('-','.')}</time><span>${esc(x.text)}</span></li>`).join('')}</ol>`:''}
 function lastCt(){const l=mine.entries.slice().reverse().find(x=>x.aff&&x.aff.ct);return l?l.aff.ct:''}
 function affBox(e){
   const a=demo==='mine'?e.aff:null;
@@ -578,7 +597,7 @@ function affBox(e){
 const esc=x=>String(x||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function reading(d){const e=d.entries.at(-1);if(!e)return'';const[t,b]=READINGS[e.sky];
   const sg=e.sign?byId(e.sign):(demo!=='mine'&&peekCard?byId(peekCard):null),sl=sg?`<p>今朝のしるしは「${sg.name}」でした。${sg.night}</p>`:'';
-  return`<span class="tag">GOOD LUCK &amp; GOOD NIGHT ♡</span><h3>今日もおつかれさまでした。</h3><p>${b}</p>${consTxt(e)?`<p>${(t=>t?`今日気になっていた「${t}」のこと`:'今日気になっていたこと')(CONS.filter(c=>c.k!=='other'&&e.cons?.[c.k]).map(c=>c.ja).join('・'))}は、今夜はいったん置いておきましょう。明日の自分が、また考えてくれます。</p>`:''}${sl}<p class="tmr"><b>明日へのひとこと</b>${tomorrowLine()}</p><p>おやすみグンナイ⭐︎</p>${affBox(e)}`}
+  return`<span class="tag">GOOD LUCK &amp; GOOD NIGHT ♡</span><h3>今日もおつかれさまでした。</h3><p>${b}</p>${consTxt(e)?`<p>${(t=>t?`今日気になっていた「${t}」のこと`:'今日気になっていたこと')(CONS.filter(c=>c.k!=='other'&&e.cons?.[c.k]).map(c=>c.ja).join('・'))}は、今夜はいったん置いておきましょう。明日の自分が、また考えてくれます。</p>`:''}${sl}<p class="tmr"><b>明日へのひとこと</b>${tomorrowLine()}</p><p>おやすみグンナイ⭐︎</p>${FLOW}${affBox(e)}`}
 
 // ---------- birth-sky base (sample values) ----------
 // Low-precision geocentric ecliptic longitudes (tropical, of date) after Paul Schlyter,
@@ -997,7 +1016,7 @@ function render(){
     const quiet=(e.note||'').length<10,lucky=[...e.date].reduce((a,c)=>(a*31+c.charCodeAt(0))%1000003,7)%3===0;$('#thanks').hidden=!(quiet&&(demo!=='mine'||lucky));
     $('#doneText').textContent=n%7===0?'星座がひとつ、できあがりました。また明日、次の星を。':`また明日、${n+1}つめの星を置きにきてください。`;
     $('#again').hidden=demo!=='mine';
-    drawFortune(d);drawSign(d);drawIching(d,false);$('#reading').hidden=!isNight();$('#waiting').hidden=isNight();if(isNight())$('#reading').innerHTML=reading(d)}
+    drawFortune(d);drawGoal();drawGoalList();drawSign(d);drawIching(d,false);$('#reading').hidden=!isNight();$('#waiting').hidden=isNight();if(isNight())$('#reading').innerHTML=reading(d)}
   $('#skies').innerHTML=ORDER.map(k=>`<button type="button" data-sky="${k}" aria-pressed="${pick===k}" style="--c:var(${SKIES[k].v});color:var(${SKIES[k].v})"><img class="pl" src="${SKIES[k].img}" alt="" loading="lazy"><span class="lab"><span class="elk" style="font-size:18px">${SKIES[k].el}</span><span style="color:var(--ink)">${SKIES[k].ja}</span></span></button>`).join('');
   $('#cons').innerHTML=`<h2>気になっていることは？<small>いくつでも。なくても大丈夫</small></h2><div class="chips">${CONS.map(c=>`<button type="button" data-con="${c.k}" aria-pressed="${!!cons[c.k]}">${c.ja}</button>`).join('')}</div>`;
   $('#note').hidden=!pick;$('#place').disabled=!pick;if(!done){drawWx();autoWx()}
@@ -1007,7 +1026,7 @@ function render(){
   $('#mapLead').textContent=total?'星の色は、選んだ気持ちのエレメントです。外側の輪の長さは、それぞれの数を表しています。':'最初の記録をすると、ここに星図ができていきます。';
   $('#balance').innerHTML=ORDER.map(k=>`<div style="--c:var(${SKIES[k].v})"><b>${counts[k]||0}</b><span>${SKIES[k].el}</span><small>${SKIES[k].ja}</small></div>`).join('');
   {const bd=baseDate(),bb=birthBase(bd);const top=bb?topEls(bb):null;
-   $('#baseCard').innerHTML=`<h3>生まれた日の空</h3><p>生まれた日を入れると、その日の空の四つのエレメントが、星図のうしろにうっすら広がります。毎日の星は、その上にたまっていきます。生まれた日は、入れなくても大丈夫。</p>`+
+   $('#baseCard').innerHTML=`<h3>生まれた日の空</h3><p>生まれた日を入れると、その日の空の四つのエレメントが、星図のうしろにうっすら広がります。毎日の星は、その上にたまっていきます。ぜひ入れてください。ことばや星まわりが、あなたの生まれた日から出るようになります。</p>`+
    (demo==='mine'?`<div class="row"><label for="birthIn" style="font-size:13px">生まれた日</label><input type="date" id="birthIn" value="${birth}" min="1900-01-01" max="2099-12-31"></div><div class="row"><label for="btimeIn" style="font-size:13px">生まれた時刻（わかれば）</label><input type="time" id="btimeIn" value="${btime}"></div><div class="row"><label for="bprefIn" style="font-size:13px">生まれた場所</label><select id="bprefIn">${prefOpts(bpref)}</select><button type="button" id="birthSet">星図に重ねる</button>${birth?'<button type="button" id="birthClear">消す</button>':''}</div>`:`<p>見本では、架空の生まれた日（${SAMPLE_BIRTH.replace(/-/g,'.')}）で表示しています。</p>`)+
    (bb?`<div class="base-tot">${['火','風','水','地'].map(el=>`<div style="--c:var(${ELC[el]})"><b>${bb.tot[el]}</b>${el}</div>`).join('')}</div><p>生まれた日の空では、${top}のエレメントに星が多めに集まっていたようです。</p><div class="base-rows">${bb.rows.map(x=>`<div>${BODY_JA[x.b]}　${x.sign}（${x.el}）${x.near?' *':''}</div>`).join('')}</div><p>見本の値です。天文暦の検算はまだです。${/^\d{2}:\d{2}$/.test(bTime())?`生まれた時刻（${bTime()}）で計算しています。`:'生まれた時刻がわからないときは、正午として計算しています。'}${ascOf(bd)!==null?`アセンダントは${SIGNS[Math.floor(ascOf(bd)/30)]}です。`:''}太陽と月は2点、ほかの8つの星は1点で数えています（INNER ATLASの星霊図と同じ数え方）。${bb.rows.some(x=>x.near)?'＊は星座の境目に近く、生まれた時刻によって隣の星座になることがあります。':''}</p>`:'')}
   const ending=total>=7&&(demo!=='mine'||cy.left<=3);$('#gentle').hidden=!ending;
@@ -1052,6 +1071,8 @@ document.addEventListener('click',e=>{if(e.target.id==='birthSet'){const v=$('#b
 document.addEventListener('click',e=>{const g=e.target.closest('[data-ground]');if(!g)return;ground=g.dataset.ground;bg='paper';try{localStorage.setItem('holos-ground',ground);localStorage.setItem('holos-bg',bg)}catch{}render()});
 document.addEventListener('click',e=>{if(e.target.id!=='toBirth')return;view='map';$$('[data-go]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go==='map')));$$('.screen').forEach(x=>x.hidden=x.dataset.screen!=='map');setTimeout(()=>$('#baseCard').scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'}),60)});
 document.addEventListener('click',e=>{const c=e.target.closest('[data-aff]');if(c){$('#affText').value=c.dataset.aff;return}
+  if(e.target.id==='goalSave'){const v=$('#goalIn').value.trim().slice(0,60),m=moonNow();if(!v){toast('ゴールを書いてください');return}
+    if(demo!=='mine'){toast('見本では保存しません');return}mine.goals=(mine.goals||[]).filter(x=>x.moon!==m.key).concat([{moon:m.key,text:v}]);save();render();drawGoal();drawGoalList();toast('新月のゴールを置きました')}
   if(e.target.id==='affSave'){const t=mine.entries.at(-1),a={text:$('#affText').value.trim().slice(0,60),ct:$('#ctWord').value.trim().slice(0,30)};if(!a.text&&!a.ct){toast('ひとことを書くか、えらんでください');return}
     if(demo==='mine'&&t&&t.date===todayKey()){t.aff=a;save();render();toast('今日の自分へのひとことを残しました')}else toast('見本では保存しません')}});
 $('#bgBtn').addEventListener('click',()=>{bg=bg==='black'?'paper':'black';try{localStorage.setItem('holos-bg',bg)}catch{}render()});
