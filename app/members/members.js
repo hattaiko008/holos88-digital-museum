@@ -33,7 +33,7 @@
   // 1) 申し込みボタン（PayPal の公式の部品）
   function buttons() {
     const s = document.createElement('script');
-    s.src = `https://www.paypal.com/sdk/js?client-id=${CLIENT_ID}&vault=true&intent=subscription&locale=ja_JP`;
+    s.src = `https://www.paypal.com/sdk/js?client-id=${CLIENT_ID}&vault=true&intent=subscription&locale=ja_JP&disable-funding=card`;
     s.setAttribute('data-namespace', 'paypal');
     s.onload = () => Object.keys(PLANS).forEach(k => {
       const box = $('#pp-' + k); if (!box) return;
