@@ -227,6 +227,16 @@ nav.top a.l{font:700 14px/1 var(--g);text-decoration:none}
 .rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn,.mosaic img{transition:none}}
 .beta{margin:28px 0 0;max-width:52em;font-size:14px;line-height:1.9;color:var(--ink);opacity:.8}.beta b{font-weight:700;margin-right:.5em}
+.tie{background:var(--night);color:var(--cream);padding:clamp(72px,10vw,140px) 0;text-align:center}
+.tie .tbar{display:flex;width:min(280px,60%);height:4px;margin:0 auto 34px}.tie .tbar i{flex:1}
+.tie .en{font:italic 400 clamp(32px,4.4vw,60px)/1.1 var(--b);margin:0 0 16px;color:var(--sun)}
+.tie h2{font:600 clamp(26px,4vw,54px)/1.5 var(--m);margin:0 0 34px}
+.tie .chain{list-style:none;padding:0;margin:0 auto 40px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 0;max-width:980px}
+.tie .chain li{font:500 clamp(13px,1.5vw,16px)/1 var(--m);letter-spacing:.14em;border:1px solid rgba(239,232,214,.45);border-radius:999px;padding:10px 16px}
+.tie .chain li{position:relative}
+.tie .chain{gap:10px 12px}
+@media(min-width:700px){.tie .chain{gap:10px 0}.tie .chain li+li{margin-left:32px}.tie .chain li+li::before{content:"";position:absolute;left:-33px;top:50%;width:32px;height:1px;background:rgba(239,232,214,.5)}}
+.tie p{font:400 clamp(15px,1.6vw,18px)/2.1 var(--m);margin:0 auto 22px;max-width:46em}
 .sf{padding:clamp(72px,10vw,140px) 0 0;text-align:center}.sf .en{font:italic 400 clamp(36px,5vw,72px)/1.1 var(--b);margin:0 0 14px;color:var(--sun);letter-spacing:-.01em}.sf h2 .ib{display:inline-block}@media(max-width:600px){.sf p:not(.en){text-align:left}}.sf h2{font:600 clamp(32px,4.8vw,66px)/1.35 var(--m);margin:0 0 36px}.sf p:not(.en){max-width:34em;margin:0 auto 16px;font:500 clamp(16px,1.4vw,18px)/2 var(--m)}
 .kk{display:inline-block}
 .gal .hd .lead p+p:not(.small){margin-top:1.1em}
@@ -325,6 +335,16 @@ nav.top a.l{font:700 14px/1 var(--g);text-decoration:none}
     </div>
     <p class="needle rv">なんでもない日、ありがとう。</p>
   </div>
+</div></section>
+
+<section class="tie" id="tie"><div class="in-w rv">
+  <div class="tbar" aria-hidden="true"><i style="background:#b4532a"></i><i style="background:#a27a2a"></i><i style="background:#4f73a3"></i><i style="background:#2d7470"></i></div>
+  <p class="en">All connected</p>
+  <h2><span class="ib">宇宙の流れと、</span><span class="ib">今日のごはんと、</span><br><span class="ib">あなたの心の奥は、</span><span class="ib">つながっている。</span></h2>
+  <ol class="chain" aria-label="つながっているもの"><li>宇宙の流れ</li><li>季節の移ろい</li><li>毎日の暮らし</li><li>食べたもの</li><li>気持ち</li><li>心の奥</li></ol>
+  <p><span class="kk">月が満ちて、</span><span class="kk">欠けていく。</span><span class="kk">季節が、</span><span class="kk">少しずつ移っていく。</span><br><span class="kk">その大きな流れの中で、</span><span class="kk">私たちは毎日ごはんを食べて、</span><span class="kk">眠って、</span><span class="kk">人に会って、</span><span class="kk">ときどき落ちこみます。</span></p>
+  <p><span class="kk">今日食べたもの、</span><span class="kk">ゆうべの眠り、</span><span class="kk">ふと浮かんだ気持ち、</span><span class="kk">心のずっと奥にあるもの。</span><br><span class="kk">ばらばらに見えて、</span><span class="kk">ぜんぶ同じ流れの中にあります。</span></p>
+  <p><span class="kk">暦をひらいて、</span><span class="kk">今日を1つ残す。</span><br><span class="kk">それは、</span><span class="kk">大きな流れと自分とを、</span><span class="kk">毎日少しずつ</span><span class="kk">結び直すことです。</span></p>
 </div></section>
 
 <section class="story" id="story"><div class="in-w">
@@ -468,7 +488,7 @@ $('#starMeta').innerHTML=li([
 const PL=[
  ['朔','SAKU',1,'<p class="yen"><b>0</b>円</p>',['今日の暦と、毎日かわる絵','毎日の記録','予定のカレンダー']],
  ['月読','TSUKUYOMI',0,'<span class="tag">はじめての方に</span><p class="yen">月額 <b>888</b>円<small>（税込）</small></p>',['朔のすべてと、POOR HOLOS ALMANAC の深読み','夜9時のメッセージと眠る前のからだを巡る1分、今日のしるし','前の月までの星図と年輪のふりかえり、からだのカルテ','新月ごとの「今月の提言」と新月のゴール、今日の星まわり','「気になっていること」への読み']],
- ['玉章','TAMAZUSA',0,'<span class="tag">hachico が、あなたに書く便り付き</span><p class="yen">月額 <b>3,333</b>円<small>（税込）</small></p>',['月読のすべてと、WATCH THE NOW の有料版','毎月、あなたへの便り。8つの柱でお届けします','>表紙は、あなたの今月の星図','>hachico からの手紙','>送っていただいた記録の控えをもとにした、1か月のふりかえり','>東洋の見方で読む、来月の養生','>来月の星まわり','>「気になっていること」へのひとこと','>暦のカード','>はじめの月だけ、星霊図の成分表','月に1度、メンバーの集まり（オンライン・準備中）']]];
+ ['玉章','TAMAZUSA',0,'<span class="tag">hachico が、あなたに書く便り付き</span><p class="yen">月額 <b>3,333</b>円<small>（税込）</small></p>',['月読のすべてと、WATCH THE NOW の有料版','毎月、あなたへの便り。印刷して手元に残せる PDF で、8つの柱でお届けします','>hachico からの手紙','>送っていただいた記録の控えをもとにした、1か月のふりかえり','>記録と「気になっていること」から見えた、あなたのくせ','>先月の新月のゴールのふりかえり','>問いと、書きこむところ','>来月の暦と、東洋の見方で読む養生','>今月の小さな一歩','>暦のカード','>はじめの月だけ、星霊図の成分表','月に1度、メンバーの集まり（オンライン・準備中）']]];
 $('#plansList').innerHTML=PL.map(p=>`<div class="plan rv"><div><div class="kan">${esc(p[0])}</div><div class="ro">${esc(p[1])}</div>${p[2]?'<span class="free">FREE</span>':''}${p[3]}</div><ul>${p[4].map(x=>x[0]==='>'?`<li class="sub">${esc(x.slice(1))}</li>`:`<li${x.includes('のすべて')?' class="inh"':''}>${esc(x)}</li>`).join('')}</ul><a class="pbtn" href="${p[2]?'open/':'members/#join'}">${p[2]?'無料でひらく':esc(p[0])+'に申し込む（PayPal）'}</a></div>`).join('');
 
 const F=[
