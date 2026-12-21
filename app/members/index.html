@@ -27,9 +27,13 @@
   <p class="en">Join</p>
   <h2>申し込む</h2>
   <p class="jl">月読か玉章をお選びください。お支払いは PayPal です。PayPal のアカウントでお申し込みください（カードは PayPal に登録してお使いいただけます）。お申し込みいただくと、このブラウザのアプリが、すぐに月読・玉章の見え方になります。</p>
+  <details class="ivb" id="ivd"><summary>ご招待のコードをお持ちの方</summary>
+    <form class="iv" id="iv"><label for="ivc">ご招待のコード（8桁の数字）</label><div class="ivr"><input id="ivc" name="code" inputmode="numeric" autocomplete="off" placeholder="0000 0000" required><button class="btn" type="submit">確かめる</button></div></form>
+    <p class="msg" id="ivm" role="status"></p>
+  </details>
   <div class="jp">
-    <div class="jc"><div class="kan">月読</div><div class="ro">TSUKUYOMI</div><p class="yen">月額 <b>888</b>円<small>（税込）</small></p><div class="pp" id="pp-tsukuyomi"></div></div>
-    <div class="jc"><div class="kan">玉章</div><div class="ro">TAMAZUSA</div><p class="yen">月額 <b>3,333</b>円<small>（税込）</small></p><div class="pp" id="pp-tamazusa"></div></div>
+    <div class="jc"><div class="kan">月読</div><div class="ro">TSUKUYOMI</div><p class="yen" id="yen-tsukuyomi">月額 <b>888</b>円<small>（税込）</small></p><div class="pp" id="pp-tsukuyomi"></div></div>
+    <div class="jc"><div class="kan">玉章</div><div class="ro">TAMAZUSA</div><p class="yen" id="yen-tamazusa">月額 <b>3,333</b>円<small>（税込）</small></p><div class="pp" id="pp-tamazusa"></div></div>
   </div>
   <p class="msg jm" id="jm" role="status"></p>
   <ul class="jn">

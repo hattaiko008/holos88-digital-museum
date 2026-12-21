@@ -4,6 +4,10 @@
   const API = 'https://holos-members.loveit-circus.workers.dev';
   const CLIENT_ID = 'BAA33GU7RPieCZGUC4hKwiesRg_4eW5-bBg1ERl-BEDgIm4hafhaU0CcyD9Wis3WWUGs1fjh01iEv6Dc40';
   const PLANS = { tsukuyomi: 'P-92332023A7775752PNMUO5OI', tamazusa: 'P-1AU23062674990440NMUO6AY' };
+  // ご招待の方のプラン（コードを確かめた人にだけ出す。コードは申し込みに添えて、1人だけに結びつく）
+  const INVITE = { tsukuyomi: 'P-1JS296758B5513824NMUO6PA', tamazusa: 'P-8N01681493405653FNMUO64Q' };
+  const YEN = { tsukuyomi: ['888', '666'], tamazusa: ['3,333', '2,222'] };
+  let code = '';
   const NAME = { tsukuyomi: '月読', tamazusa: '玉章' };
   const $ = s => document.querySelector(s);
   const g = k => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -35,11 +39,18 @@
     const s = document.createElement('script');
     s.src = `https://www.paypal.com/sdk/js?client-id=${CLIENT_ID}&vault=true&intent=subscription&locale=ja_JP&disable-funding=card`;
     s.setAttribute('data-namespace', 'paypal');
-    s.onload = () => Object.keys(PLANS).forEach(k => {
+    s.onload = render;
+    s.onerror = () => { $('#jm').textContent = 'PayPal のボタンを読みこめませんでした。通信の状態をご確認のうえ、ページを読みこみ直してください。'; };
+    document.head.appendChild(s);
+  }
+  function render() {
+    if (!window.paypal) return;
+    Object.keys(PLANS).forEach(k => {
       const box = $('#pp-' + k); if (!box) return;
+      box.innerHTML = '';
       paypal.Buttons({
         style: { shape: 'rect', color: 'black', label: 'subscribe', height: 46 },
-        createSubscription: (_, a) => a.subscription.create({ plan_id: PLANS[k] }),
+        createSubscription: (_, a) => a.subscription.create(code ? { plan_id: INVITE[k], custom_id: code } : { plan_id: PLANS[k] }),
         onApprove: async ({ subscriptionID }) => {
           const m = $('#jm');
           st('holos_sid', subscriptionID);
@@ -62,8 +73,28 @@
         onError: () => { $('#jm').textContent = 'PayPal とのやりとりがうまくいきませんでした。少し時間をおいて、もう一度お試しください。'; },
       }).render(box);
     });
-    s.onerror = () => { $('#jm').textContent = 'PayPal のボタンを読みこめませんでした。通信の状態をご確認のうえ、ページを読みこみ直してください。'; };
-    document.head.appendChild(s);
+  }
+
+  // 3) ご招待のコード（?invite=12345678 でも入る）
+  function inviteForm() {
+    const f = $('#iv'); if (!f) return;
+    const m = $('#ivm');
+    const apply = async raw => {
+      m.textContent = '確かめています…';
+      try {
+        const r = await fetch(API + '/invite', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: raw }) });
+        const j = await r.json();
+        if (!j.ok) { m.textContent = j.message || 'コードを確かめられませんでした。'; return; }
+        code = j.code;
+        Object.keys(YEN).forEach(k => { const y = $('#yen-' + k); if (y) y.innerHTML = `ご優待価格　月額 <b>${YEN[k][1]}</b>円<small>（税込）</small>`; });
+        document.querySelector('.join').classList.add('is-invite');
+        m.innerHTML = `ご招待のコードを確かめました。下のボタンから、<b>ご優待価格</b>でお申し込みいただけます。ご継続中は、ずっとこの価格のままです。`;
+        render();
+      } catch { m.textContent = 'いま確かめられません。少し時間をおいて、もう一度お試しください。'; }
+    };
+    f.addEventListener('submit', e => { e.preventDefault(); apply(f.code.value); });
+    const q = new URLSearchParams(location.search).get('invite');
+    if (q) { f.code.value = q.replace(/(\d{4})(\d{4})/, '$1 $2'); $("#ivd").open = true; apply(q); }
   }
 
   // 2) ほかの端末から入る
@@ -81,5 +112,5 @@
     });
   }
 
-  showNow(); login(); buttons();
+  showNow(); login(); inviteForm(); buttons();
 })();
