@@ -246,7 +246,7 @@ function drawLib(){
  LIB.map(it=>`<div class="item"><div class="kind"><span>${it.kind}</span><span>${it.when}</span></div>`+
   (it.cover?`<div class="cover ${it.cover[0]}"><div class="t">${it.cover[1]}</div><div class="n">${it.cover[2]}</div><div class="h">${it.cover[3]}</div></div><div class="links">${it.links.map(lk).join('')}</div>`:'')+
   (it.sea?`<div class="sea"><img src="life/assets/sekki/touji/01.jpg" alt="ジョージ・イネス《冬の空》" loading="lazy"><p class="src">ジョージ・イネス《冬の空》1866年　クリーブランド美術館（CC0）</p></div><p style="margin-top:10px">12月22日は冬至。一年でいちばん昼が短い日です。柚子湯に入る、かぼちゃを食べる、という習わしがあります。</p><div class="links"><span>冬至の養生　ALMANAC No.2 で</span></div>`:'')+
-  (it.letter?`<p>新月ごとに届く、あなたのための便り。星図の表紙、hachico の手紙、ひと月のふりかえり、東洋の養生、来月の星、気になることへのことば、暦のカード。</p><div class="links"><span>今月の便り<b>玉章で届きます</b></span><button type="button" class="lt-open" data-m="letter">便りの見本を読む（架空の人）</button></div>`:'')+
+  (it.letter?`<p>新月ごとに届く、あなたのための便り。hachico の手紙、ひと月の記録と、そこから見えたこと、先月のゴールのふりかえり、問いと書きこむところ、来月の暦と養生、今月のカード。印刷して手元に残せるPDFでお届けします。</p><div class="links"><span>今月の便り<b>玉章で届きます</b></span><button type="button" class="lt-open" data-m="letter">便りの見本を読む（架空の人）</button></div>`:'')+
  `</div>`).join('')+`<div class="item"><div class="kind"><span>HOLOS 本館</span><span>holos88.com</span></div><a class="cover hq" href="https://www.holos88.com/" target="_blank" rel="noopener"><div class="t">HOLOS 88</div><div class="n">本館　holos88.com</div><div class="h">記事と、古い絵や資料の収蔵。<br>アプリの外のHOLOSへ。</div><span class="go">本館をひらく　→</span></a></div><div class="item"><div class="kind"><span>暦と星の読み方</span><span>いつでも</span></div><div class="gbar" aria-hidden="true"><i style="background:var(--fire)"></i><i style="background:var(--earth)"></i><i style="background:var(--air)"></i><i style="background:var(--water)"></i></div><p style="margin:6px 0 10px">このアプリに出てくる暦や星のことを、ひとつずつ短く説明します。</p>${GUIDE.map((g,i)=>`<details class="gd" style="--c:var(${['--fire','--earth','--air','--water'][i%4]})"><summary><b>${g[0]}</b><small>${g[1]}</small></summary><p>${g[2]}</p></details>`).join('')}</div>`+`<p class="src" style="margin-top:22px">${TRIAL()}玉章の便りは、玉章の方にだけ届きます。</p></div>`;
 }
 $('#lib').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;plan=b.dataset.plan;ls('holos-ui-plan',plan);drawLib()});
@@ -258,15 +258,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape')openMenu(false)});
 const POP={
  howto:`<h3 class="popT">使い方</h3><ol><li><b>今日</b>　開いたら、まずここ。今日の暦の絵と話、予定。</li><li><b><span class="rr">記<i>しる</i></span>す</b>　今日の気分を4つから1つ。いまの場所・だれと・からだ・食べたものは、書ける日だけ。くわしく書きたいときは「くわしく ＋」。</li><li><b>ことば</b>　<span class="rr">記<i>しる</i></span>したあとに。今日のカード、易、星のことば、夜9時ごろのメッセージ。</li><li><b>ふりかえる</b>　上の小さなボタンで、月の暦・年輪・星図・いまの場所・カルテ。</li><li><b>読み物</b>　WATCH THE NOW、ALMANAC、季節のおすすめ。</li></ol><p>右上の三本線から、生まれた日の空・控え・プランを開けます。くわしい解説のページは、これから作ります。</p>`,
  plan:`<h3 class="popT">プラン</h3><dl><dt>朔　SAKU</dt><dd>今日の暦と絵、毎日の記録、今月の星図、予定のカレンダー。</dd><dt>月読　TSUKUYOMI</dt><dd>今日の星まわり、今日のしるし、夜9時のメッセージと眠る前のからだを巡る1分、新月のゴールと今月の提言、年輪、医師に見せる一枚、WATCH THE NOW と ALMANAC の深読み。</dd><dt>玉章　TAMAZUSA</dt><dd>月読のすべてに、新月ごとの、あなたのための便り。</dd></dl><p class="src">${TRIAL()}玉章の便りは、玉章の方にだけ届きます。</p><p class="src"><a href="https://www.holos88.com/app/members/" target="_blank" rel="noopener">プランのご案内　→</a></p>`,
- letter:`<h3 class="popT">玉章の便り　見本</h3><p class="lt-n">架空の人（1990年6月18日生まれ）にあてて書いた見本です。本物の便りは、玉章の方に、新月ごとに届きます。</p>
-<div class="lt"><p class="lt-k">新月の便り　2027年1月8日　山羊座の新月</p>
-<h4>表紙</h4><p>あなたの生まれた日の星図と、今月の星図を重ねた絵が入ります。</p>
-<h4>hachico の手紙</h4><p>Aさん、こんばんは。hachico です。</p><p>生まれた日の太陽は双子座、月は牡羊座です。気になったことは、すぐに口に出して、すぐに動いてみる。そういう人です。</p><p>12月の記録を読むと、「外へ向かう」と「動きたい」が、合わせて19日ありました。そのわりに、眠りの記録は「浅い」が8日です。動いた日のぶん、夜に体が追いついていなかったのかもしれない、と私は読みました。</p><p>でも、どう読むかを決めるのは、Aさんです。下の問いを、ひとつだけ選んで考えてみてください。</p>
-<h4>ひと月のふりかえり</h4><p>火（外へ向かう）11日、風（動きたい）8日、地（落ち着きたい）7日、水（浸りたい）5日。<br>「できごと」に書いた日：12月3日 病院、12月15日 引っ越しの下見。</p>
-<h4>気になることへのことば</h4><p>書いてくれた「仕事を変えるかどうか」について。答えは書きません。かわりに、問いを3つ置いておきます。</p><p>・今の仕事で、時間を忘れたのはどんなときでしたか。<br>・変えたいのは、仕事そのものですか。それとも、働く場所や人ですか。<br>・1年後の12月の記録に、どの気持ちが多く並んでいてほしいですか。</p>
-<h4>東洋の養生</h4><p>1月5日は小寒、寒さがいちばん厳しくなる時期の入口です。首・手首・足首を冷やさないように。動く日が続くときほど、夜は早めに湯船につかってください。</p>
-<h4>来月の星</h4><p>1月8日ごろ、山羊座で新月。山羊座は地のエレメントです。始めることより、続けることを1つ決めるのに向いたひと月です。</p>
-<h4>暦のカード</h4><p>今月のカードが1枚、便りの最後に入ります。</p></div>
+ letter:`<h3 class="popT">玉章の便り　見本</h3><p class="lt-n">架空の人（A さん）にあてて書いた見本です。本物の便りは、玉章の方に、新月ごとに届きます。</p>
+<div class="lt"><p class="lt-k">新月の便り　No.01　2027年1月8日</p><p>A4で5ページの、手紙の形のレポートです。印刷して、手元に残せます。</p><p>hachico の手紙／あなたのひと月の記録／記録から見えた、4つのこと／先月のゴールのふりかえり／問いと、書きこむところ／来月の暦と養生、今月のカード</p></div>
+<div class="links"><a href="letter/tamazusa-sample-01.html" target="_blank" rel="noopener">見本をひらく</a><a href="letter/tamazusa-sample-01.pdf" target="_blank" rel="noopener">PDF（印刷用）</a></div>
 <p class="lt-n">便りは、答えを渡すものではありません。あなたが自分で考えを進めるための材料と問いを、hachico が毎月そろえてお届けします。</p>`,
  about:`<h3 class="popT">このアプリについて</h3><p>記録は、このスマホの中だけに保存されます。お天気を調べるときだけ、えらんだ都道府県の位置を天気の情報サービス（Open-Meteo）に送ります。</p><p>機種を替える前に、「控え」から記録を書き出してください。</p><p class="src">© HOLOS88</p>`
 };
