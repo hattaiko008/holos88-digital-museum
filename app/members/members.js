@@ -112,5 +112,25 @@
     });
   }
 
-  showNow(); login(); inviteForm(); buttons();
+  // 4) プレゼントの番号（?gift=12345678 でも入る）。PayPal は使わない
+  function giftForm() {
+    const f = $('#gf'); if (!f) return;
+    const m = $('#gfm');
+    const go = async raw => {
+      m.textContent = '確かめています…';
+      try {
+        const r = await fetch(API + '/gift', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: raw }) });
+        const j = await r.json();
+        if (!j.ok) { m.textContent = j.message || '番号を確かめられませんでした。'; return; }
+        save(j, j.sid);
+        m.innerHTML = `プレゼントの番号で、<b>月読</b>に入りました。${day(j.until)}まで無料でお使いいただけます。<br><small>ほかの端末でも、同じ番号で入れます。続けてお使いになるときは、そのころにご案内します。</small><br><a class="btn sun" href="../open/">アプリをひらく</a>`;
+        showNow();
+      } catch { m.textContent = 'いま確かめられません。少し時間をおいて、もう一度お試しください。'; }
+    };
+    f.addEventListener('submit', e => { e.preventDefault(); go(f.code.value); });
+    const q = new URLSearchParams(location.search).get('gift');
+    if (q) { f.code.value = q.replace(/(\d{4})(\d{4})/, '$1 $2'); $('#gfd').open = true; go(q); $('#gfd').scrollIntoView({ block: 'center' }); }
+  }
+
+  showNow(); login(); inviteForm(); giftForm(); buttons();
 })();
