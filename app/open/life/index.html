@@ -36,6 +36,16 @@ html[data-part=today] .app{display:block!important;max-width:780px}
 .p-sq .r{right:0;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;color:var(--air)}
 .p-wait{text-align:center;padding:40px 10px}
 .p-wait p{color:var(--soft);font-size:14px;margin:0 0 16px}
+
+/* 見つけやすさ（12/21 ECHO「単一な感じで見つけにくい。濃い薄いで色分けして、見やすさとスタイリッシュさを」） */
+body{--hl:var(--mark,var(--accent,#72293e))}
+.step>h2::before,.cons>h2::before,.wx>h2::before{content:"";display:inline-block;width:3px;height:.95em;background:var(--hl);border-radius:2px;margin-right:9px;vertical-align:-.1em}
+.step,.cons,.wx{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+.step .tag{color:var(--hl);opacity:.85}
+.opts button,.chips button{background:var(--card)}
+.opts button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--hl)!important;border-color:var(--hl)!important;color:var(--bg)!important;font-weight:600}
+h2.q::after{content:"";display:block;width:28px;height:2px;background:var(--hl);margin-top:8px}
+.card{box-shadow:0 1px 0 var(--line),0 10px 24px -18px rgba(0,0,0,.25)}
 </style>
 
 <style>
@@ -221,7 +231,7 @@ body.night .taps button[aria-pressed=true]{color:#14201c}
 .alm .facts small{display:block;font:italic 10.5px var(--serif);letter-spacing:.18em;color:var(--soft);text-transform:uppercase}
 .alm .facts p{margin:2px 0 0;font-size:14px;line-height:1.6}
 /* 欄ごとの色（12/21 ECHO「色などでのわけで、アクセント」）月＝風の青・太陽＝火・干支＝地・数＝水・マヤ暦＝エンジ */
-.alm .facts>div:nth-child(1){--c:var(--air)}.alm .facts>div:nth-child(2){--c:var(--fire)}.alm .facts>div:nth-child(3){--c:var(--earth)}.alm .facts>div:nth-child(4){--c:var(--water)}.alm .facts>div:nth-child(5){--c:var(--mark)}
+.alm .facts>div:nth-child(1){--c:var(--air)}.alm .facts>div:nth-child(2){--c:var(--fire)}.alm .facts>div:nth-child(3){--c:var(--earth)}.alm .facts>div:nth-child(4){--c:var(--water)}.alm .facts>div:nth-child(5){--c:var(--mark,var(--accent))}
 .alm .facts>div small{color:var(--c);font-weight:600}
 .alm .facts>div small::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:.05em}
 .alm .facts>div:not(.p-maya)>p{font-size:16px;margin-top:4px}

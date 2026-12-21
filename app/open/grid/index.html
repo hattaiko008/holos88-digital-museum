@@ -31,6 +31,16 @@ svg{display:block;width:100%;height:auto;border:1px solid var(--line);background
 .read p{margin:0 0 8px}
 .kari{font-size:12.5px;color:var(--soft);margin-top:12px}
 .rr{position:relative;display:inline-block}.rr i{position:absolute;left:50%;top:-.78em;transform:translateX(-50%);font:400 .5em/1 sans-serif;font-style:normal;letter-spacing:0;white-space:nowrap;opacity:.85}
+
+/* 見つけやすさ（12/21 ECHO「単一な感じで見つけにくい。濃い薄いで色分けして、見やすさとスタイリッシュさを」） */
+body{--hl:var(--mark,var(--accent,#72293e))}
+.step>h2::before,.cons>h2::before,.wx>h2::before{content:"";display:inline-block;width:3px;height:.95em;background:var(--hl);border-radius:2px;margin-right:9px;vertical-align:-.1em}
+.step,.cons,.wx{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+.step .tag{color:var(--hl);opacity:.85}
+.opts button,.chips button{background:var(--card)}
+.opts button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--hl)!important;border-color:var(--hl)!important;color:var(--bg)!important;font-weight:600}
+h2.q::after{content:"";display:block;width:28px;height:2px;background:var(--hl);margin-top:8px}
+.card{box-shadow:0 1px 0 var(--line),0 10px 24px -18px rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
