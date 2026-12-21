@@ -380,6 +380,19 @@ body.black .sky i.meteor{background:linear-gradient(90deg,rgba(255,246,220,0),rg
 .alm .facts div{padding:10px 0 10px;border-bottom:1px solid var(--line)}
 .alm .facts small{display:block;font:italic 10.5px var(--serif);letter-spacing:.18em;color:var(--soft);text-transform:uppercase}
 .alm .facts p{margin:2px 0 0;font-size:14px;line-height:1.6}
+/* 欄ごとの色（12/21 ECHO「色などでのわけで、アクセント」）月＝風の青・太陽＝火・干支＝地・数＝水・マヤ暦＝エンジ */
+.alm .facts>div:nth-child(1){--c:var(--air)}.alm .facts>div:nth-child(2){--c:var(--fire)}.alm .facts>div:nth-child(3){--c:var(--earth)}.alm .facts>div:nth-child(4){--c:var(--water)}.alm .facts>div:nth-child(5){--c:var(--mark)}
+.alm .facts>div small{color:var(--c);font-weight:600}
+.alm .facts>div small::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:.05em}
+.alm .facts>div:not(.p-maya)>p{font-size:16px;margin-top:4px}
+.alm .facts>div:not(.p-maya){background:linear-gradient(to bottom,color-mix(in srgb,var(--c) 7%,transparent),transparent 70%)}
+/* マヤ暦の欄は小さめに */
+.alm .facts .p-maya p{font-size:13.5px}
+.alm .facts .p-maya .m3{font-size:12.5px;gap:2px 10px;grid-template-columns:7em 1fr}
+.alm .facts .p-maya .m3 dt{font-size:11px}.alm .facts .p-maya .m3 i{font-size:11px}
+.alm .facts .p-maya em{font-size:11.5px}.alm .facts .p-maya .mdeep{font-size:11px}
+.alm .facts .p-maya .tz{width:80px}
+@media(min-width:700px){.alm .facts .p-maya .tz{width:88px}}
 .alm .one{margin:20px 0 0;padding:16px 18px 18px;font:400 17px/1.8 var(--jp);background:color-mix(in srgb,var(--el) 13%,transparent);border-left:3px solid var(--el);border-radius:0 10px 10px 0}
 .alm .one small{margin-bottom:4px}
 .alm .src{font-size:10.5px;color:var(--soft);margin:10px 0 0;line-height:1.7}
