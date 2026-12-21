@@ -1121,6 +1121,7 @@ render();
 .p-bed{display:flex;align-items:center;gap:8px;font-size:13px;width:100%;margin-top:6px}
 .p-dayn{margin:10px 0 4px;padding-top:8px;border-top:1px dashed var(--line)}
 .p-fine{font-size:12px!important;color:var(--soft);line-height:1.7}
+.p-mago{display:block;font-size:11px!important;margin:4px 0 6px}
 .p-nut .p-tbl td:nth-child(2),.p-nut .p-tbl td:nth-child(3),.p-nut .p-tbl th{white-space:nowrap}
 .p-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
 .p-nd{display:grid;grid-template-columns:6.5em 1fr;gap:6px 10px;margin:14px 0 6px;font-size:13.5px}
@@ -1234,7 +1235,7 @@ if(P==='write'){
    oth=OTHER.filter(o=>(OTHER_IN[m]||[]).includes(o[0])&&!(NU&&(o[0]==='sweet'||o[0]==='drink')));
    const simple=`<small>種類</small>${GROUPS.map(g=>`<button type="button" data-fg="${g[0]}" aria-pressed="${(f.g||[]).includes(g[0])}">${g[1]}</button>`).join('')}`;
    const sv=`<small>つ（SV）　皿の数で</small><div class="p-svs">${GROUPS.map(g=>stp('sv',g[0],(f.sv||{})[g[0]],g[1])).join('')}</div>`;
-   const more=NU?`<small>まごわやさしい</small>${chips('mg',MAGO,f)}<small>発酵食品</small>${chips('fe',FERM,f)}<small>たんぱく質の出どころ</small>${chips('pr',PROT,f)}<small>主食</small>${chips('gr',GRAIN,f,1)}<small>つくり方</small>${chips('nv',NOVA,f,1)}<small>糖分</small><div class="p-svs">${stp('su','',f.su,'甘いもの')}${stp('sd','',f.sd,'うち甘い飲みもの')}</div><small>食べた時刻</small><input type="time" class="p-time" data-ft value="${f.t||''}">`:'';
+   const more=NU?`<small>まごわやさしい</small>${chips('mg',MAGO,f)}<span class="p-fine p-mago">和の食卓でとりたい7つの食べものの頭文字です。ま＝豆、ご＝ごま・種実、わ＝わかめなどの海藻、や＝野菜、さ＝魚、し＝しいたけなどのきのこ、い＝いも。食べたものを押すと、1週間のまとめに数が出ます。</span><small>発酵食品</small>${chips('fe',FERM,f)}<small>たんぱく質の出どころ</small>${chips('pr',PROT,f)}<small>主食</small>${chips('gr',GRAIN,f,1)}<small>つくり方</small>${chips('nv',NOVA,f,1)}<small>糖分</small><div class="p-svs">${stp('su','',f.su,'甘いもの')}${stp('sd','',f.sd,'うち甘い飲みもの')}</div><small>食べた時刻</small><input type="time" class="p-time" data-ft value="${f.t||''}">`:'';
    l.after(mk(`<details class="p-more p-food"${has?' open':''}><summary>${NU?'種類と色・栄養 ＋':'種類と色 ＋'}</summary><div class="p-chips" data-meal="${m}">${NU?sv:simple}<small>色</small>${COLORS.map(c=>`<button type="button" data-fc="${c[0]}" aria-pressed="${(f.c||[]).includes(c[0])}"><i style="background:${c[2]}"></i>${c[1]}</button>`).join('')}${oth.length?`<small>そのほか</small>${oth.map(o=>`<button type="button" data-fo="${o[0]}" aria-pressed="${(f.o||[]).includes(o[0])}">${o[1]}</button>`).join('')}`:''}${more}</div></details>`))});
   const last=[...document.querySelectorAll('.p-food')].at(-1);
   if(NU&&last)last.after(mk(`<div class="p-dayn p-chips"><small>1日ぶん</small><div class="p-svs">${stp('water','',cur.water,'水分（杯）')}</div><label class="p-bed">前の夜に寝た時刻<input type="time" id="pBed" value="${cur.bed||''}"></label><small class="p-fine">水分はコップ1杯（約200ml）を1杯として。寝た時刻は、前の日の夕食から寝るまでの時間を出すのに使います。</small></div>`));
