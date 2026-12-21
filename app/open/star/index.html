@@ -273,6 +273,8 @@ body.night .chart .link{opacity:.7}
 .done p{margin:0;color:var(--soft);font-size:15px}
 .again{margin-top:12px;border:0;background:none;padding:0;color:var(--soft);font-size:13px;text-decoration:underline;text-underline-offset:4px;min-height:32px}
 
+.tsub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:22px 0 8px;font-size:12.5px;line-height:1.5;color:var(--soft)}.tsub::after{content:"";flex:1;min-width:24px;border-top:1px dashed currentColor;opacity:.6}.tsub span{flex:none;background:#2f3561;color:#f3efe4;border-radius:999px;padding:3px 11px;letter-spacing:.12em;font-size:12px}.tsub em{font-style:normal;order:3;flex-basis:100%;color:var(--ink);font-size:13px}
+.lockc{border:1px solid currentColor;border-radius:14px;padding:16px 18px;margin:14px 0;opacity:.95}.lockc b{display:block;font-weight:400;font-size:17px;margin-bottom:6px}.lockc p{margin:0 0 8px;font-size:14px;line-height:1.8}.lockc a{display:inline-block;margin-top:4px;border:1px solid currentColor;border-radius:999px;padding:6px 16px;color:inherit;text-decoration:none;font-size:14px}
 .reading{margin-top:16px;padding:24px 22px;border-radius:22px;background:linear-gradient(160deg,#17271f,#0f1a17);color:#efe8d6;position:relative;overflow:hidden}
 .reading::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(243,223,166,.8) 0 1px,transparent 1.6px);background-size:61px 47px;opacity:.35}
 .reading>*{position:relative}
@@ -436,10 +438,11 @@ body.black .sky i.meteor{background:linear-gradient(90deg,rgba(255,246,220,0),rg
 
       <div id="after" hidden>
         <div class="done"><h2 id="doneTitle"></h2><p id="doneText"></p><p class="thanks" id="thanks" hidden>なんでもない日、ありがとう。</p><button class="again" id="again" type="button">今日の気持ちを選び直す</button></div>
+        <div id="tsuA"></div>
         <div id="fortune"></div>
+        <div id="goal"></div>
         <div class="sign" id="sign"></div>
         <div class="iching" id="iching"></div>
-        <div id="goal"></div>
         <div class="waiting" id="waiting"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M15 3a8 8 0 1 0 4 14A7 7 0 0 1 15 3z" fill="none" stroke="currentColor"/></svg><span>今夜9時ごろ、GOOD LUCK &amp; GOOD NIGHT のメッセージが届きます。</span></div>
         <article class="reading" id="reading" hidden></article>
       </div>
@@ -999,6 +1002,13 @@ function almanac(now){
   <p class="one" style="--el:var(--${({火:'fire',地:'earth',風:'air',水:'water'})[mel]||'water'})"><small>今日のひとこと</small>${TMR[mel]}</p>
   <p class="src">だれにとっても同じ、今日の暦。太陽と月の位置はこのスマホの時計から計算しています（おおよその時刻）。七十二候は略本暦、13の月の暦はドリームスペルの数え方です。</p>`}
 
+
+// 月読の鍵：お試しの7日間が終わった朔の方に（自分の記録のときだけ。見本はそのまま見られる）
+const PNOW=(()=>{try{return JSON.parse(localStorage.getItem('holos-plan-now')||'null')||{}}catch{return{}}})();
+const LOCKED=()=>demo==='mine'&&PNOW.plan==='saku';
+const TRIALON=()=>PNOW.trial&&!LOCKED();
+const tsub=()=>TRIALON()?`<div class="tsub"><span>☾ 月読</span><em>ここから下は、月読の中身です。いまはお試し中（あと${PNOW.left}日）</em></div>`:'';
+const lockCard=w=>`<div class="lockc"><b>${w}は、月読の中身です</b><p>はじめての7日間のお試しは、終わりました。これまでの記録は、そのまま残っています。今日の暦と毎日の記録（朔）は、これからも無料でお使いいただけます。</p><p>月読（月額888円・税込）にご加入いただくと、続きからお使いいただけます。</p><a href="https://www.holos88.com/app/members/" target="_top">月読のご案内へ</a></div>`;
 function render(){
   document.body.classList.toggle('night',dark());document.body.classList.toggle('dusk',bg!=='black'&&isDusk());document.body.classList.toggle('black',bg==='black');GROUNDS.forEach(g=>document.body.classList.toggle('t-'+g,bg!=='black'&&g===ground&&g!=='paper'));document.querySelectorAll('[data-ground]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ground===ground&&bg!=='black')));
   $('meta[name=theme-color]').content=bg==='black'?'#08090b':isDusk()?'#e4e9ef':'#ffffff';
@@ -1016,7 +1026,10 @@ function render(){
     const quiet=(e.note||'').length<10,lucky=[...e.date].reduce((a,c)=>(a*31+c.charCodeAt(0))%1000003,7)%3===0;$('#thanks').hidden=!(quiet&&(demo!=='mine'||lucky));
     $('#doneText').textContent=n%7===0?'星座がひとつ、できあがりました。また明日、次の星を。':`また明日、${n+1}つめの星を置きにきてください。`;
     $('#again').hidden=demo!=='mine';
-    drawFortune(d);drawGoal();drawGoalList();drawSign(d);drawIching(d,false);$('#reading').hidden=!isNight();$('#waiting').hidden=isNight();if(isNight())$('#reading').innerHTML=reading(d)}
+    drawFortune(d);drawGoal();drawGoalList();drawSign(d);drawIching(d,false);$('#reading').hidden=!isNight();$('#waiting').hidden=isNight();if(isNight())$('#reading').innerHTML=reading(d);
+    $('#tsuA').innerHTML=tsub();
+    if(LOCKED()){$('#tsuA').innerHTML=lockCard('今日の星まわり、新月のゴール、今日のしるしと易、夜のメッセージ');['#fortune','#goal','#sign','#iching'].forEach(x=>$(x).innerHTML='');$('#waiting').hidden=true;$('#reading').hidden=true}}
+  if(LOCKED()){$('#monthMsg').hidden=true;$('#goalList').innerHTML=''}
   $('#skies').innerHTML=ORDER.map(k=>`<button type="button" data-sky="${k}" aria-pressed="${pick===k}" style="--c:var(${SKIES[k].v});color:var(${SKIES[k].v})"><img class="pl" src="${SKIES[k].img}" alt="" loading="lazy"><span class="lab"><span class="elk" style="font-size:18px">${SKIES[k].el}</span><span style="color:var(--ink)">${SKIES[k].ja}</span></span></button>`).join('');
   $('#cons').innerHTML=`<h2>気になっていることは？<small>いくつでも。なくても大丈夫</small></h2><div class="chips">${CONS.map(c=>`<button type="button" data-con="${c.k}" aria-pressed="${!!cons[c.k]}">${c.ja}</button>`).join('')}</div>`;
   $('#note').hidden=!pick;$('#place').disabled=!pick;if(!done){drawWx();autoWx()}

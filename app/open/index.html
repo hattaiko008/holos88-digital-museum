@@ -82,6 +82,7 @@ main iframe.on{display:block}
 .links a,.links span{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:8px 18px;min-height:44px;font-size:14px;color:var(--ink);text-decoration:none;background:var(--card)}
 .links a::after{content:"→";font-family:var(--serif)}
 .links span{color:var(--soft);border-style:dashed}
+.links a i.tsu{font-style:normal;font-size:11.5px;background:#2f3561;color:#f3efe4;border-radius:999px;padding:1px 9px;margin-left:auto;white-space:nowrap;letter-spacing:.08em}
 .links span b{font-weight:400;font-size:12px;color:var(--mark);white-space:nowrap}
 .sea{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .sea img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px;display:block}
@@ -156,8 +157,20 @@ const LOOK=[['cal','月の暦'],['rings','年輪'],['map','星図'],['grid','い
 const SRC={today:'life/?part=today',write:'life/?part=write',read:'star/?part=read',cal:'life/?part=cal&view=cal',rings:'life/?part=rings&view=rings',map:'star/?part=map&view=map',grid:'grid/',sheet:'life/?part=sheet&view=sheet'};
 const DEMO={read:'28',cal:'364',rings:'1092',map:'28',grid:'1',sheet:'28'};
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{}};
+// 月読のお試し：はじめてひらいた日から7日間（ECHO 12/21「今後も統一して、初めての方が7日間」）。名簿は持たず、この端末の中だけで数える
+const PN=(()=>{const g=k=>{try{return localStorage.getItem(k)}catch{return null}},st=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+ const d=new Date(),t=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ if(typeof HK==='function'&&HK())st('holos-owner','1');
+ let r;if(g('holos-owner')==='1')r={plan:'tamazusa',owner:true};
+ else{let p=null;try{p=JSON.parse(g('holos_pass')||'null')}catch{}
+  if(p&&p.exp>Date.now()/1000)r={plan:p.plan,member:true};
+  else{let s=g('holos-trial-start');if(!s||!/^\d{4}-\d\d-\d\d$/.test(s)||s>t){s=t;st('holos-trial-start',s)}
+   const left=7-Math.round((Date.parse(t)-Date.parse(s))/864e5);r=left>0?{plan:'tsukuyomi',trial:true,left}:{plan:'saku',ended:true}}}
+ st('holos-plan-now',JSON.stringify(r));return r})();
+window.HOLOS_PN=PN;
+const TRIAL=()=>PN.trial?`はじめての7日間は、月読の中身もお試しでお使いいただけます（あと${PN.left}日）。`:PN.ended?'はじめての7日間のお試しは終わりました。月読の中身は、月読にご加入の方にお使いいただけます。':'';
 const rd0=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
-let tab=ls('holos-ui-tab')||'today',look=ls('holos-ui-look')||'cal',bg=ls('holos-bg')==='black'?'black':'paper',night=null,sample=ls('holos-ui-sample')?ls('holos-ui-sample')!=='off':!Object.keys((rd0('holos-life-01')||{}).entries||{}).length,plan='tsukuyomi';
+let tab=ls('holos-ui-tab')||'today',look=ls('holos-ui-look')||'cal',bg=ls('holos-bg')==='black'?'black':'paper',night=null,sample=ls('holos-ui-sample')?ls('holos-ui-sample')!=='off':!Object.keys((rd0('holos-life-01')||{}).entries||{}).length,plan=PN.plan;
 if(!TABS.some(t=>t[0]===tab))tab='today';
 const frames={},stale=new Set();
 const isDusk=()=>night!==null?night:(h=>h>=17||h<5)(new Date().getHours());
@@ -215,7 +228,7 @@ const GUIDE=[
  ['マヤ暦（13の月の暦）','今日のタブの、マヤ暦','ツォルキンは、260日でひとめぐりする暦です。毎日に1から260の番号（KIN）がつき、20の太陽の紋章と、13の銀河の音の組み合わせでできています。音1から13までの13日のまとまりが、ウェイブスペルです。日本でマヤ暦と呼ばれているものの多くは、アメリカのホゼ・アグエイアスたちが考えた「13の月の暦（ドリームスペル）」の数え方で、古代マヤの数え方とは日付がずれます。'],
  ['易','ことばの、易','古代の中国の『易経』では、陰と陽の6本の線の組み合わせで、64の卦（け）をつくります。卦の一つひとつに、ものごとの移り変わりの様子が書かれていて、アプリの言葉は、それをHOLOSがやさしく言い換えたもの。古典の訳ではありません。'],
  ['タロット','ことばの、今朝のカード','タロットは78枚のカードで、そのうち絵札22枚（大アルカナ）を使っています。15世紀ごろ、北イタリアでカード遊びとして生まれ、18世紀の終わりごろから、フランスで占いに使われはじめました。1枚ごとに、今日の言葉と、今日の小さな行いを添えています。'],
- ['ゴールと、からだを巡る1分','新月のゴール、夜のメッセージの下','いまの自分の延長で決めた目標は、いまの自分の考え方の中にとどまりがちです。そこで新月のたびに、届くかどうかわからないところに、心からやりたいと思えるゴールを1つ置きます。ゴールが先にあると、毎日の中で、そこにつながる小さなことに目が向くようになります。毎日書く「come true」は、そのゴールを思い出すための一行です。<br><br>夜の1分は、息に合わせて、頭のてっぺんから足の裏、地面、空へと意識を巡らせる練習です。東洋には、からだの中を巡らせる昔からの練習がいくつもあり、それを、だれでもできる短い形にしました。考えごとから、からだの感覚に戻ってから眠るためのものです。<br><br>どちらも、答えを渡すものではありません。自分で自分の進む先を決めて、整えるための道具です。']];
+ ['ゴールと、からだを巡る1分','月読　新月のゴール、夜のメッセージの下','いまの自分の延長で決めた目標は、いまの自分の考え方の中にとどまりがちです。そこで新月のたびに、届くかどうかわからないところに、心からやりたいと思えるゴールを1つ置きます。ゴールが先にあると、毎日の中で、そこにつながる小さなことに目が向くようになります。毎日書く「come true」は、そのゴールを思い出すための一行です。<br><br>夜の1分は、息に合わせて、頭のてっぺんから足の裏、地面、空へと意識を巡らせる練習です。東洋には、からだの中を巡らせる昔からの練習がいくつもあり、それを、だれでもできる短い形にしました。考えごとから、からだの感覚に戻ってから眠るためのものです。<br><br>どちらも、答えを渡すものではありません。自分で自分の進む先を決めて、整えるための道具です。']];
 const LIB=[
  {kind:'WATCH THE NOW',when:'毎週土曜',cover:['wtn','WATCH THE NOW','ISSUE 004 · 12月20日号','写真には、写った。<br>記録には、なかった。'],links:[['無料版　今週を見渡す',H+'watch-the-now-2026-12-20.html','saku'],['さらに深くWATCH　6本',H+'watch-the-now-2026-12-20-subscriber.html','tsukuyomi']]},
  {kind:'POOR HOLOS ALMANAC／お大事に',when:'節気ごと',cover:['alm','Poor Holos Almanac','No.1 大雪 · 12月5日','心身と養生と、<br>暮らしの便り。'],links:[['紙面　No.1 大雪',H+'poor-holos-almanac-2026-12.html','saku'],['深読み　6本',H+'poor-holos-almanac-2026-12-subscriber-01.html','tsukuyomi'],['No.2 冬至　準備中','','saku']]},
@@ -224,7 +237,7 @@ const LIB=[
  {kind:'玉章の便り',when:'新月ごと',letter:1}
 ];
 function lk(l){const ok=RANK[plan]>=RANK[l[2]];if(!l[1])return`<span>${l[0]}</span>`;
- return ok?`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`:`<span>${l[0]}<b>${PL[l[2]]}から読めます</b></span>`}
+ return ok?`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}${PN.trial&&RANK[l[2]]===1?`<i class="tsu">☾ 月読・お試し中</i>`:''}</a>`:`<span>${l[0]}<b>${PL[l[2]]}から読めます</b></span>`}
 function drawLib(){
  $('#lib').innerHTML=`<div class="lw"><h1 class="q">読み物</h1><p class="sub">選んだプランで読める読み物です。毎週・季節ごとに、ここに新しいものが届きます。</p>
 `+
@@ -232,7 +245,7 @@ function drawLib(){
   (it.cover?`<div class="cover ${it.cover[0]}"><div class="t">${it.cover[1]}</div><div class="n">${it.cover[2]}</div><div class="h">${it.cover[3]}</div></div><div class="links">${it.links.map(lk).join('')}</div>`:'')+
   (it.sea?`<div class="sea"><img src="life/assets/sekki/touji/01.jpg" alt="ジョージ・イネス《冬の空》" loading="lazy"><p class="src">ジョージ・イネス《冬の空》1866年　クリーブランド美術館（CC0）</p></div><p style="margin-top:10px">12月22日は冬至。一年でいちばん昼が短い日です。柚子湯に入る、かぼちゃを食べる、という習わしがあります。</p><div class="links"><span>冬至の養生　ALMANAC No.2 で</span></div>`:'')+
   (it.letter?`<p>新月ごとに届く、あなたのための便り。星図の表紙、hachico の手紙、ひと月のふりかえり、東洋の養生、来月の星、気になることへのことば、暦のカード。</p><div class="links"><span>今月の便り<b>玉章で届きます</b></span><button type="button" class="lt-open" data-m="letter">便りの見本を読む（架空の人）</button></div>`:'')+
- `</div>`).join('')+`<div class="item"><div class="kind"><span>HOLOS 本館</span><span>holos88.com</span></div><a class="cover hq" href="https://www.holos88.com/" target="_blank" rel="noopener"><div class="t">HOLOS 88</div><div class="n">本館　holos88.com</div><div class="h">記事と、古い絵や資料の収蔵。<br>アプリの外のHOLOSへ。</div><span class="go">本館をひらく　→</span></a></div><div class="item"><div class="kind"><span>暦と星の読み方</span><span>いつでも</span></div><div class="gbar" aria-hidden="true"><i style="background:var(--fire)"></i><i style="background:var(--earth)"></i><i style="background:var(--air)"></i><i style="background:var(--water)"></i></div><p style="margin:6px 0 10px">このアプリに出てくる暦や星のことを、ひとつずつ短く説明します。</p>${GUIDE.map((g,i)=>`<details class="gd" style="--c:var(${['--fire','--earth','--air','--water'][i%4]})"><summary><b>${g[0]}</b><small>${g[1]}</small></summary><p>${g[2]}</p></details>`).join('')}</div>`+`<p class="src" style="margin-top:22px">いまは、月読の読み物もお試しで読めます。玉章の便りは、玉章の方にだけ届きます。</p></div>`;
+ `</div>`).join('')+`<div class="item"><div class="kind"><span>HOLOS 本館</span><span>holos88.com</span></div><a class="cover hq" href="https://www.holos88.com/" target="_blank" rel="noopener"><div class="t">HOLOS 88</div><div class="n">本館　holos88.com</div><div class="h">記事と、古い絵や資料の収蔵。<br>アプリの外のHOLOSへ。</div><span class="go">本館をひらく　→</span></a></div><div class="item"><div class="kind"><span>暦と星の読み方</span><span>いつでも</span></div><div class="gbar" aria-hidden="true"><i style="background:var(--fire)"></i><i style="background:var(--earth)"></i><i style="background:var(--air)"></i><i style="background:var(--water)"></i></div><p style="margin:6px 0 10px">このアプリに出てくる暦や星のことを、ひとつずつ短く説明します。</p>${GUIDE.map((g,i)=>`<details class="gd" style="--c:var(${['--fire','--earth','--air','--water'][i%4]})"><summary><b>${g[0]}</b><small>${g[1]}</small></summary><p>${g[2]}</p></details>`).join('')}</div>`+`<p class="src" style="margin-top:22px">${TRIAL()}玉章の便りは、玉章の方にだけ届きます。</p></div>`;
 }
 $('#lib').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;plan=b.dataset.plan;ls('holos-ui-plan',plan);drawLib()});
 
@@ -242,7 +255,7 @@ $('#menuBtn').addEventListener('click',()=>openMenu(true));$('#menuX').addEventL
 addEventListener('keydown',e=>{if(e.key==='Escape')openMenu(false)});
 const POP={
  howto:`<h3 class="popT">使い方</h3><ol><li><b>今日</b>　開いたら、まずここ。今日の暦の絵と話、予定。</li><li><b><span class="rr">記<i>しる</i></span>す</b>　今日の気分を4つから1つ。いまの場所・だれと・からだ・食べたものは、書ける日だけ。くわしく書きたいときは「くわしく ＋」。</li><li><b>ことば</b>　<span class="rr">記<i>しる</i></span>したあとに。今日のカード、易、星のことば、夜9時ごろのメッセージ。</li><li><b>ふりかえる</b>　上の小さなボタンで、月の暦・年輪・星図・いまの場所・カルテ。</li><li><b>読み物</b>　WATCH THE NOW、ALMANAC、季節のおすすめ。</li></ol><p>右上の三本線から、生まれた日の空・控え・プランを開けます。くわしい解説のページは、これから作ります。</p>`,
- plan:`<h3 class="popT">プラン</h3><dl><dt>朔　SAKU</dt><dd>今日の暦と絵、毎日の記録、今月の星図、予定のカレンダー。</dd><dt>月読　TSUKUYOMI</dt><dd>夜9時のメッセージ、今日のしるし、前の月までの星図と年輪、医師に見せる一枚、WATCH THE NOW と ALMANAC の深読み。</dd><dt>玉章　TAMAZUSA</dt><dd>月読のすべてに、新月ごとの、あなたのための便り。</dd></dl><p class="src">いまは、月読の中身もお試しでお使いいただけます。玉章の便りは、玉章の方にだけ届きます。</p>`,
+ plan:`<h3 class="popT">プラン</h3><dl><dt>朔　SAKU</dt><dd>今日の暦と絵、毎日の記録、今月の星図、予定のカレンダー。</dd><dt>月読　TSUKUYOMI</dt><dd>今日の星まわり、今日のしるし、夜9時のメッセージと眠る前のからだを巡る1分、新月のゴールと今月の提言、年輪、医師に見せる一枚、WATCH THE NOW と ALMANAC の深読み。</dd><dt>玉章　TAMAZUSA</dt><dd>月読のすべてに、新月ごとの、あなたのための便り。</dd></dl><p class="src">${TRIAL()}玉章の便りは、玉章の方にだけ届きます。</p><p class="src"><a href="https://www.holos88.com/app/members/" target="_blank" rel="noopener">プランのご案内　→</a></p>`,
  letter:`<h3 class="popT">玉章の便り　見本</h3><p class="lt-n">架空の人（1990年6月18日生まれ）にあてて書いた見本です。本物の便りは、玉章の方に、新月ごとに届きます。</p>
 <div class="lt"><p class="lt-k">新月の便り　2027年1月8日　山羊座の新月</p>
 <h4>表紙</h4><p>あなたの生まれた日の星図と、今月の星図を重ねた絵が入ります。</p>
@@ -266,6 +279,25 @@ document.addEventListener('click',e=>{if(e.target.id==='popX')$('#pop').classLis
 
 paint();show(tab);
 }
+</script>
+<style>.tnote{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;width:min(440px,calc(100% - 24px));background:var(--card);color:var(--ink);border:1px solid var(--ink);padding:16px 18px 14px;font:500 14.5px/1.85 var(--jp);box-shadow:0 8px 28px rgba(0,0,0,.14);backdrop-filter:blur(8px)}
+.tnote p{margin:0 0 8px}.tnote .r{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:6px}
+.tnote a{background:var(--btn);color:var(--btnink);text-decoration:none;padding:8px 14px;font-size:13.5px}.tnote button{background:none;border:0;color:var(--soft);font:inherit;font-size:13.5px;cursor:pointer;padding:8px 4px}</style>
+<script>
+// 会員の確かめ直し（PayPal の申し込みを、7日に1回ほど holos-members で確かめる。名簿は持たない）2026-12-21
+(()=>{const PN=window.HOLOS_PN||{};const API='https://holos-members.loveit-circus.workers.dev',g=k=>{try{return localStorage.getItem(k)}catch{return null}},st=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+ const sid=g('holos_sid');if(!sid||PN.owner||!navigator.onLine)return;
+ let p=null;try{p=JSON.parse(g('holos_pass')||'null')}catch{}
+ const now=Date.now()/1000;if(p&&p.exp-now>86400)return;if(!(p&&p.exp>now)&&now-(+g('holos-verify-ng')||0)<86400)return;
+ fetch(API+'/verify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid})}).then(r=>r.json()).then(j=>{
+  if(j.ok){st('holos_pass',JSON.stringify({plan:j.plan,exp:j.exp}));if(j.token)document.cookie=`holos_token=${j.token}; domain=.holos88.com; path=/; max-age=${7*86400}; secure; samesite=lax`;if(!PN.member||PN.plan!==j.plan)location.reload()}
+  else if(j.status===403||j.status===404){st('holos-verify-ng',String(Math.floor(now)));try{localStorage.removeItem('holos_pass')}catch{}if(PN.member)location.reload()}
+ }).catch(()=>{})})();
+// お試しの7日目に1回だけ、小さく知らせる（12/16 ECHO の文）
+(()=>{const PN=window.HOLOS_PN||{};if(!PN.trial||PN.left!==1)return;let k='holos-trial-note';try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch{return}
+ const d=document.createElement('div');d.className='tnote';d.setAttribute('role','status');
+ d.innerHTML='<p>7日間のお試しは、今日までです。<br>明日からも、今日の暦と毎日の記録は、ずっと無料で使えます。</p><p>夜のメッセージや星のふりかえりを続けるなら、月読へ。<br>玉章では、新月ごとに、送っていただいた記録の控えを hachico が読んで、あなたへの便りを書きます。</p><div class="r"><button type="button">閉じる</button><a href="https://www.holos88.com/app/members/#join" target="_blank" rel="noopener">プランを見る</a></div>';
+ d.querySelector('button').onclick=()=>d.remove();setTimeout(()=>document.body.appendChild(d),2500)})();
 </script>
 </body>
 </html>
