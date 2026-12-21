@@ -112,7 +112,7 @@
     });
   }
 
-  // 4) プレゼントの番号（?gift=12345678 でも入る）。PayPal は使わない
+  // 4) プレゼントの番号（えーちゃんのご友人へ。?gift=12345678 のリンクから来た方にだけ欄を出す）。PayPal は使わない
   function giftForm() {
     const f = $('#gf'); if (!f) return;
     const m = $('#gfm');
@@ -129,7 +129,7 @@
     };
     f.addEventListener('submit', e => { e.preventDefault(); go(f.code.value); });
     const q = new URLSearchParams(location.search).get('gift');
-    if (q) { f.code.value = q.replace(/(\d{4})(\d{4})/, '$1 $2'); $('#gfd').open = true; go(q); $('#gfd').scrollIntoView({ block: 'center' }); }
+    if (q) { f.code.value = q.replace(/(\d{4})(\d{4})/, '$1 $2'); $('#gfd').hidden = false; $('#gfd').open = true; go(q); $('#gfd').scrollIntoView({ block: 'center' }); }
   }
 
   showNow(); login(); inviteForm(); giftForm(); buttons();
