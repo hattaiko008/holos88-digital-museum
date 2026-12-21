@@ -2311,6 +2311,118 @@
       },
       "note": "公開の準備（12/21 分、ECHO 2026-12-20「公開＆SNS準備して」）。",
       "updated": "2026-12-20T19:00:00+09:00"
+    },
+    {
+      "file": "pages/poor-holos-almanac-2026-12-touji.html",
+      "title": "POOR HOLOS ALMANAC／お大事に No.2 冬至 — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-22「これで公開準備してください。アプリの前に」）。No.2 冬至。からだと暮らしの暦。鍼灸の欄は鍼灸 聖天堂の監修（12/21 全部OK）。",
+      "updated": "2026-12-22T09:00:00+09:00"
+    },
+    {
+      "file": "pages/poor-holos-almanac-2026-12-touji-subscriber-01.html",
+      "title": "夏枯草と、春海の書きかえ｜深読み｜POOR HOLOS ALMANAC No.2 冬至 — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-22「これで公開準備してください。アプリの前に」）。No.2 冬至の深読み。今号は見本として、だれでも読める。",
+      "updated": "2026-12-22T09:00:00+09:00"
+    },
+    {
+      "file": "pages/poor-holos-almanac-2026-12-touji-subscriber-02.html",
+      "title": "朝がいちばん遅いのは、冬至ではない｜深読み｜POOR HOLOS ALMANAC No.2 冬至 — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-22「これで公開準備してください。アプリの前に」）。No.2 冬至の深読み。今号は見本として、だれでも読める。",
+      "updated": "2026-12-22T09:00:00+09:00"
+    },
+    {
+      "file": "pages/poor-holos-almanac-2026-12-touji-subscriber-03.html",
+      "title": "デカン、エジプトの星の時計｜深読み｜POOR HOLOS ALMANAC No.2 冬至 — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-22「これで公開準備してください。アプリの前に」）。No.2 冬至の深読み。今号は見本として、だれでも読める。",
+      "updated": "2026-12-22T09:00:00+09:00"
+    },
+    {
+      "file": "pages/poor-holos-almanac-2026-12-touji-subscriber-04.html",
+      "title": "一陽来復｜深読み｜POOR HOLOS ALMANAC No.2 冬至 — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-22「これで公開準備してください。アプリの前に」）。No.2 冬至の深読み。今号は見本として、だれでも読める。",
+      "updated": "2026-12-22T09:00:00+09:00"
+    },
+    {
+      "file": "pages/poor-holos-almanac-2026-12-touji-subscriber-05.html",
+      "title": "湧泉と、冬の腎｜深読み｜POOR HOLOS ALMANAC No.2 冬至 — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-22「これで公開準備してください。アプリの前に」）。No.2 冬至の深読み。今号は見本として、だれでも読める。",
+      "updated": "2026-12-22T09:00:00+09:00"
+    },
+    {
+      "file": "pages/poor-holos-almanac-2026-12-touji-subscriber-06.html",
+      "title": "ゆずの来た道｜深読み｜POOR HOLOS ALMANAC No.2 冬至 — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開OK（ECHO 2026-12-22「これで公開準備してください。アプリの前に」）。No.2 冬至の深読み。今号は見本として、だれでも読める。",
+      "updated": "2026-12-22T09:00:00+09:00"
     }
   ]
 }
