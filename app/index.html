@@ -398,7 +398,7 @@ nav.top a.l{font:700 14px/1 var(--g);text-decoration:none}
   </figure>
   <div>
     <h2 class="rv">3つのプラン</h2>
-    <p class="lead rv">暮らしの暦も星の記録も、今日の暦と毎日の記録はずっと無料です。<br>夜のメッセージや、前の月までの星図・年輪のふりかえりは月読プランから。ダウンロードはいりません。holos88.com のページをひらけば、そのまま使えます。月の満ち欠けにあわせてもう少し深く読みたい人には月読。毎月、自分のための便りを受けとりたい人には玉章。はじめての方は、ひらいた日から7日間、月読までお試しいただけます。申し込みは PayPal から（準備中）。</p>
+    <p class="lead rv">暮らしの暦も星の記録も、今日の暦と毎日の記録はずっと無料です。<br>夜のメッセージや、前の月までの星図・年輪のふりかえりは月読プランから。ダウンロードはいりません。holos88.com のページをひらけば、そのまま使えます。月の満ち欠けにあわせてもう少し深く読みたい人には月読。毎月、自分のための便りを受けとりたい人には玉章。はじめての方は、ひらいた日から7日間、月読までお試しいただけます。お申し込みは PayPal からです。</p>
     <div id="plansList"></div>
     <div class="join rv"><p><span class="ib">大切な方をご招待いただくと、</span><span class="ib">お二人とも</span><span class="ib">ご優待価格でお使いいただけます。</span></p><p class="yu"><span class="ib">月読　月額 <b>666</b>円（税込）</span><span class="ib">玉章　月額 <b>2,222</b>円（税込）</span></p><p class="nt"><span class="ib">ご継続中は、</span><span class="ib">ずっとこの価格のままです。</span><br><span class="ib">一度ご解約のうえ、</span><span class="ib">あらためてご加入いただく場合は、</span><span class="ib">通常の価格となります。</span></p></div>
     
@@ -469,7 +469,7 @@ const PL=[
  ['朔','SAKU',1,'<p class="yen"><b>0</b>円</p>',['今日の暦と、毎日かわる絵','毎日の記録','予定のカレンダー']],
  ['月読','TSUKUYOMI',0,'<span class="tag">はじめての方に</span><p class="yen">月額 <b>888</b>円<small>（税込）</small></p>',['朔のすべてと、POOR HOLOS ALMANAC の深読み','夜9時のメッセージと眠る前のからだを巡る1分、今日のしるし','前の月までの星図と年輪のふりかえり、からだのカルテ','新月ごとの「今月の提言」と新月のゴール、今日の星まわり','「気になっていること」への読み']],
  ['玉章','TAMAZUSA',0,'<span class="tag">hachico が、あなたに書く便り付き</span><p class="yen">月額 <b>3,333</b>円<small>（税込）</small></p>',['月読のすべてと、WATCH THE NOW の有料版','毎月、あなたへの便り。8つの柱でお届けします','>表紙は、あなたの今月の星図','>hachico からの手紙','>送っていただいた記録の控えをもとにした、1か月のふりかえり','>東洋の見方で読む、来月の養生','>来月の星まわり','>「気になっていること」へのひとこと','>暦のカード','>はじめの月だけ、星霊図の成分表','月に1度、メンバーの集まり（オンライン・準備中）']]];
-$('#plansList').innerHTML=PL.map(p=>`<div class="plan rv"><div><div class="kan">${esc(p[0])}</div><div class="ro">${esc(p[1])}</div>${p[2]?'<span class="free">FREE</span>':''}${p[3]}</div><ul>${p[4].map(x=>x[0]==='>'?`<li class="sub">${esc(x.slice(1))}</li>`:`<li${x.includes('のすべて')?' class="inh"':''}>${esc(x)}</li>`).join('')}</ul><a class="pbtn" href="${p[2]?'open/':'#plans'}">${p[2]?'無料でひらく':esc(p[0])+'に申し込む（PayPal・準備中）'}</a></div>`).join('');
+$('#plansList').innerHTML=PL.map(p=>`<div class="plan rv"><div><div class="kan">${esc(p[0])}</div><div class="ro">${esc(p[1])}</div>${p[2]?'<span class="free">FREE</span>':''}${p[3]}</div><ul>${p[4].map(x=>x[0]==='>'?`<li class="sub">${esc(x.slice(1))}</li>`:`<li${x.includes('のすべて')?' class="inh"':''}>${esc(x)}</li>`).join('')}</ul><a class="pbtn" href="${p[2]?'open/':'members/#join'}">${p[2]?'無料でひらく':esc(p[0])+'に申し込む（PayPal）'}</a></div>`).join('');
 
 const F=[
  ['どんなことに役立ちますか','朝ひらいて今日の暦と絵を見るだけでも、季節に目が向いて、1日の始まりに少し立ちどまれます。毎日の記録を残しておくと、眠りや食事、忙しさと体調のつながりなど、ふだんは気づきにくい自分の傾向が見えてきます。病院で体調を伝えるときの手がかりにもなります。'],

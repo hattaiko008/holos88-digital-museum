@@ -2,7 +2,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Hanken+Grotesk:wght@500;700;800&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="members.css">
 <title>会員の方の入口 — HOLOS の暦のアプリ</title></head><body>
-<p class="sample">準備中です。PayPal とつないだあと、入るボタンが動きます。</p>
 <nav class="top"><div class="in-w">
   <a class="mark" href="../index.html">HOLOS<i>calendar app</i></a>
   <a class="l" href="../index.html#apps">2つの暦</a><a class="l" href="../index.html#plans">プラン</a>
@@ -11,18 +10,35 @@
 <section class="hero"><div class="txt">
   <p class="en">Members</p>
   <h1 class="pt" style="font-size:clamp(32px,4.6vw,64px)"><span class="nb"><ruby>月読<rt>TSUKUYOMI</rt></ruby>・<ruby>玉章<rt>TAMAZUSA</rt></ruby></span><br><span class="nb">プランへの入り口</span></h1><style>.pt ruby{ruby-position:over}.pt{margin-top:14px}.pt rt{font:500 italic clamp(9.5px,.95vw,13px)/1 var(--b,serif);letter-spacing:.04em;color:var(--sun,#e8692a);padding-bottom:6px}</style>
-  <p class="lead">PayPal で月読か玉章に申し込んだ方は、ここから入ります。入るのは最初の1回だけで、そのあとはアプリをひらけば、そのまま読めます。</p>
-  <form id="f" onsubmit="event.preventDefault();document.getElementById('m').textContent='見本なので、まだ入れません。PayPal とつないだあとに動きます。'">
-    <label>申し込みに使ったメールアドレス<input type="email" required autocomplete="email"></label>
-    <label>PayPal のプロフィールID <small>I- ではじまる番号です</small><input required placeholder="I-" pattern="I-[A-Z0-9]{6,}" autocapitalize="characters"></label>
+  <p class="lead">月読・玉章へのお申し込みと、申し込んだ方の入り口です。はじめての方は、<a href="#join">下の「申し込む」</a>からどうぞ。申し込んだ方がほかの端末で使うときは、ここから入ります。入るのは端末ごとに最初の1回だけで、そのあとはアプリをひらけば、そのまま読めます。</p>
+  <p class="now" id="now" hidden></p>
+  <form id="f">
+    <label>申し込みに使ったメールアドレス<input name="email" type="email" required autocomplete="email"></label>
+    <label>PayPal のプロフィールID <small>I- ではじまる番号です</small><input name="sid" required placeholder="I-" pattern="[Ii]-[A-Za-z0-9]{6,}" autocapitalize="characters"></label>
     <p class="msg" id="m" role="status"></p>
     <div><button class="btn sun" type="submit">入る</button></div>
   </form>
-  <p class="help">プロフィールIDは、PayPal の「自動支払い」の画面で、HOLOS の行をひらくと見られます。アプリの中で申し込んだ方は、入力しなくても自動で入れます。うまく入れないときは、アプリの「よくある質問」をご覧ください。</p>
+  <p class="help">プロフィールIDは、PayPal の「自動支払い」の画面で、HOLOS の行をひらくと見られます。このページで申し込んだブラウザでは、入力しなくても自動で入れます。うまく入れないときは、アプリの「よくある質問」をご覧ください。</p>
   <p class="help"><a href="room.html">（見本）入ったあとの部屋を見る</a></p>
 </div>
 <figure><img src="../img/paint/t05.jpg" alt="ヤコブ・カッツ《オランダの町の冬の夜》。月明かりの町と、雪の道" loading="lazy"><figcaption>ヤコブ・カッツ《オランダの町の冬の夜》1797年　クリーブランド美術館（CC0）</figcaption></figure>
 </section>
+<section class="join" id="join"><div class="in-w">
+  <p class="en">Join</p>
+  <h2>申し込む</h2>
+  <p class="jl">月読か玉章をお選びください。お支払いは PayPal です。お申し込みいただくと、このブラウザのアプリが、すぐに月読・玉章の見え方になります。</p>
+  <div class="jp">
+    <div class="jc"><div class="kan">月読</div><div class="ro">TSUKUYOMI</div><p class="yen">月額 <b>888</b>円<small>（税込）</small></p><div class="pp" id="pp-tsukuyomi"></div></div>
+    <div class="jc"><div class="kan">玉章</div><div class="ro">TAMAZUSA</div><p class="yen">月額 <b>3,333</b>円<small>（税込）</small></p><div class="pp" id="pp-tamazusa"></div></div>
+  </div>
+  <p class="msg jm" id="jm" role="status"></p>
+  <ul class="jn">
+    <li>毎月、お申し込みの日に、PayPal から自動でお支払いいただきます。</li>
+    <li>ご解約は、PayPal の「自動支払い」から、いつでもお手続きいただけます。ご解約のあとも、お支払い済みの期間はそのままお使いいただけます。</li>
+    <li>はじめての方は、アプリをひらいた日から7日間、月読までお試しいただけます。お試しのあとに申し込んでも、記録はそのまま残ります。</li>
+    <li>お申し込みの前に、<a href="https://holos88.com/prototype/legal-commercial.html">特定商取引法に基づく表示</a>と<a href="https://holos88.com/prototype/terms.html">利用規約</a>をご覧ください。</li>
+  </ul>
+</div></section>
 <section class="band"><div class="in-w">
   <h2>入ると読めるもの</h2>
   <div class="plan"><div><div class="kan">月読</div><div class="ro">TSUKUYOMI</div></div><ul><li>朔のすべてと、POOR HOLOS ALMANAC の深読み</li><li>夜9時のメッセージと、今日のしるし</li><li>前の月までの星図と年輪のふりかえり、からだのカルテ</li><li>新月ごとの「今月の提言」と、あなたの今月の読み</li></ul></div>
@@ -37,4 +53,5 @@
     <p style="margin:0">絵：ヤコブ・カッツ《オランダの町の冬の夜》1797年　クリーブランド美術館（CC0）</p>
   </div>
 </div></footer>
+<script src="members.js" defer></script>
 </body></html>

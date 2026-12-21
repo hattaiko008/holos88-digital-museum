@@ -61,3 +61,23 @@ input{font:500 17px/1.4 var(--h);padding:12px 14px;border:2px solid var(--ink);b
 .keys .k p{margin:0}
 .keys a{color:inherit}
 @media(min-width:900px){.keys{grid-template-columns:repeat(3,minmax(0,1fr));padding:34px 36px}}
+
+/* 申し込む（12/21） */
+.lead a,.now a,.msg a{color:inherit}
+.now{font:700 15px/1.7 var(--g);background:var(--cream);padding:12px 16px;margin:0 0 18px;max-width:30em}
+.now a{margin-left:.6em}
+.join{padding:clamp(56px,8vw,110px) 0;border-top:2px solid var(--ink)}
+.join h2{font:900 clamp(30px,4vw,52px)/1.12 var(--g);margin:6px 0 14px;letter-spacing:-.02em}
+.jl{font:500 16px/1.9 var(--g);max-width:36em;margin:0 0 26px}
+.jp{display:grid;gap:18px}
+@media(min-width:760px){.jp{grid-template-columns:1fr 1fr;gap:28px}}
+.jc{border-top:2px solid var(--ink);padding:20px 0 4px}
+.jc .kan{font:600 15px/1 var(--m);letter-spacing:.32em}
+.jc .ro{font:400 clamp(30px,3vw,40px)/1.05 var(--b);margin-top:6px}
+.jc .yen{font:700 15px/1.4 var(--g);margin:14px 0 16px}
+.jc .yen b{font-size:30px;font-family:var(--h)}
+.jc .pp{min-height:56px;max-width:360px}
+.jm{margin-top:20px;max-width:36em;line-height:1.9}
+.jm .btn{margin-top:12px}
+.jn{margin:22px 0 0;padding:0 0 0 1.1em;max-width:40em;font:500 14.5px/1.9 var(--g);color:var(--grey)}
+.jn a{color:var(--ink)}
