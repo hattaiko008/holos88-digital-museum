@@ -132,5 +132,36 @@
     if (q) { f.code.value = q.replace(/(\d{4})(\d{4})/, '$1 $2'); $('#gfd').hidden = false; $('#gfd').open = true; go(q); $('#gfd').scrollIntoView({ block: 'center' }); }
   }
 
-  showNow(); login(); inviteForm(); giftForm(); buttons();
+  // 5) 会員の方が、大切な方を招待する（PayPal の月読・玉章の方だけ。ご招待した方が申し込んだら、ご自分もご優待価格に切りかえられる）
+  function share() {
+    const sec = $('#share'), sid = g('holos_sid') || '';
+    if (!sec || !/^I-/.test(sid)) return;
+    sec.hidden = false;
+    const m = $('#sm'), box = $('#sbox');
+    const post = (path, body) => fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
+    const show = async () => {
+      m.textContent = '確かめています…';
+      try {
+        const j = await post('/mycode', { sid });
+        if (!j.ok) { m.textContent = j.message || 'いま確かめられません。'; return; }
+        const link = `https://www.holos88.com/app/members/?invite=${j.code}#join`;
+        box.innerHTML = `<p>あなたのご招待のコード：<b class="code">${j.code.slice(0, 4)} ${j.code.slice(4)}</b></p><p class="lk">${link}</p><p><button class="btn small line" type="button" id="cp">リンクをコピーする</button></p><p class="sm">${j.max}名さままでお使いいただけます（いま${j.used}名さま）。</p>` + (j.canRevise ? `<p class="sm">ご招待した方のお申し込みを確かめました。あなたのお支払いも、ご優待価格に切りかえられます。PayPal の画面で、1回承認してください。</p><p><button class="btn sun" type="button" id="rv">ご優待価格に切りかえる</button></p>` : '');
+        box.hidden = false; m.textContent = '';
+        $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(link); m.textContent = 'リンクをコピーしました。'; } catch { m.textContent = 'コピーできませんでした。上のリンクを長押しして、コピーしてください。'; } };
+        const rv = $('#rv');
+        if (rv) rv.onclick = async () => {
+          m.textContent = 'PayPal の画面をひらいています…';
+          try { const k = await post('/revise', { sid, back: location.origin + location.pathname }); if (k.ok) location.href = k.approve; else m.textContent = k.message; }
+          catch { m.textContent = 'いま切りかえられません。少し時間をおいて、もう一度お試しください。'; }
+        };
+      } catch { m.textContent = 'いま確かめられません。少し時間をおいて、もう一度お試しください。'; }
+    };
+    $('#shareBtn').onclick = show;
+    if (new URLSearchParams(location.search).get('revised')) {
+      m.textContent = 'ご優待価格への切りかえを受けつけました。次のお支払いから、ご優待価格になります。';
+      sec.scrollIntoView({ block: 'center' });
+    }
+  }
+
+  showNow(); login(); inviteForm(); giftForm(); share(); buttons();
 })();

@@ -89,3 +89,11 @@ input{font:500 17px/1.4 var(--h);padding:12px 14px;border:2px solid var(--ink);b
 .ivr{display:flex;gap:8px;flex-wrap:wrap}.ivr input{flex:1 1 160px;min-width:0;font-size:18px;letter-spacing:.12em;padding:10px 12px;border:1px solid #9aa0ae}
 .ivr .btn{flex:0 0 auto}
 .is-invite .jc .yen b{color:#c2562a}
+
+/* 大切な方を招待する（12/21） */
+.share{padding:40px 0 10px}
+.sbox{border:1px solid var(--line,#d9d6cc);background:#fff;padding:14px 16px;margin:6px 0 10px}
+.sbox p{margin:0 0 8px}.sbox .code{font-size:22px;letter-spacing:.12em;white-space:nowrap;display:inline-block}
+.sbox .lk{font-size:13px;word-break:break-all;color:#5a6278}.sbox .sm{font-size:13.5px}
+.share{padding:clamp(48px,7vw,90px) 0;border-top:2px solid var(--ink)}
+.share h2{font:900 clamp(28px,3.6vw,46px)/1.12 var(--g);margin:6px 0 14px;letter-spacing:-.02em}
