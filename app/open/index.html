@@ -286,13 +286,21 @@ paint();show(tab);
  let p=null;try{p=JSON.parse(g('holos_pass')||'null')}catch{}
  const now=Date.now()/1000;if(p&&p.exp-now>86400)return;if(!(p&&p.exp>now)&&now-(+g('holos-verify-ng')||0)<86400)return;
  fetch(API+'/verify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid})}).then(r=>r.json()).then(j=>{
-  if(j.ok){st('holos_pass',JSON.stringify({plan:j.plan,exp:j.exp}));if(j.token)document.cookie=`holos_token=${j.token}; domain=.holos88.com; path=/; max-age=${7*86400}; secure; samesite=lax`;if(!PN.member||PN.plan!==j.plan)location.reload()}
+  if(j.ok){st('holos_pass',JSON.stringify({plan:j.plan,exp:j.exp}));if(j.until)st('holos-gift-until',String(j.until));if(j.token)document.cookie=`holos_token=${j.token}; domain=.holos88.com; path=/; max-age=${7*86400}; secure; samesite=lax`;if(!PN.member||PN.plan!==j.plan)location.reload()}
   else if(j.status===403||j.status===404){st('holos-verify-ng',String(Math.floor(now)));try{localStorage.removeItem('holos_pass')}catch{}if(PN.member)location.reload()}
  }).catch(()=>{})})();
 // お試しの7日目に1回だけ、小さく知らせる（12/16 ECHO の文）
 (()=>{const PN=window.HOLOS_PN||{};if(!PN.trial||PN.left!==1)return;let k='holos-trial-note';try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch{return}
  const d=document.createElement('div');d.className='tnote';d.setAttribute('role','status');
  d.innerHTML='<p>7日間のお試しは、今日までです。<br>明日からも、今日の暦と毎日の記録は、ずっと無料で使えます。</p><p>夜のメッセージや星のふりかえりを続けるなら、月読へ。<br>玉章では、新月ごとに、送っていただいた記録の控えを hachico が読んで、あなたへの便りを書きます。</p><div class="r"><button type="button">閉じる</button><a href="https://www.holos88.com/app/members/#join" target="_blank" rel="noopener">プランを見る</a></div>';
+ d.querySelector('button').onclick=()=>d.remove();setTimeout(()=>document.body.appendChild(d),2500)})();
+// プレゼント（月読1か月）の終わる5日前に1回だけ、小さく知らせる（12/22 ECHO「5日前のお知らせ足して」）。続けるときは、同じ番号でご優待価格に
+(()=>{const g=k=>{try{return localStorage.getItem(k)}catch{return null}},sid=g('holos_sid')||'',until=+g('holos-gift-until')||0;
+ if(!/^G-\d{8}$/.test(sid)||!until)return;const left=Math.ceil((until*1000-Date.now())/864e5);if(left<1||left>5)return;
+ const k='holos-gift-note-'+sid;if(g(k))return;try{localStorage.setItem(k,'1')}catch{return}
+ const u=new Date(until*1000),md=`${u.getMonth()+1}月${u.getDate()}日`;
+ const d=document.createElement('div');d.className='tnote';d.setAttribute('role','status');
+ d.innerHTML=`<p>月読のプレゼントは、${md}までです。<br>そのあとも、今日の暦と毎日の記録は、ずっと無料でお使いいただけます。</p><p>続けて月読をお使いになるときは、このプレゼントの番号で、ご優待価格（月額666円・税込）でお申し込みいただけます。</p><div class="r"><button type="button">閉じる</button><a href="https://www.holos88.com/app/members/?invite=${sid.slice(2)}#join" target="_top">ご優待価格で続ける</a></div>`;
  d.querySelector('button').onclick=()=>d.remove();setTimeout(()=>document.body.appendChild(d),2500)})();
 </script>
 </body>

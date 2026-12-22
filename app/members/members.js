@@ -16,6 +16,7 @@
   function save(j, sid) {
     st('holos_sid', sid);
     st('holos_pass', JSON.stringify({ plan: j.plan, exp: j.exp }));
+    if (j.until) st('holos-gift-until', String(j.until)); // プレゼントの終わる日（アプリの5日前のお知らせに使う）
     if (j.token) document.cookie = `holos_token=${j.token}; domain=.holos88.com; path=/; max-age=${7 * 86400}; secure; samesite=lax`;
   }
   async function verify(body) {
