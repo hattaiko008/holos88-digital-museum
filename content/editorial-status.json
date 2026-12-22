@@ -2423,6 +2423,22 @@
       },
       "note": "公開OK（ECHO 2026-12-22「これで公開準備してください。アプリの前に」）。No.2 冬至の深読み。今号は見本として、だれでも読める。",
       "updated": "2026-12-22T09:00:00+09:00"
+    },
+    {
+      "file": "pages/whole-earth-now-14.html",
+      "title": "別冊 WHOLE EARTH, NOW? 14　次に見るものを、誰が並べているのか　アルゴリズムという編集者 — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開の準備（12/23 分、ECHO 2026-12-23「校正OK！GO」）。",
+      "updated": "2026-12-23T01:00:00+09:00"
     }
   ]
 }
