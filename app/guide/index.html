@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>HOLOS の暦　はじめての使い方</title>
+<style>
+:root{--ink:#151817;--soft:#5b5f5d;--line:rgba(21,24,23,.2);--paper:#fbfaf6;--mark:#72293e;
+ --fire:#b4532a;--air:#4f73a3;--earth:#a27a2a;--water:#2d7470;
+ --serif:Didot,"Bodoni 72","Bodoni Moda","Times New Roman",serif;--jp:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.95 var(--jp)}
+.w{max-width:720px;margin:0 auto;padding:40px 22px 80px}
+.mark{font:400 20px/1 var(--serif);letter-spacing:.2em}
+.mark small{display:block;font:italic 12px/1.8 var(--serif);letter-spacing:.14em;color:var(--soft)}
+h1{font:400 34px/1.45 var(--jp);margin:28px 0 8px}
+.lead{font-size:18px;margin:0 0 10px}
+.bar{display:flex;height:4px;margin:26px 0 8px}.bar i{flex:1}
+.step{border-top:1px solid var(--ink);padding:22px 0 8px;margin-top:30px}
+.no{font:400 15px var(--serif);letter-spacing:.12em;color:var(--mark)}
+h2{font:400 25px/1.5 var(--jp);margin:2px 0 12px}
+p{margin:0 0 14px}
+.big{font-size:21px;line-height:1.8}
+.addr{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font:400 22px/1.4 var(--serif);letter-spacing:.04em;background:var(--ink);color:#fbfaf6;border-radius:999px;padding:12px 26px;margin:4px 0 8px;word-break:break-all;text-decoration:none}.addr span{font:400 15px var(--jp);letter-spacing:.06em}.addr:hover{background:var(--mark)}
+.two{display:grid;gap:22px;align-items:start}
+@media(min-width:640px){.two{grid-template-columns:1fr 250px}.two.r{grid-template-columns:250px 1fr}.two.r figure{order:-1}}
+figure{margin:0}
+figure img{width:100%;max-width:300px;height:auto;aspect-ratio:390/844;object-fit:cover;display:block;margin:0 auto;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(20,25,22,.12)}
+figcaption{font-size:13px;color:var(--soft);text-align:center;margin-top:8px}
+ol.how{padding-left:1.4em;margin:0 0 14px}ol.how li{margin-bottom:6px}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0 16px}
+.box b{display:block;font-weight:400;font-size:19px;margin-bottom:4px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 14px}
+.chips span{color:#fff;text-align:center;border-radius:10px;padding:8px 2px;font-size:15px;line-height:1.4}
+.chips span b{display:block;font-weight:400;font-size:22px}
+.warn{border-left:3px solid var(--mark);padding:4px 0 4px 14px;margin:14px 0}
+.note{font-size:14.5px;color:var(--soft)}
+.end{border-top:1px solid var(--ink);margin-top:40px;padding-top:18px;font-size:15.5px}
+.end a{color:inherit}
+
+/* 見分けやすく（12/21 ECHO） */
+.step{--c:var(--mark);border-top:3px solid var(--c)}
+.step:nth-of-type(4n+1){--c:var(--fire)}.step:nth-of-type(4n+2){--c:var(--air)}.step:nth-of-type(4n+3){--c:var(--earth)}.step:nth-of-type(4n){--c:var(--water)}
+.step .no{display:inline-block;background:var(--c);color:#fff;font:400 14px/1 var(--serif);letter-spacing:.14em;padding:7px 14px 6px;border-radius:999px;margin-bottom:8px}
+.step h2{border-left:5px solid var(--c);padding-left:12px}
+.step p b{font-weight:400;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--c) 26%,transparent) 0);padding:0 2px}
+.box{background:color-mix(in srgb,var(--c) 7%,#fff);border:0;border-left:4px solid var(--c);border-radius:4px}
+.warn{background:#f4e9ea;border-left-width:4px;padding:12px 16px}
+.big{border-bottom:1px dashed var(--c);padding-bottom:12px}
+ul.btns{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:10px}
+ul.btns li{display:grid;grid-template-columns:7.2em 1fr;gap:12px;align-items:start;background:#fff;border-radius:10px;padding:12px 14px;border:1px solid var(--line)}
+ul.btns li b{display:block;background:var(--k);color:#fff;font-weight:400;text-align:center;border-radius:999px;padding:4px 6px;line-height:1.5;font-size:16px}
+ul.btns li span{line-height:1.75}
+@media(max-width:400px){ul.btns li{grid-template-columns:1fr;gap:6px}ul.btns li b{justify-self:start;padding:4px 16px}}
+.lab{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:2px 14px;font-size:16px;margin-right:8px}
+@media print{body{background:#fff;font-size:15px}.w{padding:0}.step{break-inside:avoid}figure img{max-width:200px;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="mark">HOLOS<small>a life in stars</small></div>
+<h1>HOLOS の暦<br>はじめての使い方</h1>
+<p class="lead">スマホがあれば使えます。<br>いまはまだβ版（試しの版）のため、App Store や Google Play から入れるアプリではなく、ページをひらいて使う形です。会員の登録もいりません。</p>
+<p class="note">使っていただきながら、画面や中身を少しずつ整えていきます。</p>
+<div class="bar" aria-hidden="true"><i style="background:var(--fire)"></i><i style="background:var(--earth)"></i><i style="background:var(--air)"></i><i style="background:var(--water)"></i></div>
+
+<section class="step">
+<div class="no">STEP 1</div>
+<h2>ページをひらく</h2>
+<p>スマホのインターネット（iPhone なら Safari、Android なら Chrome）で、このアドレスをひらきます。</p>
+<a class="addr" href="https://www.holos88.com/app/open/" target="_blank" rel="noopener">holos88.com/app/open/<span>ひらく　→</span></a>
+<p class="warn"><b style="font-weight:400">1か月のプレゼントのリンクを受け取った方へ</b><br>はじめの1回は、上のアドレスではなく、届いたリンクをひらいてください。「アプリをひらく」を押すと、月読が1か月使えるようになります。LINEやInstagramの中でひらいたときは、SafariかChromeでひらき直してください。</p>
+<p class="note">2026年12月22日、冬至の朝にひらきました。</p>
+</section>
+
+<section class="step">
+<div class="no">STEP 2</div>
+<h2>ホーム画面に置く</h2>
+<p>一度置いておくと、次からはアプリのように、アイコンを押すだけでひらけます。</p>
+<div class="box"><b>iPhone の場合</b>
+<ol class="how"><li>Safari でページをひらく</li><li>画面の下にある、四角から上向きの矢印のボタンを押す（見つからないときは、右下の「…」を押すと出てきます）</li><li>「ホーム画面に追加」を押して、右上の「追加」を押す</li></ol></div>
+<div class="box"><b>Android の場合</b>
+<ol class="how"><li>Chrome でページをひらく</li><li>右上の「︙」（点が3つ縦に並んだボタン）を押す</li><li>「ホーム画面に追加」を押して、「追加」を押す</li></ol></div>
+<p class="note">機種によって、言葉が少しちがうことがあります。</p>
+<p class="warn">iPhone では、Safari で書いた記録やプレゼントの月読が、ホーム画面のアイコンからひらくと出ないことがあります。プレゼントの方は、Safari のブックマークに入れて使うのがおすすめです。</p>
+</section>
+
+<section class="step">
+<div class="no">STEP 3</div>
+<h2>はじめに一度だけ、生まれた日を入れる</h2>
+<p class="big">ぜひ入れてください。このアプリのことばは、生まれた日があってはじめて、あなたのためのものになります。</p>
+<ol class="how"><li>右上の「三」の形のボタン（三本線）を押す</li><li>「生まれた日の空」を押す</li><li>生まれた日を入れて、「星図に重ねる」を押す</li></ol>
+<p>入れると、「ことば」の今日の気持ちや今日の用事の数、星まわりの図の内側（生まれた日の星）が、あなたの生まれた日から出るようになります。「ふりかえる」の星図のうしろにも、生まれた日の空の4つのエレメントがうっすら広がります。</p>
+<p>生まれた時刻と、生まれた場所（都道府県）もわかれば入れてください。時刻があると、生まれたときに東の地平線にあった位置（ASC）まで出せます。わからなければ、日にちだけで大丈夫です。</p>
+<p class="note">生まれた日も、記録と同じく、あなたのスマホの中だけにしまわれます。HOLOS には送られません。</p>
+</section>
+
+<section class="step">
+<div class="no">STEP 4</div>
+<h2>毎日することは、1つだけ</h2>
+<div class="two">
+<div>
+<p class="big">いまの気持ちに近い色を1つ押して、「記録する」を押す。<br>これで、今日の記録はおしまいです。</p>
+<div class="chips" aria-hidden="true"><span style="background:var(--fire)"><b>火</b>外へ向かう</span><span style="background:var(--air)"><b>風</b>動きたい</span><span style="background:var(--earth)"><b>地</b>落ち着きたい</span><span style="background:var(--water)"><b>水</b>浸りたい</span></div>
+<p>どれが良い、悪いはありません。迷ったら、なんとなく近いもので大丈夫です。</p>
+<p>眠り、体調、食べたもの、だれと過ごしたか、ひとことのメモは、書ける日だけで大丈夫です。「からだ」の欄には、睡眠時間と、身長・体重も数字で書けます。</p>
+</div>
+<figure><img src="img/write.png" alt="記すの画面。今日のあなたは？の下に、火・風・地・水の4つの色のボタン" width="390" height="844"><figcaption>「記す」の画面</figcaption></figure>
+</div>
+</section>
+
+<section class="step">
+<div class="no">STEP 5</div>
+<h2>下の5つのボタンで、画面をかえる</h2>
+<div class="two r">
+<figure><img src="img/today.png" alt="今日の画面。今日の日付と季節の絵、二十四節気の名前" width="390" height="844"><figcaption>「今日」の画面</figcaption></figure>
+<div>
+<p>画面のいちばん下に、ボタンが5つ並んでいます。</p>
+<ul class="btns">
+<li style="--k:var(--mark)"><b>今日</b><span>ひらくと、まずこの画面が出ます。今日の暦と季節の絵、予定。</span></li>
+<li style="--k:var(--fire)"><b>記す（しるす）</b><span>毎日の記録を書くところ。</span></li>
+<li style="--k:var(--air)"><b>ことば</b><span>記録したあとに見るところ。今日のカード、易、星のことば。夜9時ごろには、一日のおわりのメッセージが出ます。</span></li>
+<li style="--k:var(--earth)"><b>ふりかえる</b><span>これまでの記録を、月の暦・年輪・星図・カルテなどで見られます。</span></li>
+<li style="--k:var(--water)"><b>読み物</b><span>WATCH THE NOW や ALMANAC、暦と星の読み方の解説。</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="step">
+<div class="no">STEP 6</div>
+<h2>夜と、ときどき</h2>
+<div class="two">
+<div>
+<p class="note">この STEP の、今日の星まわり・夜のメッセージ・からだを巡る1分・新月のゴール・年輪・カルテは、月読の中身です。はじめての7日間は、お試しで使えます。</p>
+<p>夜は「ことば」をひらいてみてください。今日の気持ちと星まわりから、一日のおわりのメッセージが出ます。その下の「眠る前に、からだを巡る1分」は、息に合わせて頭から足の裏、地面、空へと意識を巡らせる、短い練習です。</p>
+<p>新月の日から3日のあいだは、「ことば」に「新月のゴール」の欄が出ます。いまの自分の延長では届かないところに、ゴールを1つ置いてみてください。書いたゴールは「ふりかえる」に並び、次の新月にまた書き直せます。</p>
+<p>何日か続けたら、「ふりかえる」をひらいてみてください。どの気持ちが多かったか、眠りや体調の波がどうだったかが、色と形で見えてきます。</p>
+<p>「ふりかえる」の「カルテ」は、病院で「いつごろから」を聞かれたときに、そのまま見せられる表です。その下に、体重と睡眠時間のグラフも出ます。</p>
+<p class="note">記録がまだないうちは、「見本の記録（架空）」で見え方を見られます。1日でも記録すると、自分の記録に切りかわります。</p>
+</div>
+<figure><img src="img/read.png" alt="ことばの画面。今日のあなたの言葉と、今日の星まわりの図" width="390" height="844"><figcaption>「ことば」の画面</figcaption></figure>
+</div>
+</section>
+
+
+<section class="step">
+<div class="no">予定</div>
+<h2>Googleカレンダーとのやりとり</h2>
+<p><span class="lab">1つずつ入れる</span>「今日」の予定の横にある「Googleへ」を押すと、Googleカレンダーの登録の画面がひらくので、「保存」を押せば入ります。スマホだけでできます。</p>
+<p><span class="lab">まとめて取りこむ</span>Googleカレンダーの予定をまとめて書き出すのは、パソコンでしかできません。</p>
+<ol class="how"><li>パソコンでGoogleカレンダーをひらき、右上の歯車→「設定」を押す</li><li>左の「インポート/エクスポート」→「エクスポート」を押す（zipのファイルが届きます）</li><li>パソコンでこのアプリをひらき、「今日」の予定の「Googleカレンダーから取りこむ」で、そのzipを選ぶ</li></ol>
+<p class="note">前の月から1年先までの予定と、毎週・毎月のくりかえしの予定が入ります。パソコンで取りこんだ予定をスマホに移すときは、下の「控え」を使ってください。</p>
+</section>
+
+<section class="step">
+<div class="no">ひとつだけ、大事なこと</div>
+<h2>記録は、あなたのスマホの中だけにあります</h2>
+<p>書いた記録は、HOLOS には送られません。そのかわり、機種変更をしたり、ページのデータを消したりすると、記録も消えてしまいます。</p>
+<p class="warn">機種変更をする前には、右上の三本線から「控え」をひらき、「控えを書き出す」を押してください。控えのファイルがあれば、新しいスマホで「控えから戻す」を押して、記録を戻せます。控えには、毎日の記録、予定、新月のゴール、生まれた日がまとめて入ります。</p>
+<p>記録は、ひらいた機械と閲覧ソフト（Safari や Chrome）ごとに別々です。スマホとパソコンで同じ記録を自動で使うことは、いまはできません。いつもひらくのは、1つの機械にしておくのがおすすめです。</p>
+</section>
+
+<section class="step">
+<div class="no">プランのこと</div>
+<h2>はじめての7日間は、月読までお試しできます</h2>
+<p>今日の暦と毎日の記録は、ずっと無料です（朔）。はじめてひらいた日から7日間は、夜のメッセージや今日のしるし、年輪、からだのカルテなど、月読の中身もお試しで使えます。8日目からは、月読にご加入の方がお使いいただけます。お試しが終わっても、書いた記録は消えません。</p>
+<p>1か月のプレゼントを受け取った方は、リンクをひらいた日から1か月、月読を無料で使えます。お支払いの手続きはいりません。1か月たつと自動で朔に戻り、記録はそのまま残ります。</p>
+<p>玉章の、hachico からの便りは、玉章の方にだけ届きます。プランのご案内は <a href="https://www.holos88.com/app/members/" target="_blank" rel="noopener">holos88.com/app/members/</a> にあります。</p>
+</section>
+
+<div class="end">
+<p>わからないことがあれば、HOLOS までお問い合わせください。<br><a href="mailto:contact@holos88.com">contact@holos88.com</a></p>
+<p>アプリの紹介　<a href="https://www.holos88.com/app/" target="_blank" rel="noopener">holos88.com/app/</a><br>HOLOS 本館　<a href="https://www.holos88.com/" target="_blank" rel="noopener">holos88.com</a></p>
+</div>
+</div>
+</body>
+</html>
