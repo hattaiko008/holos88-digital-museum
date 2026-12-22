@@ -46,7 +46,7 @@ h2.q::after{content:"";display:block;width:28px;height:2px;background:var(--hl);
 <body>
 <div class="app">
  <h1 class="q">4つのあいだの、いまの場所</h1>
- <p class="sub">毎日の気持ちが、4つのどのあたりにあったか。1日に朝・昼・夜と置いた日は、その日の最後の点で数えます。● は体調がふつうかよい日、○ はすぐれない日。</p>
+ <p class="sub">毎日の気持ちが、4つのどのあたりにあったか。1日に朝・昼・夜と置いた日は、その日の最後の点で数えます。● は体調がふつうかよい日、○ はすぐれない日。四すみの喜・怒・哀・楽は、なんとなくの目じるしです。</p>
  <div class="box"><span class="lb t">火　外へ向かう</span><span class="lb b">水　浸りたい</span><span class="lb l">地　落ち着きたい</span><span class="lb r">風　動きたい</span><svg id="sq" viewBox="0 0 400 400" role="img" aria-label="4つのあいだの、いまの場所"></svg></div>
  <div class="opts" id="way"><span>見せ方</span><button type="button" data-way="dot" aria-pressed="true">印</button><button type="button" data-way="cell" aria-pressed="false">枠を塗る</button><button type="button" data-way="move" aria-pressed="false">1日の動き</button></div>
  <div class="opts" id="sea"><span>季節</span><button type="button" data-sea="all" aria-pressed="true">ぜんぶ</button><button type="button" data-sea="冬" aria-pressed="false">冬</button><button type="button" data-sea="春" aria-pressed="false">春</button><button type="button" data-sea="夏" aria-pressed="false">夏</button><button type="button" data-sea="秋" aria-pressed="false">秋</button></div>
@@ -75,7 +75,9 @@ else{let L=null,X={};try{L=JSON.parse(localStorage.getItem('holos-life-01'));X=J
 let way='dot',sea='all',who=false;
 const col=p=>{const d={'--fire':p.y,'--water':-p.y,'--air':p.x,'--earth':-p.x};return css(Object.keys(d).sort((a,b)=>d[b]-d[a])[0])};
 const side=p=>Math.abs(p.y)>=Math.abs(p.x)?(p.y>0?'火':'水'):(p.x>0?'風':'地');
-function draw(){const N=10,S=40,list=pts.filter(p=>sea==='all'||p.se===sea);let s='';
+const KIDO=(()=>{const L=[['喜',400,0,'#dc9a26','ki'],['怒',0,0,'#c03f2c','do'],['哀',0,400,'#4a6fae','ai'],['楽',400,400,'#5a9c62','ra']];
+  return '<defs>'+L.map(k=>`<radialGradient id="kd-${k[4]}" gradientUnits="userSpaceOnUse" cx="${k[1]}" cy="${k[2]}" r="225"><stop offset="0" stop-color="${k[3]}" stop-opacity=".5"/><stop offset=".55" stop-color="${k[3]}" stop-opacity=".2"/><stop offset="1" stop-color="${k[3]}" stop-opacity="0"/></radialGradient>`).join('')+'</defs>'+L.map(k=>`<rect x="${k[1]/2}" y="${k[2]/2}" width="200" height="200" fill="url(#kd-${k[4]})"/>`).join('')+L.map(k=>`<text x="${k[1]?360:40}" y="${k[2]?369:49}" text-anchor="middle" font-size="26" fill="currentColor" opacity=".72" font-family="serif">${k[0]}</text>`).join('')})();
+function draw(){const N=10,S=40,list=pts.filter(p=>sea==='all'||p.se===sea);let s=KIDO;
  if(way==='cell'){const m={};list.forEach(p=>{const i=Math.min(N-1,Math.floor((p.x+1)/2*N)),j=Math.min(N-1,Math.floor((1-p.y)/2*N)),k=i+','+j;(m[k]=m[k]||[]).push(p)});
   const mx=Math.max(1,...Object.values(m).map(a=>a.length));for(const[k,a]of Object.entries(m)){const[i,j]=k.split(',').map(Number);s+=`<rect x="${i*S}" y="${j*S}" width="${S}" height="${S}" fill="${col(a[0])}" opacity="${(.18+.67*a.length/mx).toFixed(2)}"/>`}}
  for(let i=1;i<N;i++){const v=i*S,c=i===N/2;s+=`<line x1="${v}" y1="0" x2="${v}" y2="400" stroke="currentColor" stroke-opacity="${c?.45:.12}"/><line x1="0" y1="${v}" x2="400" y2="${v}" stroke="currentColor" stroke-opacity="${c?.45:.12}"/>`}
