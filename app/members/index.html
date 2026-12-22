@@ -4,6 +4,7 @@
 <link rel="icon" href="/app/icon/favicon.svg" type="image/svg+xml"><link rel="icon" href="/app/icon/favicon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="/app/icon/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/app/icon/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="HOLOS の暦">
 <title>会員の方の入口 — HOLOS の暦のアプリ</title><style>.jc .lt-s{margin:2px 0 10px;font-size:13px}.jc .lt-s a{color:inherit;text-underline-offset:3px}
 .plan a.smp{display:inline-block;margin:8px 14px 0 0;font-size:.92em;color:inherit;text-decoration:underline;text-underline-offset:3px}</style>
+<style>.once{margin:22px 0 0;padding:14px 18px;border-left:3px solid var(--sun,#e8692a);background:rgba(232,105,42,.09);font-size:16px;line-height:1.85;max-width:560px}.once b{font-weight:700}.once+form{margin-top:18px}</style>
 </head><body>
 <nav class="top"><div class="in-w">
   <a class="mark" href="../index.html">HOLOS<i>calendar app</i></a>
@@ -15,6 +16,7 @@
   <h1 class="pt" style="font-size:clamp(32px,4.6vw,64px)"><span class="nb"><ruby>月読<rt>TSUKUYOMI</rt></ruby>・<ruby>玉章<rt>TAMAZUSA</rt></ruby></span><br><span class="nb">プランへの入り口</span></h1><style>.pt ruby{ruby-position:over}.pt{margin-top:14px}.pt rt{font:500 italic clamp(9.5px,.95vw,13px)/1 var(--b,serif);letter-spacing:.04em;color:var(--sun,#e8692a);padding-bottom:6px}</style>
   <p class="lead">月読・玉章へのお申し込みと、申し込んだ方の入り口です。はじめての方は、<a href="#join">下の「申し込む」</a>からどうぞ。申し込んだ方がほかの端末で使うときは、ここから入ります。入るのは端末ごとに最初の1回だけで、そのあとはアプリをひらけば、そのまま読めます。</p>
   <p class="now" id="now" hidden></p>
+  <p class="once"><b><span style="display:inline-block">申し込んだスマホの方は、</span><span style="display:inline-block">入力はいりません。</span></b><br>別の端末で使うときだけ、最初に1回、両方を入れてください。</p>
   <form id="f">
     <label>申し込みに使ったメールアドレス<input name="email" type="email" required autocomplete="email"></label>
     <label>PayPal のプロフィールID <small>I- ではじまる番号です</small><input name="sid" required placeholder="I-" pattern="[Ii]-[A-Za-z0-9]{6,}" autocapitalize="characters"></label>
@@ -62,7 +64,7 @@
   <h2>入ると読めるもの</h2>
   <div class="plan"><div><div class="kan">月読</div><div class="ro">TSUKUYOMI</div></div><ul><li>朔のすべてと、POOR HOLOS ALMANAC の深読み</li><li>夜9時のメッセージと、今日のしるし</li><li>前の月までの星図と年輪のふりかえり、からだのカルテ</li><li>新月ごとの「今月の提言」と、あなたの今月の読み</li></ul></div>
   <div class="plan"><div><div class="kan">玉章</div><div class="ro">TAMAZUSA</div></div><ul><li>月読のすべてと、WATCH THE NOW の有料版</li><li>毎月、8つの柱の便り。印刷して手元に残せる PDF でお届けします<br><a class="smp" href="../open/letter/tamazusa-sample-01.html" target="_blank" rel="noopener">便りの見本を見る</a><a class="smp" href="../open/letter/tamazusa-sample-01.pdf" target="_blank" rel="noopener">PDF</a></li><li>月に1度、メンバーの集まり（オンライン・準備中）</li></ul></div>
-  <div class="keys" id="guide"><div class="k"><b>月読・玉章の使いはじめ方</b><p>① PayPal で、月読か玉章に申し込みます。<br>② 申し込みに使ったメールアドレスで、アプリに入ります（最初の1回だけ）。<br>③ 月読・玉章の読みものが、アプリの中で読めるようになります。<a href="room.html">会員だけの部屋</a>にも入れます。<br>これまでの記録も、そのまま使えます。</p></div><div class="k"><b>アプリの中の見え方</b><p>1つのアプリのまま、プランによって使えるところが変わります。朔の方には、月読からの欄が薄い見本と「月読プランから」の札で見えます。<br>会員かどうかは、7日に1回、PayPal の申し込みの状態を自動で確かめます。<br>止めたときも、支払いが済んだ期間はそのまま使えます。そのあとは朔の見え方に戻り、記録は残ります。<br>月読・玉章の読みものには、あなたの星まわりや記録にもとづく、ごく個人的な内容が含まれます。大切な内容と個人情報を守るため、申し込みのメールアドレスと番号は、ご本人だけでお使いください。</p></div><div class="k"><b>玉章の便りについて</b><p>玉章の便りは、hachico が、送っていただいた記録の控えに目を通して書きます。控えは、アプリの「便りのために送る」ボタンから、内容を確かめて同意していただいたときだけ届きます。控えと一緒に、便りで触れてほしいことを選んだり、短く書いたりもできます。<br>いただいた内容は守秘義務を守り、便りを書くこと以外には使わず、第三者に渡すことはありません。便りをお届けしてから3日間は、お問い合わせのために保存し、そのあと削除します。HOLOS の側には残りません。便りについてのお問い合わせは、届いてから3日以内にお願いします。<br><a href="../open/letter/tamazusa-sample-01.html" target="_blank" rel="noopener">便りの見本（架空の方にあてたもの）を見る</a></p></div></div>
+  <div class="keys" id="guide"><div class="k"><b>月読・玉章の使いはじめ方</b><p>① PayPal で、月読か玉章に申し込みます。<br>② 申し込んだ端末では、そのまま入れます。ほかの端末では、メールアドレスとプロフィールIDを、最初の1回だけ入れます。<br>③ 月読・玉章の読みものが、アプリの中で読めるようになります。<a href="room.html">会員だけの部屋</a>にも入れます。<br>これまでの記録も、そのまま使えます。</p></div><div class="k"><b>アプリの中の見え方</b><p>1つのアプリのまま、プランによって使えるところが変わります。朔の方には、月読からの欄が薄い見本と「月読プランから」の札で見えます。<br>会員かどうかは、7日に1回、PayPal の申し込みの状態を自動で確かめます。<br>止めたときも、支払いが済んだ期間はそのまま使えます。そのあとは朔の見え方に戻り、記録は残ります。<br>月読・玉章の読みものには、あなたの星まわりや記録にもとづく、ごく個人的な内容が含まれます。大切な内容と個人情報を守るため、申し込みのメールアドレスと番号は、ご本人だけでお使いください。</p></div><div class="k"><b>玉章の便りについて</b><p>玉章の便りは、hachico が、送っていただいた記録の控えに目を通して書きます。控えは、アプリの「便りのために送る」ボタンから、内容を確かめて同意していただいたときだけ届きます。控えと一緒に、便りで触れてほしいことを選んだり、短く書いたりもできます。<br>いただいた内容は守秘義務を守り、便りを書くこと以外には使わず、第三者に渡すことはありません。便りをお届けしてから3日間は、お問い合わせのために保存し、そのあと削除します。HOLOS の側には残りません。便りについてのお問い合わせは、届いてから3日以内にお願いします。<br><a href="../open/letter/tamazusa-sample-01.html" target="_blank" rel="noopener">便りの見本（架空の方にあてたもの）を見る</a></p></div></div>
   <p style="margin:26px 0 0"><a class="btn" href="../index.html#plans">まだの方は、プランを見る</a></p>
 </div></section>
 <footer class="end"><div class="in-w">
