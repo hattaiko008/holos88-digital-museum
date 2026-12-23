@@ -8,7 +8,16 @@ if(window.top===window&&Date.now()<Date.UTC(2026,11,21,20,50)&&!HK())location.re
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>HOLOS 暮らしの暦</title>
-<script>/* 見本（タブ5つ）：?part= で画面の一部だけを見せる */(function(){var p=new URLSearchParams(location.search).get('part');if(p)document.documentElement.dataset.part=p})();</script>
+<script>/* 見本（タブ5つ）：?part= で画面の一部だけを見せる */(function(){var p=new URLSearchParams(location.search).get('part');if(p)document.documentElement.dataset.part=p})();
+/* 朔（お試しのあと）：くわしい記録と、暦の意味は月読から（12/23 ECHO GO）。欄を隠すだけで、前に書いた中身は消さない。見本の表示は閉じない */
+(function(){try{var q=JSON.parse(localStorage.getItem('holos-plan-now')||'null');if(q&&q.plan==='saku'&&!new URLSearchParams(location.search).get('demo'))document.documentElement.dataset.saku='1'}catch(e){}})();</script>
+<style>
+html[data-saku] :is(#form .p-more,.p-deep,.p-nu,.p-dayn,.numin,.numrow,.numnote){display:none!important}
+html[data-saku] .alm .facts>div:not(:first-child) :is(em,details,.m3 i,.mdeep,.tz){display:none!important}
+.p-tsu{display:none}
+html[data-saku] .p-tsu{display:block;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0;font-size:14px;line-height:1.85}
+.p-tsu b{display:block;font-weight:600;font-size:15px}.p-tsu p{margin:4px 0 8px}.p-tsu a{color:inherit;text-underline-offset:4px}
+</style>
 <style>
 html[data-part] header,html[data-part] nav.tabs,html[data-part] .demo,html[data-part] #swbar,html[data-part] footer{display:none!important}
 html[data-part] .app{padding-top:6px;padding-bottom:48px}
@@ -477,7 +486,7 @@ body.black .sky i.meteor{background:linear-gradient(90deg,rgba(255,246,220,0),rg
           </div>
           <p class="kari">書けるところだけで大丈夫です。</p>
         </div>
-        <div class="step" style="--sc:var(--earth)">
+        <div class="step p-deep" style="--sc:var(--earth)">
           <h2>仕事 <span class="tag">Work, if you like</span></h2>
           <div class="opts" id="work"></div>
         </div>
@@ -485,10 +494,11 @@ body.black .sky i.meteor{background:linear-gradient(90deg,rgba(255,246,220,0),rg
           <label for="note" style="font-size:14px;color:var(--soft)">ひとこと（書かなくても大丈夫）</label>
           <textarea id="note" rows="2" maxlength="120" placeholder="例：夕方、少し頭が重かった。"></textarea>
         </div>
-        <div class="step">
+        <div class="step p-deep">
           <label for="memo" style="font-size:14px;color:var(--soft)">自分メモ（2〜3行。自分だけが読む）</label>
           <textarea id="memo" rows="3" maxlength="300" placeholder="例：午後、駅まで歩いた。肩のこりが続いている。来週の検診の予約をした。"></textarea>
         </div>
+        <div class="p-tsu"><b>☾ くわしい記録は、月読で</b><p>気分のいまの場所、だれと過ごしたか、からだのくわしいメモ、食べたものの種類と栄養、体重と睡眠時間、仕事、自分メモ。前に書いた分は、そのまま残っています。</p><a href="https://www.holos88.com/app/members/" target="_top">月読のご案内へ</a></div>
         <button class="place" id="place" type="button" disabled>今日を記録する</button>
         <p class="hint" style="margin:10px 0 0;font-size:12.5px;color:var(--soft);text-align:center">記録したあとも、<span style="display:inline-block">何度でも書き足したり</span><span style="display:inline-block">直したりできます。</span></p>
       </div>
@@ -993,6 +1003,7 @@ function almanac(now){
    <div><small>Number　今日の数</small><p>${u}</p><em>${UD_MEAN[u]}</em><details class="why"><summary>What's this?</summary><p>数秘の数え方で、今日の日付の数字を全部足して一桁にした数です（${[...digs].join('+')}＝${usteps.join('→')}）。だれにとっても同じ「今日の数」です。</p></details></div>
    <div class="p-maya"><span class="mx"><small>Tzolkin　マヤ暦（13の月の暦）</small><p>KIN ${kin}</p><dl class="m3"><dt>太陽の紋章</dt><dd>${seal}<i>${SEAL_MEAN[(kin-1)%20]}</i></dd><dt>ウェイブスペル</dt><dd>${wsSeal}<i>13日のうち${tone}日目。テーマは${SEAL_MEAN[(wsKin-1)%20]}</i></dd><dt>銀河の音</dt><dd>音${tone}<i>${TONE_MEAN[tone]}</i></dd></dl><em>「${wsSeal}」の13日（${SEAL_MEAN[(wsKin-1)%20]}）の${tone}日目。${SEAL_MEAN[(kin-1)%20].split('・')[0]}ことに、${TONE_MEAN[tone].split('・')[0]}気持ちで向かう日とされます。</em><span class="mdeep">ガイド・反対・類似・神秘のKINは、月読の深読みで読めます。</span></span>${tzSvg}<details class="why"><summary>What's this?</summary><p>マヤの暦をもとにした「13の月の暦」（ドリームスペル）の数え方。ツォルキンは260日のめぐりで、毎日に番号（KIN）がつきます。KINは、20の太陽の紋章と13の銀河の音の組み合わせです。音1から音13までの13日のまとまりをウェイブスペルと呼び、はじまりの日の紋章がその13日のテーマになります。右の表はツォルキンの260日で、黒いマスが今日、薄い色のマスが今のウェイブスペルです。古代マヤの元の数え方とは日付がずれます。</p></details></div>
   </div>
+  <div class="p-tsu"><b>☾ それぞれの暦の意味は、月読で</b><p>太陽の星座、干支、今日の数、マヤ暦が、今日をどんな日と読むか。</p><a href="https://www.holos88.com/app/members/" target="_top">月読のご案内へ</a></div>
   <p class="one" style="--el:var(--${({火:'fire',地:'earth',風:'air',水:'water'})[mel]||'water'})"><small>今日のひとこと</small>${TMR[mel]}</p>
   <p class="src">だれにとっても同じ、今日の暦。太陽と月の位置はこのスマホの時計から計算しています（おおよその時刻）。七十二候は略本暦、13の月の暦はドリームスペルの数え方です。</p>`}
 let pm=null,pday=null;
@@ -1068,7 +1079,7 @@ const PNOW=(()=>{try{return JSON.parse(localStorage.getItem('holos-plan-now')||'
 const LOCKED=()=>demo==='mine'&&PNOW.plan==='saku';
 const TRIALON=()=>PNOW.trial&&!LOCKED();
 const tsub=()=>TRIALON()?`<div class="tsub"><span>☾ 月読</span><em>ここから下は、月読の中身です。いまはお試し中（あと${PNOW.left}日）</em></div>`:'';
-const lockCard=w=>`<div class="lockc"><b>${w}は、月読の中身です</b><p>はじめての7日間のお試しは、終わりました。これまでの記録は、そのまま残っています。今日の暦と毎日の記録（朔）は、これからも無料でお使いいただけます。</p><p>月読（月額888円・税込）にご加入いただくと、続きからお使いいただけます。</p><a href="https://www.holos88.com/app/members/" target="_top">月読のご案内へ</a></div>`;
+const lockCard=w=>`<div class="lockc"><b>${w}は、月読の中身です</b><p>はじめての7日間のお試しは、終わりました。これまでの記録は、そのまま残っています。今日の暦と毎日の基本の記録（朔）は、これからも無料でお使いいただけます。</p><p>月読（月額888円・税込）にご加入いただくと、続きからお使いいただけます。</p><a href="https://www.holos88.com/app/members/" target="_top">月読のご案内へ</a></div>`;
 function render(){
  document.body.classList.toggle('night',dark());document.body.classList.toggle('dusk',bg!=='black'&&isDusk());document.body.classList.toggle('black',bg==='black');$('meta[name=theme-color]').content=bg==='black'?'#08090b':isDusk()?'#e4e9ef':'#ffffff';
  $('#bgBtn').dataset.bg=bg;$('#bgBtn span').textContent=bg==='black'?'黒':'白';$('#bgBtn').setAttribute('aria-label',`背景の色を切り替える（いまは${bg==='black'?'黒':'白'}）`);
@@ -1089,7 +1100,7 @@ function render(){
   if(LOCKED()){$('#tsuB').innerHTML=lockCard('今日の星まわりと夜のメッセージ');$('#fortune').innerHTML='';$('#waiting').hidden=true;$('#reading').hidden=true}}
  else drawForm();
  if(view==='cal')drawDetail(d);if(view==='rings')drawRings(d);if(view==='sheet')drawSheet(d);
- {const L=LOCKED();$('#ringsLock').innerHTML=L?lockCard('年輪'):tsub();$('.rings-wrap').hidden=L;$('#marksList').hidden=L;$('#sheetLock').innerHTML=L?lockCard('からだのカルテ'):tsub();$('#period').hidden=L;$('#sheetBox').hidden=L;$('#graphs').hidden=L;$('#sheetAct').hidden=L}
+ {const L=LOCKED();$('#ringsLock').innerHTML=L?lockCard('年輪'):tsub();$('.rings-wrap').hidden=L;$('#marksList').hidden=L;$('#sheetLock').innerHTML=L?lockCard('からだのカルテと、食べたもの・栄養・からだのメモのまとめ'):tsub();$('#period').hidden=L;$('#sheetBox').hidden=L;$('#graphs').hidden=L;$('#sheetAct').hidden=L}
  $$('[data-p]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===period)));
  justPlaced=false;
 }
@@ -1269,7 +1280,7 @@ if(P==='write'){
  const SLOT=[['m','朝'],['d','昼'],['n','夜']];
  const more=(id,ph,val)=>`<details class="p-more"${val?' open':''}><summary>くわしく ＋</summary><input id="${id}" maxlength="80" placeholder="${ph}" value="${esc(val)}"></details>`;
  // いまの場所（方眼）とだれと
- const box=mk(`<div><div class="step" style="--sc:var(--hl)"><h2>4つのあいだの、<span style="white-space:nowrap">いまの場所</span> <span class="tag">Where you are, if you like</span></h2><p class="sub" style="margin:0">4つの気持ちの、どのあたりにいるか。朝・昼・夜に1つずつ置けます。置かなくても大丈夫です。</p><p class="hint" style="margin:4px 0 0;font-size:11.5px;color:var(--soft)">この辺りかな、と思うところを押すと、印がつきます。四すみの喜・怒・哀・楽は、なんとなくの目じるしです。</p>
+ const box=mk(`<div class="p-deep"><div class="step" style="--sc:var(--hl)"><h2>4つのあいだの、<span style="white-space:nowrap">いまの場所</span> <span class="tag">Where you are, if you like</span></h2><p class="sub" style="margin:0">4つの気持ちの、どのあたりにいるか。朝・昼・夜に1つずつ置けます。置かなくても大丈夫です。</p><p class="hint" style="margin:4px 0 0;font-size:11.5px;color:var(--soft)">この辺りかな、と思うところを押すと、印がつきます。四すみの喜・怒・哀・楽は、なんとなくの目じるしです。</p>
   <div class="p-slot" id="pSlot"></div>
   <div class="p-sq"><span class="lb t">火　外へ向かう</span><span class="lb b">水　浸りたい</span><span class="lb l">地　落ち着きたい</span><span class="lb r">風　動きたい</span><svg id="pSq" viewBox="0 0 400 400" role="img" aria-label="4つのあいだの、いまの場所"></svg></div>
   <button type="button" class="p-clear" id="pClear">この時間の点を消す</button></div>
@@ -1308,7 +1319,7 @@ if(P==='write'){
    else{const k=b.dataset.one;f[k]=f[k]===v?undefined:v;b.parentNode.querySelectorAll(`[data-one="${k}"]`).forEach(x=>x.setAttribute('aria-pressed',String(f[k]===x.dataset.v)))}
    save()}});
  document.addEventListener('input',e=>{if(e.target.matches('[data-ft]')){const m=e.target.closest('[data-meal]').dataset.meal,f=cur.food[m]=cur.food[m]||{g:[],c:[]};f.t=e.target.value;save()}if(e.target.id==='pBed'){cur.bed=e.target.value;save()}});
- $('.food').parentNode.querySelector('.kari').textContent='書けるところだけで大丈夫です。「種類と色」を選ぶと、カルテに1週間の偏りが出ます。';
+ $('.food').parentNode.querySelector('.kari').textContent=document.documentElement.dataset.saku?'書けるところだけで大丈夫です。':'書けるところだけで大丈夫です。「種類と色」を選ぶと、カルテに1週間の偏りが出ます。';
  const N=10,S=40,css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
  const colOf=(x,y)=>{const d={'--fire':y,'--water':-y,'--air':x,'--earth':-x};return Object.keys(d).sort((a,b)=>d[b]-d[a])[0]};
  const P2=([x,y])=>[200+x*200,200-y*200];
@@ -1362,7 +1373,7 @@ if(P==='read'){
  new MutationObserver(up).observe($('#after'),{attributes:true,attributeFilter:['hidden']});
 }
 
-if(P==='sheet'){
+if(P==='sheet'&&!document.documentElement.dataset.saku){
  const demo=new URLSearchParams(location.search).get('demo');const cnt={g:{},c:{},o:{}};let days=0;
  if(demo){let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;const pg=[.95,.55,.8,.35,.3],pc=[.5,.6,.35,.9,.2];
   for(let d=0;d<7;d++){days++;for(let m=0;m<3;m++){GROUPS.forEach((g,i)=>{if(r()<pg[i])cnt.g[g[0]]=(cnt.g[g[0]]||0)+1});COLORS.forEach((c,i)=>{if(r()<pc[i])cnt.c[c[0]]=(cnt.c[c[0]]||0)+1})}if(r()<.6)cnt.o.sweet=(cnt.o.sweet||0)+1;if(r()<.25)cnt.o.salty=(cnt.o.salty||0)+1;if(r()<.8)cnt.o.drink=(cnt.o.drink||0)+1;if(r()<.3)cnt.o.alcohol=(cnt.o.alcohol||0)+1}}

@@ -1040,7 +1040,7 @@ const PNOW=(()=>{try{return JSON.parse(localStorage.getItem('holos-plan-now')||'
 const LOCKED=()=>demo==='mine'&&PNOW.plan==='saku';
 const TRIALON=()=>PNOW.trial&&!LOCKED();
 const tsub=()=>TRIALON()?`<div class="tsub"><span>☾ 月読</span><em>ここから下は、月読の中身です。いまはお試し中（あと${PNOW.left}日）</em></div>`:'';
-const lockCard=w=>`<div class="lockc"><b>${w}は、月読の中身です</b><p>はじめての7日間のお試しは、終わりました。これまでの記録は、そのまま残っています。今日の暦と毎日の記録（朔）は、これからも無料でお使いいただけます。</p><p>月読（月額888円・税込）にご加入いただくと、続きからお使いいただけます。</p><a href="https://www.holos88.com/app/members/" target="_top">月読のご案内へ</a></div>`;
+const lockCard=w=>`<div class="lockc"><b>${w}は、月読の中身です</b><p>はじめての7日間のお試しは、終わりました。これまでの記録は、そのまま残っています。今日の暦と毎日の基本の記録（朔）は、これからも無料でお使いいただけます。</p><p>月読（月額888円・税込）にご加入いただくと、続きからお使いいただけます。</p><a href="https://www.holos88.com/app/members/" target="_top">月読のご案内へ</a></div>`;
 function render(){
   document.body.classList.toggle('night',dark());document.body.classList.toggle('dusk',bg!=='black'&&isDusk());document.body.classList.toggle('black',bg==='black');GROUNDS.forEach(g=>document.body.classList.toggle('t-'+g,bg!=='black'&&g===ground&&g!=='paper'));document.querySelectorAll('[data-ground]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ground===ground&&bg!=='black')));
   $('meta[name=theme-color]').content=bg==='black'?'#08090b':isDusk()?'#e4e9ef':'#ffffff';

@@ -64,6 +64,9 @@ const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
 const POS={sun:[0,.55],wind:[.55,0],fog:[-.55,0],rain:[0,-.55]};
 const seaOf=d=>{const m=+d.slice(5,7);return m===12||m<=2?'冬':m<=5?'春':m<=8?'夏':'秋'};
 let pts=[];
+/* 朔（お試しのあと）：いまの場所の図は月読から（12/23）。記録は消さない */
+let SAKU=false;try{const q=JSON.parse(localStorage.getItem('holos-plan-now')||'null');SAKU=!demo&&!!q&&q.plan==='saku'}catch{}
+if(SAKU){const m=document.createElement('div');m.style.cssText='max-width:680px;margin:28px auto;padding:0 18px;font:14px/1.9 var(--jp,serif)';m.innerHTML='<div style="border:1px solid currentColor;border-radius:14px;padding:16px 18px"><b style="font-weight:400;font-size:17px">いまの場所の図は、月読の中身です</b><p style="margin:6px 0 10px">これまでの記録は、そのまま残っています。今日の暦と毎日の基本の記録（朔）は、これからも無料でお使いいただけます。</p><a href="https://www.holos88.com/app/members/" target="_top" style="color:inherit;text-underline-offset:4px">月読のご案内へ</a></div>';[...document.body.children].forEach(x=>{if(!/SCRIPT|STYLE/.test(x.tagName))x.style.display='none'});document.body.prepend(m)}
 if(demo){let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647,g=()=>{let t=0;for(let i=0;i<4;i++)t+=r();return(t-2)/2};
  const plan={冬:[-.35,-.45],春:[.35,.1],夏:[.3,.45],秋:[-.2,.15]},ord=['冬','春','夏','秋'];
  for(let i=0;i<88;i++){const se=ord[Math.floor(i/22)],[cx,cy]=plan[se];const x=Math.max(-.95,Math.min(.95,cx+g()*.6)),y=Math.max(-.95,Math.min(.95,cy+g()*.6));
