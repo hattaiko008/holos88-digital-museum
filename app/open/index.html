@@ -215,9 +215,10 @@ const mailAsk=(()=>{const day=()=>Math.floor(Date.now()/864e5);
  const need=()=>{if(PN.owner||/^I-/.test(ls('holos_sid')||''))return false;const v=ls('holos-mail')||'';if(v==='done'||v==='no')return false;const m=v.match(/^later:(\d+)$/);return !m||day()-m[1]>=7};
  return next=>{if(!need()||!navigator.onLine||document.querySelector('.mailbg'))return next();
   const back=document.activeElement,b=document.createElement('div');b.className='mailbg';
-  b.innerHTML='<section class="mail" role="dialog" aria-modal="true" aria-labelledby="mailH"><h3 id="mailH" tabindex="-1">記録をはじめる前に</h3><p>メールアドレスをご登録ください。<br><span>HOLOSからの定期的なお知らせのほか、</span><span>アプリの使い方やメンテナンスの</span><span>お知らせもお届けします。</span></p><div class="box"><iframe title="メールアドレスの登録（Substack）" sandbox="allow-scripts allow-same-origin allow-forms allow-modals" src="https://holos88.substack.com/embed"></iframe></div><p class="alt">規約を読むとき、欄が出ないときは、<a href="https://holos88.substack.com/subscribe" target="_blank" rel="noopener">こちらの画面</a>から</p><button class="go" type="button">登録したので、記録へ進む</button><button class="late" type="button">あとで</button></section>';
+  b.innerHTML='<section class="mail" role="dialog" aria-modal="true" aria-labelledby="mailH"><h3 id="mailH" tabindex="-1">記録をはじめる前に</h3><p>メールアドレスをご登録ください。<br><span>HOLOSからの定期的なお知らせのほか、</span><span>アプリの使い方やメンテナンスの</span><span>お知らせもお届けします。</span></p><div class="box"><iframe title="メールアドレスの登録（Substack）" sandbox="allow-scripts allow-same-origin allow-forms" src="https://holos88.substack.com/embed"></iframe></div><p class="chk"><span>確認のメールが届いた方は、</span><span>メールの中のリンクを押してください。</span></p><p class="alt"><span>規約を読むとき、✓に変わらないときは、</span><a href="https://holos88.substack.com/subscribe" target="_blank" rel="noopener">こちらの画面</a>から</p><button class="go" type="button">登録したので、記録へ進む</button><button class="late" type="button">あとで</button></section>';
   document.body.append(b);
   // sandbox に allow-popups を入れない：Substack の欄は「購読」で新しい画面をひらくので、止めてアプリの中で終わらせる（12/23 ECHO）
+  // allow-modals も入れない：「確認のメールを送りました」の小窓を出さない（12/23 ECHO）。代わりに .chk の文で知らせる
   // 上のロゴと紹介文は隠し、入力欄から見せる。登録のあとに画面が変わったら、全体を見せる（Substack の紹介文の行数が変わったら TOP を直す）
   const box=b.querySelector('.box'),f=box.firstChild,TOP=206;let n=0;
   const fit=()=>{const m=b.querySelector('.mail').clientWidth,w=Math.min(366,m-24),k=w/366,all=n>1;box.style.width=w+'px';box.style.marginLeft=(m-44-w)/2+'px';box.style.height=(all?340:130)*k+'px';f.style.transform=`scale(${k}) translateY(${all?0:-TOP}px)`};
@@ -308,6 +309,7 @@ paint();move(tab);
 .mail .box iframe{position:absolute;left:0;top:0;width:366px;height:340px;border:0;transform-origin:0 0}
 .mail .go{display:block;width:100%;min-height:50px;border:0;border-radius:999px;background:var(--btn);color:var(--btnink);font:inherit;font-size:16px;cursor:pointer}
 .mail .late{display:block;margin:4px auto 0;min-height:44px;padding:0 24px;border:0;background:none;color:var(--soft);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.mail .chk{font-size:14px;line-height:1.7;margin:8px 0 6px}
 .mail .alt{font-size:12.5px;color:var(--soft);text-align:center;margin:0 0 10px}.mail .alt a{color:inherit}
 </style>
 <script>
