@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>画面の向こうで、何が使われているのか　AIとデータセンターの電気と水（別冊 WHOLE EARTH, NOW? 15）｜HOLOS 88</title>
+<meta name="description" content="AIやクラウドを動かすデータセンターは、どれくらいの電気と水を使っているのか。アメリカと日本の見通し、Googleの水の数字、水の量の公開をめぐって裁判になった町、使い終わったスマホの行き先まで、出典つきでたどる。">
+<link rel="canonical" href="https://holos88.com/prototype/whole-earth-now-15.html">
+<link rel="alternate" hreflang="ja" href="https://holos88.com/prototype/whole-earth-now-15.html">
+<link rel="alternate" hreflang="en" href="https://holos88.com/en/whole-earth-now-15.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HOLOS 88">
+<meta property="og:title" content="画面の向こうで、何が使われているのか　AIとデータセンターの電気と水（別冊 WHOLE EARTH, NOW? 15）｜HOLOS 88">
+<meta property="og:description" content="AIやクラウドを動かすデータセンターは、どれくらいの電気と水を使っているのか。アメリカと日本の見通し、Googleの水の数字、水の量の公開をめぐって裁判になった町、使い終わったスマホの行き先まで、出典つきでたどる。">
+<meta property="og:url" content="https://holos88.com/prototype/whole-earth-now-15.html">
+<meta property="og:image" content="https://holos88.com/prototype/assets/whole-earth-now/nasa-tokyo-night-2021.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "画面の向こうで、何が使われているのか　AIとデータセンターの電気と水（別冊 WHOLE EARTH, NOW? 15）", "description": "AIやクラウドを動かすデータセンターは、どれくらいの電気と水を使っているのか。アメリカと日本の見通し、Googleの水の数字、水の量の公開をめぐって裁判になった町、使い終わったスマホの行き先まで、出典つきでたどる。", "inLanguage": "ja", "url": "https://holos88.com/prototype/whole-earth-now-15.html", "image": "https://holos88.com/prototype/assets/whole-earth-now/nasa-tokyo-night-2021.jpg", "author": {"@type": "Person", "name": "ECHO"}, "publisher": {"@type": "Organization", "name": "HOLOS 88", "url": "https://holos88.com/"}, "isPartOf": {"@type": "CollectionPage", "name": "別冊 WHOLE EARTH, NOW?", "url": "https://holos88.com/prototype/whole-earth-now.html"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+<style>
+.plate figcaption .lab{display:block;font-size:11px;letter-spacing:.12em;color:#6b747e;margin-bottom:4px}
+/* sound button */
+.bgm{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;padding:10px 18px 10px 14px;background:rgba(8,10,12,.9);color:#eef1f4;border:1px solid rgba(255,255,255,.28);border-radius:999px;font:inherit;font-size:13px;line-height:1.35;letter-spacing:.04em;cursor:pointer;text-align:left;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.bgm small{display:block;font-size:9px;letter-spacing:.1em;color:#8b939c}
+.bgm .dot{width:9px;height:9px;border-radius:50%;background:#8b939c;flex:none}
+.bgm[aria-pressed=true] .dot{background:#9fc3e6;animation:bgmp 2.6s ease-in-out infinite}
+.bgm:hover,.bgm:focus-visible{border-color:rgba(255,255,255,.6)}
+@keyframes bgmp{50%{opacity:.3}}
+.cover .bgm-in{display:inline-flex;align-items:center;gap:8px;margin:0 0 .9em;padding:7px 16px 7px 12px;background:transparent;color:#eef1f4;border:1px solid rgba(255,255,255,.35);border-radius:999px;font:inherit;font-size:12.5px;letter-spacing:.05em;cursor:pointer}
+.cover .bgm-in:hover{border-color:#fff}
+.cover .bgm-in .dot{width:8px;height:8px;border-radius:50%;background:#8b939c}
+.cover .bgm-in[aria-pressed=true] .dot{background:#9fc3e6}
+@media (max-width:600px){.bgm{right:12px;bottom:12px;padding:8px 14px 8px 11px;font-size:12px}.bgm small{display:none}}
+@media (prefers-reduced-motion:reduce){.bgm .dot{animation:none!important}}
+
+/* VOICE: 静かで知的な別冊。ECHO の常体、余白を広く。
+   IDEA: 1968年の大判カタログを受けた「別冊」。表紙は宇宙の黒、中は白と墨のブロドビッチ流。
+   PICTURE: NASA AS17-148-22727 を表紙いっぱいに。中は美術館の版画と地球儀。
+   COLOUR and TYPE: 白・墨・地球の青 #1d4a8a（面は #e6eef8）。Bodoni Moda＋しっぽり明朝。
+   LAYOUT: 入口（表紙→ことば→4章20本）→ 記事01 → 日英 → 準備メモ。 */
+:root{color-scheme:light;--bg:#fff;--ink:#16191c;--sub:#4c5560;--blue:#1d4a8a;--pale:#e6eef8;--line:#cfd6de}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.95 "Shippori Mincho","Hiragino Mincho ProN",serif;overflow-x:clip}
+a{color:var(--blue)}
+.en{font-family:"Bodoni Moda",Didot,serif}
+.memo-top{background:var(--pale);color:var(--ink);font-size:14.5px;line-height:1.7;padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+/* cover */
+.cover{background:#050608;color:#f4f4f2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,64px);padding:clamp(28px,5vw,72px) max(5vw,16px)}
+.cover figure{margin:0}
+.cover img{width:100%;height:auto;display:block}
+.cover figcaption{font-size:13.5px;line-height:1.6;color:#aeb4ba;margin-top:10px}
+.kicker{font-size:15px;letter-spacing:.08em;color:#9fb8dc;margin:0 0 8px}
+.cover h1{font-family:"Bodoni Moda",serif;font-weight:400;font-size:clamp(46px,7.4vw,108px);line-height:.98;margin:0 0 18px;letter-spacing:-.01em}
+.cover h1 i{font-style:italic}
+.cover .ja{font-size:clamp(20px,2.4vw,28px);line-height:1.5;margin:0 0 22px}
+.cover p.lead{color:#d9dcdf;font-size:17px;max-width:34em}.cover p.lead+p.lead{margin-top:.6em}.cover p.verse{margin-top:1.6em!important;font-size:19px;line-height:1.9;color:#fff;letter-spacing:.06em}.cover p.sound{margin-top:3.2em;font-size:11px;line-height:1.7;color:#7f8790;letter-spacing:.03em;max-width:34em}
+/* bands */
+.band{padding:clamp(32px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.narrow{max-width:760px;margin:0 auto}
+h2{font-family:"Bodoni Moda","Shippori Mincho",serif;font-weight:400;font-size:clamp(30px,4vw,48px);line-height:1.08;margin:0 0 6px;text-wrap:balance}
+h2 .j{display:block;font-family:"Shippori Mincho",serif;font-size:clamp(18px,1.8vw,22px);color:var(--blue);margin-top:10px;font-weight:600}
+p{margin:0 0 1.2em}
+.intro{border-top:3px solid var(--ink)}
+.intro .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.pull{font-size:clamp(22px,2.6vw,30px);line-height:1.6;color:var(--blue);margin:0 0 1em}
+/* chapters */
+.chapters{background:var(--pale)}
+.chap{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:clamp(14px,3vw,40px);border-top:1px solid var(--ink);padding:22px 0}
+.chap h3{margin:0;font-family:"Bodoni Moda",serif;font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.15}
+.chap h3 span{display:block;font-family:"Shippori Mincho",serif;font-size:17px;color:var(--blue);margin-top:6px}
+.chap ol{list-style:none;margin:0;padding:0}
+.chap li{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:16.5px;line-height:1.6;align-items:baseline}
+.chap li b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:22px;color:var(--blue)}
+.chap li small{white-space:nowrap;color:var(--sub);font-size:14px}
+.chap li.now{background:#fff;padding-inline:8px}
+/* article */
+.art-head{border-top:3px solid var(--ink)}
+.art-head .no{font-family:"Bodoni Moda",serif;font-size:clamp(70px,10vw,140px);line-height:.9;color:var(--blue);margin:0}
+.art-head .no small{display:block;font-family:"Shippori Mincho",serif;font-size:15px;line-height:1.5;color:var(--sub);margin-top:8px}
+.art-head h2{font-size:clamp(36px,5.6vw,76px)}
+.byline{font-size:14.5px;letter-spacing:.06em;color:var(--sub);margin-top:14px}
+.body h3{font-size:clamp(21px,2vw,25px);line-height:1.5;margin:2.2em 0 .7em;color:var(--blue);font-weight:600}
+.quote{font-family:"Bodoni Moda",serif;font-style:italic;font-size:clamp(24px,3vw,34px);line-height:1.3;margin:.6em 0 .3em}
+.needle{font-size:clamp(24px,3.2vw,36px);line-height:1.55;color:var(--blue);margin:1.4em 0;padding:18px 0;border-top:1px solid var(--blue);border-bottom:1px solid var(--blue)}
+.plate{margin:2em 0}
+.plate img{width:100%;height:auto;display:block;background:#eee}
+.plate figcaption,.cap{font-size:14.5px;line-height:1.7;color:var(--sub);margin-top:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:end}
+.q{background:var(--pale);padding:22px 24px;margin:2em 0}
+.q p:first-child{font-size:14.5px;color:var(--blue);margin:0 0 6px;font-weight:600}
+.q p:last-child{font-size:clamp(19px,2vw,23px);margin:0}
+.src ol{padding-left:1.4em;font-size:15px;line-height:1.75}
+.src li{margin-bottom:.6em}
+.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;border-top:3px solid var(--ink);padding-top:16px;margin-top:2em}
+.next a{display:block;text-decoration:none;color:var(--ink);padding:14px 0}
+.next span{display:block;font-size:14px;color:var(--sub)}
+.next strong{font-weight:600;font-size:18px;color:var(--blue)}
+/* english */
+.english{background:#050608;color:#e9ebee}
+.english h2,.english h3{color:#fff}
+.english h2 .j{color:#9fb8dc}
+.english p{font-family:"Bodoni Moda",serif;font-size:19px;line-height:1.7}
+/* memo */
+.memo{border-top:6px double var(--ink);font-size:16px;line-height:1.85}
+.memo h2{font-size:clamp(26px,3vw,36px)}
+.memo h3{font-size:20px;color:var(--blue);margin:2em 0 .5em}
+.memo ul,.memo ol{padding-left:1.3em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--pale);font-weight:600;white-space:nowrap}
+td.f{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;overflow-wrap:anywhere}
+.tag{display:inline-block;background:var(--pale);color:var(--blue);padding:0 6px;font-size:13px;white-space:nowrap}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:44px;display:flex;align-items:center}
+.go{background:var(--ink);color:#fff;padding:22px 24px}
+.go h3{color:#9fb8dc;margin-top:0}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--sub);border-top:1px solid var(--line)}
+@media(max-width:820px){.cover,.intro .cols,.chap,.two,.next{grid-template-columns:minmax(0,1fr)}.chap li{grid-template-columns:2.6em minmax(0,1fr)}.chap li small{grid-column:2}}
+@media(max-width:600px){body{font-size:17px}.memo table{font-size:13px}}
+/* covers strip */
+.shelf{background:#e9e6df;color:var(--ink)}
+.shelf h2{color:var(--ink)}.shelf h2 .j{color:var(--blue)}
+.shelf .kicker{margin-bottom:10px;color:var(--blue)}
+.frame{border:1px solid #cfc8ba;padding:clamp(18px,3vw,34px) clamp(12px,2.4vw,30px) 14px;margin-top:22px;background:#f6f4ef}
+.strip{display:flex;align-items:flex-end;overflow-x:auto;scroll-snap-type:x proximity;padding:26px 6px 8px;scrollbar-width:thin;scrollbar-color:#bdb6a8 transparent}
+.cv{flex:0 0 auto;width:clamp(104px,11vw,150px);margin:0 0 0 clamp(-72px,-5.6vw,-40px);padding:0;border:0;background:none;cursor:pointer;position:relative;scroll-snap-align:center;transition:transform .35s ease,filter .35s ease;filter:none;opacity:.88;color:#55606b;font:inherit}
+.cv:first-child{margin-left:0}
+.cv img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;box-shadow:-4px 2px 12px rgba(0,0,0,.28)}
+.cv span{display:block;font-family:"Bodoni Moda",serif;font-size:14px;text-align:left;padding:6px 2px 0;opacity:0;transition:opacity .3s}
+.cv:hover,.cv:focus-visible{opacity:1;transform:translateY(-6px)}
+.cv.on{opacity:1;transform:translateY(-18px);z-index:2}
+.cv.on span,.cv:hover span{opacity:1;color:var(--ink)}
+.cv:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.cvnote{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:clamp(12px,3vw,36px);border-top:1px solid #bdb6a8;margin-top:12px;padding-top:16px;min-height:9.5em}
+.cvnote .y{font-family:"Bodoni Moda",serif;font-size:clamp(30px,3.4vw,44px);line-height:1;color:var(--ink);margin:0}
+.cvnote .t{font-family:"Bodoni Moda",serif;font-style:italic;font-size:19px;color:var(--blue);margin:0 0 6px}
+.cvnote .d{font-size:16.5px;line-height:1.85;margin:0 0 6px;color:var(--ink)}
+.cvnote a{color:var(--blue);font-size:14px}
+.motto{list-style:none;padding:0;margin:clamp(26px,4vw,44px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.motto li{border-top:1px solid var(--blue);padding:12px 14px 0 0}
+.motto b{display:block;font-family:"Bodoni Moda",serif;font-weight:400;font-size:15px;color:var(--blue)}
+.motto i{display:block;font-family:"Bodoni Moda",serif;font-size:clamp(18px,1.9vw,23px);line-height:1.3;color:var(--ink);margin-top:4px}
+.shelf .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:clamp(24px,3vw,36px)}
+.shelf .cols p{font-size:16.5px;line-height:1.95;color:var(--ink)}
+.shelf .cap{color:#5c646d;font-size:13.5px;line-height:1.7;margin-top:18px}
+@media(max-width:820px){.cvnote,.motto,.shelf .cols{grid-template-columns:minmax(0,1fr)}.cvnote{min-height:0}.cv{margin-left:-34px}}
+@media (prefers-reduced-motion:reduce){.cv,.cv span{transition:none}}
+/* fn + timeline */
+.bridge{margin:2.6em 0 1.4em;padding:28px 0 6px;border-top:3px solid var(--ink)}
+.bridge .bk{margin:0 0 10px;font-size:11px;letter-spacing:.16em;color:var(--blue)}
+.bridge .bt{font-size:clamp(15.5px,1.45vw,17px);line-height:1.95;margin:0 0 14px;color:#2b333b}
+.bridge a.bl strong{font-size:15.5px}
+.bridge+.src{margin-top:clamp(64px,8vw,104px)}
+.bridge a.bl{display:inline-block;text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:2px}
+.bridge a.bl span{display:none}
+.bridge a.bl strong{font-weight:600}
+.bridge a.bl strong::after{content:"　→"}
+sup.fn{font-size:.52em;line-height:0;vertical-align:.9em;color:#c3ccd6;margin-left:1px;font-family:"Bodoni Moda",serif;letter-spacing:0}
+.tl{list-style:none;margin:1.6em 0 2em;padding:0;border-top:1px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.7}
+.plate.page{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:end;background:#f4f1ea;padding:18px;border:1px solid #ddd6c8}
+.plate.page img{box-shadow:0 1px 6px rgba(0,0,0,.18)}
+.plate.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:end}
+.plate.side figcaption{margin:0}
+@media(max-width:600px){.plate.side{grid-template-columns:minmax(0,1fr)}.plate.side img{width:70%}}
+.plate.page figcaption{margin:0}
+.plate.page .lab{display:block;font-family:"Bodoni Moda",serif;letter-spacing:.08em;font-size:13px;color:var(--blue);margin-bottom:6px}
+@media(max-width:600px){.plate.page{grid-template-columns:minmax(0,1fr);padding:12px}}
+.prof{background:#050608;color:#e9ebee;padding:clamp(20px,3vw,32px);margin:1.4em 0 2em}
+.prof .pk{font-family:"Bodoni Moda",serif;letter-spacing:.14em;font-size:13px;color:#9fb8dc;margin:0 0 4px}
+.prof .pn{font-family:"Bodoni Moda",serif;font-size:clamp(30px,4vw,44px);line-height:1.05;color:#fff;margin:0 0 14px}
+.prof .pn span{display:block;font-family:"Shippori Mincho",serif;font-size:15px;color:#9fb8dc;margin-top:6px}
+.prof .pq{font-size:clamp(17px,1.9vw,20px);line-height:1.8;color:#fff;border-left:2px solid #9fb8dc;padding-left:14px;margin:0 0 18px}
+.prof .pq span{display:block;font-size:13.5px;color:#aeb4ba;margin-top:6px}
+.prof ol{list-style:none;margin:0;padding:0}
+.ppl{margin:2.2em 0 2.4em;padding:26px 28px 20px;background:#f4f1ea;border-top:3px solid var(--ink)}
+.ppl .pk{margin:0 0 14px;font-size:11px;letter-spacing:.14em;color:#55606b}
+.ppl ol{list-style:none;margin:0;padding:0}
+.ppl li{display:grid;grid-template-columns:4.2em 1fr;gap:14px;padding:11px 0;border-top:1px solid rgba(0,0,0,.12)}
+.ppl li b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:17px;color:#3f5f80}
+.ppl strong{font-weight:600;margin-right:.7em}
+.ppl em{font-style:normal;font-size:.82em;color:#55606b}
+.ppl small{display:block;font-size:.86em;line-height:1.7;color:#3c4550;margin-top:2px}
+.ppl .pc{margin:12px 0 0;font-size:11px;line-height:1.7;color:#6b747e}
+@media (max-width:600px){.ppl{padding:20px 18px 16px}.ppl li{grid-template-columns:3.4em 1fr;gap:10px}}
+.prof li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid #2a3038;font-size:15.5px;line-height:1.65}
+.prof li b{font-family:"Bodoni Moda",serif;font-weight:400;color:#9fb8dc;font-size:17px}
+.prof .ps{font-size:13px;color:#8e959c;margin:12px 0 0}
+.shelf2{margin:clamp(56px,7vw,88px) 0 0;padding:26px 0 0;border-top:3px solid var(--ink)}
+.shelf2 .k,.michi2 .k{margin:0 0 16px;font-family:"Bodoni Moda",serif;font-size:12px;letter-spacing:.16em;color:var(--blue)}
+.shelf2 ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.shelf2 li{background:#f4f1ea;padding:20px 20px 18px;display:flex;flex-direction:column}
+.shelf2 .sn{margin:0 0 6px;font-family:"Bodoni Moda",serif;font-size:11px;letter-spacing:.14em;color:#6b747e}
+.shelf2 .st{margin:0;font-family:"Bodoni Moda","Shippori Mincho",serif;font-size:19px;line-height:1.4;font-weight:600;overflow-wrap:anywhere}
+.shelf2 .sa{margin:4px 0 10px;font-size:14px;color:var(--sub)}
+.shelf2 .sw{margin:0 0 10px;font-size:15.5px;line-height:1.8}
+.shelf2 .sp{margin:auto 0 10px;font-size:12px;color:#6b747e;line-height:1.6}
+.shelf2 li a{font-size:13.5px;text-decoration:none;border-bottom:1px solid var(--blue);align-self:flex-start}
+.shelf2 .ad{margin:12px 0 0;font-size:10px;line-height:1.7;color:#9aa1a8}
+.michi2{margin:clamp(40px,5vw,64px) 0 0;padding:26px 0 0;border-top:1px solid var(--ink)}
+.michi2 .mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.michi2 a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:18px 16px 16px;transition:border-color .2s,background .2s}
+.michi2 a:hover{border-color:var(--blue);background:var(--pale)}
+.michi2 a span{font-size:10.5px;letter-spacing:.12em;color:#6b747e}
+.michi2 a b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:20px;line-height:1.15;color:var(--blue)}
+.michi2 a em{font-style:normal;font-size:15.5px;line-height:1.7}
+.michi2 a small{font-size:13px;line-height:1.7;color:var(--sub)}
+@media(max-width:760px){.shelf2 ol,.michi2 .mg{grid-template-columns:minmax(0,1fr)}}
+.tl b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:21px;color:var(--blue);line-height:1.3}
+/* site */
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:center;padding:12px max(5vw,16px);font:13px/1.4 "Bodoni Moda",serif;letter-spacing:.12em;border-bottom:1px solid var(--line);background:#fff}
+.topbar a{text-decoration:none;color:var(--ink)}.topbar a b{font-weight:600}
+.iri{max-width:760px;margin:0 auto}.iri h3{font-size:20px;margin:0 0 .6em}.iri ul{margin:0;padding-left:1.2em;font-size:16px;line-height:1.9}
+.credit{max-width:760px;margin:0 auto;font-size:13.5px;line-height:1.8;color:var(--sub)}
+.chap li .soon{color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/prototype/index.html"><b>HOLOS 88</b></a><a href="/prototype/whole-earth-now.html">別冊 WHOLE EARTH, NOW?</a><a href="/en/whole-earth-now-15.html" lang="en" hreflang="en">READ IN ENGLISH</a></div>
+<main>
+<article class="band" id="article-15">
+  <div class="narrow art-head"><p class="no">15<small>別冊 WHOLE EARTH, NOW? ／ <span style="white-space:nowrap">第3部 引き継いだのは誰か</span></small></p>
+  <h2>The Cost Behind the Screen<span class="j">画面の向こうで、何が使われているのか</span></h2><p class="byline">WRITTEN BY ECHO</p></div>
+  <div class="narrow body"><p>2021年2月27日、日本の上空およそ420キロを飛ぶ国際宇宙ステーションから、夜の東京の写真が撮られた。<sup class="fn">1</sup></p>
+<figure class="plate"><img alt="2021年2月27日、国際宇宙ステーションから撮った夜の東京。黒い地面に細かな光の網が広がる" src="/prototype/assets/whole-earth-now/nasa-tokyo-night-2021.jpg" loading="lazy"><figcaption><span class="lab">TOKYO AT NIGHT ／ 2021</span>国際宇宙ステーションから、およそ420キロの高さで撮った東京の夜の光。曲がりくねった黒い帯は川。NASA Johnson Space Center, iss064e038775。NASAの画像は原則として米国の著作権の対象外。 <a href="https://images.nasa.gov/details/iss064e038775">images.nasa.gov ↗</a></figcaption></figure>
+<p>黒い地面に、細かな光が網の目のように広がっている。太い光の線は、大きな道路。光のない、曲がりくねった黒い帯は、川だ。街灯、家の明かり、店の看板、工場の照明。どの光も、電気でともっている。</p>
+<p>1966年、のちに『Whole Earth Catalog』（ホール・アース・カタログ）を作るスチュアート・ブランドは、「なぜ私たちは、まだ地球全体の写真を見ていないのか」と問いかけた。それから半世紀あまりたった今、宇宙からは、地球の丸い姿だけでなく、夜の暮らしの明かりまで見える。</p>
+<p>私たちが毎日使うスマホやパソコンも、同じように電気で動いている。手もとの充電だけではない。画面の向こうでも、たくさんの電気と水が使われている。この章では、その行き先をたどってみる。</p>
+<h3>クラウドにも、住所がある</h3>
+<p>写真も、文章も、「クラウド」に保存する。クラウドは、英語で「雲」のこと。空のどこかに浮かんでいるような名前だ。</p>
+<p>けれど、データは空にあるわけではない。どこかの土地に建つ、大きな建物の中のコンピュータに保存されている。その建物を「データセンター」と呼ぶ。中では、たくさんのコンピュータが、昼も夜も動き続けている。動けば熱が出るので、冷やさなければならない。計算をするためにも、冷やすためにも、電気がいる。冷やすために、水を使う所も多い。</p>
+<p>では、どれくらいの電気を使っているのだろう。アメリカのエネルギー省が2024年12月に発表した報告によると、アメリカのデータセンターが使った電気は、2014年には580億キロワット時だった。それが2023年には、1,760億キロワット時になった。9年で、およそ3倍だ。アメリカ全体で使う電気の、約4.4%にあたる。2028年には、6.7%から12%ほどになると見込まれている。<sup class="fn">2</sup></p>
+<p>日本でも、同じことが起きようとしている。電力会社のあいだを調整して、全国で電気が足りるように見守る「電力広域的運営推進機関」という団体がある。その団体が2026年1月にまとめた見通しによると、これから新しくできたり、大きくなったりするデータセンターの分だけで、使う電気は2026年度に48億キロワット時。2035年度には、494億キロワット時になる。およそ10倍だ。<sup class="fn">3</sup></p>
+<p>同じ見通しの中で、家庭で使う電気は、人口が減り、省エネも進んで、少しずつ減っていく。それでも、日本全体で使う電気は、2035年度まで増えていく。データセンターや、半導体（コンピュータの部品）の工場が増える分のほうが、大きいからだ。<sup class="fn">3</sup></p>
+<h3>冷やすための水</h3>
+<p>水のほうは、Googleが毎年出している環境の報告で、数字の移り変わりを追うことができる。</p>
+<p>Googleのデータセンターとオフィスで使った水は、2023年に、およそ240億リットルだった。2024年には310億リットル、2025年には410億リットルになった。2年で、およそ1.7倍だ。2023年の報告は、データセンターで使う水が増えた理由として、AIのサービスが広がり、機械を冷やす水も増えたことをあげている。<sup class="fn">4</sup><sup class="fn">5</sup><sup class="fn">6</sup></p>
+<p>データセンターで使う水は、建物のある土地の川や地下水、水道などから来る。そこには、同じ水を飲み、同じ水で畑を育てている人たちがいる。</p>
+<h3>川のそばの町で</h3>
+<figure class="plate"><img alt="1867年のコロンビア川。左に川、中央にまっすぐのびる線路、右に高い岩の崖" src="https://images.metmuseum.org/CRDImages/ph/web-large/DP139563.jpg" loading="lazy"><figcaption><span class="lab">COLUMBIA RIVER ／ 1867</span>カールトン・ワトキンス《セライロ近くのケープ・ホーン》（Cape Horn near Celilo）、1867年、鶏卵紙、アメリカ。ザ・ダルズと同じ、コロンビア川ぞいの風景。鉄道が通ったころの写真。The Metropolitan Museum of Art 2005.100.109、Public Domain。 <a href="https://www.metmuseum.org/art/collection/search/283222">metmuseum.org ↗</a></figcaption></figure>
+<p>アメリカの西海岸、オレゴン州に、ザ・ダルズ（The Dalles）という町がある。大きなコロンビア川のほとりの町だ。Googleは2006年、自分たちで建てて動かすデータセンターを、この町から始めた。<sup class="fn">6</sup></p>
+<p>2021年9月、地元の新聞『The Oregonian』の記者が、市に記録を見せてほしいと頼んだ。Googleのデータセンターは、この町の水を、どれくらい使っているのか。市は断った。会社の「企業秘密」にあたる、という理由だった。地区の検事は、市の言い分を認めず、記録を見せるように命じた。すると市は、記録を出すかわりに、新聞社と記者を相手に裁判を起こした。<sup class="fn">7</sup></p>
+<p>当時の市長は、Googleが、機械の冷やし方を競争相手に知られることを心配していた、と話している。裁判は、Googleが考えを変えたことをきっかけに、終わりに向かった。2022年12月、市は、10年分の水の記録を出すことに同意した。<sup class="fn">7</sup><sup class="fn">8</sup></p>
+<p>出てきた記録を見て、新聞はこう伝えた。Googleが使う水は、5年でおよそ3倍に増え、町で使う水全体の4分の1を超えている。<sup class="fn">7</sup></p>
+<p>Googleはこのとき、アメリカのどのデータセンターでも、水の量を企業秘密として隠すことはもうしない、と答えている。2026年に出した環境の報告には、ザ・ダルズの名前と、2025年に使った水の量が、はっきり書いてある。4億6,900万ガロン、およそ18億リットル。雨の多い季節の水を地下にためておき、夏に使えるようにする設備を作って、町にゆずったことも書いている。<sup class="fn">6</sup><sup class="fn">7</sup></p>
+<p>水を使う会社と、水を分け合う町。どちらかが悪い、という話ではない。ただ、どれだけ使っているのかが分からなければ、町の人は、話し合いを始めることもできなかった。一人の記者が「見せてほしい」と頼んだことから、数字は外に出てきた。</p>
+<h3>1回は軽くなり、全体は増えている</h3>
+<p>AIに質問を1回すると、どれくらいの電気と水を使うのだろう。AIを作る会社が、少しずつ数字を出し始めている。</p>
+<p>ChatGPTを作ったOpenAIの代表、サム・アルトマンは、2025年6月、自分のブログにこう書いた。質問1回で使うのは、平均で、およそ0.34ワット時の電気と、小さじ15分の1ほどの水。電気は、オーブンを1秒あまり使うのと同じくらいだという。どうやって計算したのかは、書かれていない。<sup class="fn">9</sup></p>
+<p>Googleは2025年8月、計算の方法もあわせて公開した。GoogleのAI「Gemini」に文章で質問すると、1回でおよそ0.24ワット時の電気と、0.26ミリリットル、しずく5滴ほどの水を使う。1回あたりの電気は、1年で33分の1に減った。ただし、この数字は、会社の外の人がまだ確かめていない。<sup class="fn">10</sup></p>
+<p>1回分は、とても小さい。しかも、どんどん小さくなっている。それなのに、Google全体で使う電気は、2025年の1年で37%増えた。その前の年も、27%増えている。<sup class="fn">5</sup><sup class="fn">6</sup></p>
+<p>1回分が軽くなっても、使う回数が増え、AIにできる仕事も広がれば、全体は増えていく。もちろん、AIだけのせいではない。Google自身も、YouTubeや検索、会社向けのクラウドのサービスが伸びたことを、理由にあげている。<sup class="fn">5</sup></p>
+<p>この先は、もっと増えると見られている。AI「Claude」を作るAnthropicは、2025年7月の報告で、こんな見通しを出した。新しいAIに学習をさせるためだけに、アメリカでは2028年に、20〜25ギガワットの電力が必要になる。ニューヨーク市が、いちばん電気を使うときの、およそ2倍だ。<sup class="fn">11</sup></p>
+<p>ここまでの数字は、ほとんどが、会社が自分で調べて出したものだ。何を数に入れるかも、会社によってちがう。だから、となりに並べて、どちらが軽いと決めることは、まだできない。</p>
+<h3>引き出しの中の、古い携帯</h3>
+<p>画面そのものにも、材料がある。スマホの中には、金や銅などの金属が入っている。どこかの山で掘られ、工場で部品になり、別の工場で組み立てられて、私たちの手もとに届く。</p>
+<p>使い終わると、どうなるのだろう。電気通信を受け持つ国連の機関ITUなどがまとめた報告によると、2022年に世界で出た電子機器のごみは、6,200万トン。2010年より82%多い。きちんと集めてリサイクルされたことが記録に残っているのは、そのうちの22.3%だけだった。<sup class="fn">12</sup></p>
+<p>6,200万トンは、40トン積みのトラックで155万台分。並べると、赤道をぐるりと一周するほどの長さになるという。ごみの中には、水銀のように、人の体を傷つけるものもある。取り出せたはずの金属などの値打ちは、620億ドルと見積もられている。<sup class="fn">12</sup></p>
+<p>その値打ちを、目に見える形にした出来事が、日本にある。東京2020オリンピック・パラリンピックのメダルだ。2017年4月から、全国で、使わなくなった携帯電話やパソコンなどを集めた。集まった携帯電話は、600万台を超えた。そこから金、銀、銅を取り出し、およそ5,000個のメダルを、すべてリサイクルした金属で作った。学生のころに使っていた、思い出の携帯を出した人もいたという。<sup class="fn">13</sup></p>
+<p>日本では今も、使い終わった小さな家電を集めている。2024年度に集まったのは、およそ8万7,000トン。国が目標にしてきた、1年に14万トンには届いていない。それでも、この年に取り出された金属の値打ちは、およそ94億円。そのうち、いちばん大きいのは金で、およそ40億円だった。<sup class="fn">14</sup></p>
+<p>引き出しの奥に、もう使わない携帯が眠っていないだろうか。多くの市区町村や、家電の量販店が、集めている。出す前に、中の写真や連絡先を移して、消しておくことも忘れずに。</p>
+<h3>見えなくても、なくなったわけではない</h3>
+<p>仕組みを知らなくても使えるから、道具は暮らしの一部になる。遠くに住む家族と、顔を見て話す。外国の言葉を、その場で訳してもらう。画面の向こうの仕組みに、私たちは毎日助けられている。</p>
+<p>ただ、画面には、使った電気も水も出てこない。月々の料金は分かっても、どこの川の水を使ったのかは分からない。分からないままだと、便利かどうかだけで選ぶことになる。</p>
+<p>では、AIを使うのをやめればいいのだろうか。やめるのも、一つの選び方だ。けれど、黙ってやめただけでは、作る会社に理由は伝わらない。ザ・ダルズの町で数字が出てきたのは、使っている量を見せてほしいと、声に出して頼んだ人がいたからだった。</p>
+<p>日本でも、見えるようにする決まりが動き始めた。2026年4月から、国は、電気をたくさん使うデータセンターの会社に、使った電気の量や、むだの少なさを報告するように求めている。対象になるデータセンターの情報は、その年度の終わりまでに、会社のホームページなどで公表することになった。<sup class="fn">15</sup></p>
+<p>私たちにも、できることがある。気に入った機械を、直しながら長く使う。使い終わったら、回収に出す。よく使うサービスの会社が、電気や水の量を公表しているか、一度調べてみる。書いていなければ、問い合わせてみる。</p>
+<h3>夜の東京に戻って</h3>
+<p>はじめに見た、夜の東京の写真に戻ろう。</p>
+<p>光の一つひとつの下に、だれかの暮らしがある。夕ごはんを作っている台所。まだ仕事が終わらない事務所。今、あなたがこの文章を読んでいる部屋の明かりも、夜になれば、あんな光の一つになる。</p>
+<p>ブランドは、地球をまるごと写した写真を見れば、人の考え方が変わると思っていた。その写真は、地球が一つしかないことを教えてくれた。夜の写真は、その一つの地球から、私たちが今どれだけの電気を使っているのかを教えてくれる。</p>
+<p>画面の中のものは、手で持てないから、軽く見える。けれど、それを動かす電気と水は、どこかの町の発電所や川から来ている。どこから来ているのかを知れば、使い方も、会社への頼み方も、選び直すことができる。</p>
+<p>画面は軽く、<br>その向こうに、地球の重さがある。</p>
+<p>ここまでの章では、道具と、その道具が大きくなった道すじをたどってきた。次の16章からは、もう一度、地球そのものに目を戻す。最初に読むのは、あの青い星の写真が、いつのまにか、ものを売るための印になっていった話だ。</p>
+  <div class="q"><p>今日の問い</p><p>あなたが今日いちばん長く使った画面の向こうで、どこの電気と、どこの水が使われていたのだろう。それを、だれに聞けば分かるだろう。</p></div>
+  <div class="bridge"><p class="bk">NEXT ／ 16</p><p class="bt">ここまでの章では、道具と、その道具が大きくなった道すじをたどってきた。次の16章からは、もう一度、地球そのものに目を戻す。最初に読むのは、あの青い星の写真が、いつのまにか、ものを売るための印になっていった話だ。</p><a class="bl" href="/prototype/whole-earth-now.html#chapters" ><span>16 ／ 次の章（第4部）</span><strong>地球は、ブランドマークではない</strong></a></div>
+  <div class="src"><h3>SOURCE DESK／出典（2026年12月閲覧）</h3><ol><li>NASA, iss064e038775（2021年2月27日、国際宇宙ステーションから撮った東京の夜の光、261マイル上空）。<a href="https://images.nasa.gov/details/iss064e038775">images.nasa.gov ↗</a></li><li>U.S. Department of Energy, “DOE Releases New Report Evaluating Increase in Electricity Demand from Data Centers”, 2024年12月20日（2014年58TWh→2023年176TWh、2023年に米国の電気の約4.4%、2028年に約6.7〜12%）。<a href="https://www.energy.gov/articles/doe-releases-new-report-evaluating-increase-electricity-demand-data-centers">energy.gov ↗</a></li><li>電力広域的運営推進機関「全国及び供給区域ごとの需要想定（2026年度）」、2026年1月21日（第549回理事会 第7号議案、別添１。データセンターの新増設に伴う個別計上は2026年度48億kWh、2035年度494億kWh。家庭用は減少、全国の合計は2035年度まで増加の見通し）。<a href="https://www.occto.or.jp/assets/rijikai/01272672/rijikai_549_gian7.pdf">occto.or.jp（PDF） ↗</a></li><li>Google, <i>2024 Environmental Report</i>（2023年のデータセンターとオフィスの水 約240億リットル。データセンターだけで61億ガロン、前年比17%増、AIの製品とサービスの広がり）。<a href="https://www.gstatic.com/gumdrop/sustainability/google-2024-environmental-report.pdf">gstatic.com（PDF） ↗</a></li><li>Google, <i>2025 Environmental Report</i>（2024年の水 約310億リットル。ほかの会社が動かすデータセンターは含まない。データセンターの電気は27%増、増えた理由はAIだけではないという説明）。<a href="https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf">gstatic.com（PDF） ↗</a></li><li>Google, <i>2026 Environmental Report</i>（2025年の水 約410億リットル、会社全体の電気 37%増、2006年に始めたザ・ダルズのデータセンター、2025年の水4億6,900万ガロン、地下に水をためる設備を市に譲渡）。<a href="https://sustainability.google/reports/google-2026-environmental-report/">sustainability.google ↗</a></li><li>Chris Young, “Google uses a lot of water in Oregon’s city of The Dalles. Soon we’ll know how much.”, Reporters Committee for Freedom of the Press, 2022年12月15日（記録の請求、市の拒否、検事の判断、裁判と和解。5年でほぼ3倍、市の水の4分の1超という『The Oregonian』の報道、企業秘密として扱わないというGoogleの回答）。この団体は、裁判で新聞社の側の弁護を受け持った。<a href="https://www.rcfp.org/dalles-google-oregonian-settlement/">rcfp.org ↗</a></li><li>Mike Rogoway, “The Dalles, Ore., Settles Lawsuit Over Google Data Centers”, <i>The Oregonian</i>（Government Technology 掲載）, 2022年12月15日（10年分の記録を出す和解、市長の話、Googleの考えの変化）。<a href="https://www.govtech.com/analytics/the-dalles-ore-settles-lawsuit-over-google-data-centers">govtech.com ↗</a></li><li>Sam Altman, “The Gentle Singularity”, 2025年6月10日（本人のブログ。ChatGPTの質問1回の平均 約0.34ワット時、約0.000085ガロン＝小さじ約15分の1。計算の方法は書かれていない）。<a href="https://blog.samaltman.com/the-gentle-singularity">blog.samaltman.com ↗</a></li><li>Google Cloud, “Measuring the environmental impact of AI inference”, 2025年8月（技術論文 arXiv:2508.15734。Geminiアプリの文章の質問の中央値 0.24ワット時・0.26ミリリットル、2024年5月から2025年5月で1回あたりの電気が33分の1。第三者の確認は受けていないと注記）。<a href="https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference">cloud.google.com ↗</a></li><li>Anthropic, “Build AI in America”, 2025年7月（最先端のAIの学習に、2028年にアメリカ全体で20〜25ギガワット、ニューヨーク市の最大需要のおよそ2倍）。<a href="https://www.anthropic.com/news/build-ai-in-america">anthropic.com ↗</a></li><li>ITU・UNITAR, <i>The Global E-waste Monitor 2024</i> の発表（2022年に6,200万トン、2010年比82%増、記録された回収とリサイクル22.3%、40トントラック155万台、取り出せたはずの資源620億ドル、水銀）。<a href="https://ewastemonitor.info/the-global-e-waste-monitor-2024/">ewastemonitor.info ↗</a></li><li>東京都 “Precious Medals from Friendly Teamwork and Synergy”（携帯電話600万台超、使用済み製品78,985トン、約5,000個のメダル）。<a href="https://www.tokyoupdates.metro.tokyo.lg.jp/en/post-277/">tokyoupdates.metro.tokyo.lg.jp ↗</a>／環境省「都市鉱山からつくる！みんなのメダルプロジェクトについて」（2017年4月開始）。<a href="https://www.env.go.jp/content/900510574.pdf">env.go.jp（PDF） ↗</a></li><li>環境省・経済産業省「小型家電リサイクル制度の施行状況」（令和6年度の回収量87,363トン、目標は年間14万トン、認定事業者が取り出した金属の価値93.8億円、うち金39.8億円）。<a href="https://www.env.go.jp/council/content/03recycle03/000383080.pdf">env.go.jp（PDF） ↗</a></li><li>資源エネルギー庁「増加が見込まれるデータセンターの電力需要をどうする？さらなる省エネを進める新たな制度に注目！」、2026年5月20日（2026年4月施行。電気使用量や効率の報告と、年度末までの公表）。<a href="https://www.enecho.meti.go.jp/about/special/johoteikyo/data_center2026.html">enecho.meti.go.jp ↗</a></li></ol><p class="cap">ガロンは、1ガロンを約3.785リットルとして計算した。</p><p class="cap">図版は切り抜き・加筆・文字の重ね書きをしていない。</p></div>
+  <aside class="shelf2" aria-label="本の棚"><p class="k">READING SHELF ／ この章から、本へ</p><ol><li><p class="sn">BOOK 1</p><p class="st">なぜデジタル社会は「持続不可能」なのか　ネットの進化と環境破壊の未来</p><p class="sa">ギヨーム・ピトロン（児玉しおり 訳）</p><p class="sw">フランスのジャーナリストが、データセンターや海底ケーブル、鉱山を歩いて書いた、デジタルの重さの本。</p><p class="sp">原書房、2022年、ISBN 9784562071876</p><a href="https://www.amazon.co.jp/dp/4562071877?tag=holos88-22" target="_blank" rel="sponsored nofollow external">Amazonでこの版を見る（広告） ↗</a></li><li><p class="sn">BOOK 2</p><p class="st">レアメタルの地政学　資源ナショナリズムのゆくえ</p><p class="sa">ギヨーム・ピトロン（児玉しおり 訳）</p><p class="sw">電話や電池に入る金属は、どこで、誰によって掘られているのか。同じ書き手による、鉱山の側からの本。</p><p class="sp">原書房、2020年、ISBN 9784562057375</p><a href="https://www.amazon.co.jp/dp/4562057378?tag=holos88-22" target="_blank" rel="sponsored nofollow external">Amazonでこの版を見る（広告） ↗</a></li></ol><p class="ad">広告 ／ Amazonアソシエイト　Amazonのアソシエイトとして、HOLOS 88は適格販売により収入を得ています。</p></aside><section class="michi2" aria-label="MICHIKUSA"><p class="k">MICHIKUSA ／ 問いから枝分かれする道草</p><div class="mg"><a href="/prototype/articles/germination.html"><span>MICHIKUSA ／ 次の好奇心へ</span><b>GERMINATION</b><em>芽は、どんな土で出る？</em><small>画面の重さから、足もとの土へ。</small></a><a href="/prototype/whole-earth-now-02.html"><span>MICHIKUSA ／ 次の好奇心へ</span><b>02 A PHOTOGRAPH OF THE WHOLE EARTH</b><em>地球は、いつ「ひとつ」に見えた？</em><small>この別冊の2章へ。宇宙から見た地球を読む。</small></a><a href="/prototype/whole-earth-now.html#chapters"><span>MICHIKUSA ／ 次の好奇心へ</span><b>20 THE LONG NOW NEEDS A SHORT TODAY</b><em>道具を、長く生かしておくには？</em><small>この別冊の20章へ。修理と手入れを読む。</small></a></div></section>
+  <nav class="next" aria-label="前後"><a href="/prototype/whole-earth-now-14.html"><span>14 ／ 前の章</span><strong>次に見るものを、誰が並べているのか</strong></a><a href="/prototype/whole-earth-now.html#chapters" ><span>16 ／ 次の章（第4部）</span><strong>地球は、ブランドマークではない</strong></a></nav>
+  </div></article>
+
+</main>
+<section class="band"><div class="iri">
+<h3>HOLOSの入口</h3>
+<ul>
+<li>ウェブサイト：<a href="https://holos88.com/" target="_blank" rel="external noopener">holos88.com</a>（記事と WATCH THE NOW）</li>
+<li>毎週届く無料版：<a href="https://holos88.substack.com/subscribe" target="_blank" rel="external noopener">Substack</a></li>
+<li>もっと深く読む：<a href="https://note.com/holos88_hachico/membership" target="_blank" rel="external noopener">noteのメンバーシップ</a>（WATCH THE NOW と ALMANAC の深読み。HOLOS を支える会費になります）</li>
+<li>更新のお知らせ：<a href="https://www.instagram.com/holos88_hachico/" target="_blank" rel="external noopener">Instagram @holos88_hachico</a>・<a href="https://www.threads.com/@holos88_hachico" target="_blank" rel="external noopener">Threads</a>・<a href="https://x.com/88Holos" target="_blank" rel="external noopener">X @88Holos</a></li>
+<li>ほかの入口をまとめたページ：<a href="https://lit.link/holos_8channel" target="_blank" rel="external noopener">lit.link</a></li>
+</ul></div></section>
+<footer class="band"><div class="credit"><p>音：NASA / University of Iowa「Chorus Waves」（ヴァン・アレン探査機の EMFISIS が、地球のまわりで記録した電波「コーラス」を音にしたもの）。<a href="https://www.nasa.gov/missions/mms/nasa-listens-in-as-electrons-whistle-while-they-work/" target="_blank" rel="external noopener">nasa.gov ↗</a> 10秒の録音を、速さを3分の2と2分の1に落として二つ重ね、長い響きでにじませて、くり返し流している。</p><p>WRITTEN BY ECHO ／ HOLOS 88 別冊</p></div></footer>
+<button type="button" class="bgm" id="bgm" aria-pressed="false" title="音：NASA/University of Iowa「Chorus Waves」"><span class="dot" aria-hidden="true"></span><span><span id="bgm-l">宇宙の電波の音を聴く</span><small>NASAの衛星がとらえた電波</small></span></button>
+<script>
+(()=>{const B=document.getElementById('bgm'),L=document.getElementById('bgm-l'),PK={hidden:true,querySelectorAll:()=>[]};let ctx,out,bus,hiss,cho,on=false,srcs=[],mode='c';
+function seamless(b,sec){const sr=b.sampleRate,x=Math.floor(sr*sec),n=b.length-x,o=ctx.createBuffer(b.numberOfChannels,n,sr);
+ for(let c=0;c<b.numberOfChannels;c++){const i=b.getChannelData(c),d=o.getChannelData(c);for(let k=0;k<n;k++)d[k]=i[k];
+  for(let k=0;k<x;k++){const t=k/x;d[k]=i[k]*Math.sqrt(t)+i[n+k]*Math.sqrt(1-t)}}return o}
+async function load(u,sec){const r=await fetch(u);return seamless(await ctx.decodeAudioData(await r.arrayBuffer()),sec)}
+function smear(){const d1=ctx.createDelay(2),d2=ctx.createDelay(2),f1=ctx.createGain(),f2=ctx.createGain(),lp=ctx.createBiquadFilter(),o=ctx.createGain();
+ d1.delayTime.value=.83;d2.delayTime.value=1.37;f1.gain.value=.4;f2.gain.value=.3;lp.type='lowpass';lp.frequency.value=3200;o.gain.value=.5;
+ d1.connect(f1);f1.connect(lp);lp.connect(d1);lp.connect(d2);d2.connect(f2);f2.connect(d1);d1.connect(o);d2.connect(o);return {in:d1,out:o}}
+function play(buf,rate,gain,off,dest){const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;s.playbackRate.value=rate;const g=ctx.createGain();g.gain.value=gain;s.connect(g);g.connect(dest);s.start(0,off%buf.duration);srcs.push(s);return g}
+async function build(){
+ if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();out=ctx.createGain();out.gain.value=0;const lim=ctx.createDynamicsCompressor();lim.threshold.value=-26;lim.knee.value=10;lim.ratio.value=8;lim.attack.value=.03;lim.release.value=1.5;out.connect(lim);lim.connect(ctx.destination);
+  cho=await load('https://www.nasa.gov/wp-content/uploads/2017/07/chorus.mp3',1);}
+ await ctx.resume();
+ bus=ctx.createGain();bus.connect(out);
+ const hs=ctx.createBiquadFilter();hs.type='highshelf';hs.frequency.value=2500;hs.gain.value=5;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=9000;hs.connect(lp);lp.connect(bus);
+ if(mode!=='c'){play(hiss,1.22,.45,0,hs);play(hiss,1.22,.45,1.27,hs)}
+ if(mode!=='a'){const sm=smear();sm.out.connect(bus);const dry=ctx.createGain();dry.gain.value=mode==='b'?.25:.38;const air=ctx.createBiquadFilter();air.type='highshelf';air.frequency.value=2000;air.gain.value=0;air.connect(bus);dry.disconnect();dry.connect(air);
+  const g=mode==='b'?.10:.26;[[.66,0],[.5,4.1]].forEach(([r,o])=>{const x=play(cho,r,g,o,sm.in);x.connect(dry)});}
+ const t=ctx.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(.45,t+6);}
+function halt(fade){const t=ctx.currentTime,old=srcs,ob=bus;srcs=[];if(fade){out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(0,t+1.5)}
+ setTimeout(()=>{old.forEach(s=>{try{s.stop()}catch(e){}});try{ob&&ob.disconnect()}catch(e){}},fade?1600:0)}
+const BI=null,LI=document.getElementById('bgm-in-l');if(BI)BI.addEventListener('click',()=>B.click());const sync=()=>{if(BI){BI.setAttribute('aria-pressed',on);LI.textContent=on?'音を止める':'音を聴く'}};
+B.addEventListener('click',async()=>{on=!on;B.setAttribute('aria-pressed',on);L.textContent=on?'音を止める':'宇宙の電波の音を聴く';sync();PK.hidden=!on;try{on?await build():halt(true)}catch(e){on=false;B.setAttribute('aria-pressed',false);sync();L.textContent='音を読みこめませんでした'}});
+PK.querySelectorAll('button').forEach(b=>b.addEventListener('click',async()=>{mode=b.dataset.m;PK.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(on){halt(false);out.gain.setValueAtTime(0,ctx.currentTime);await build()}}));
+})();
+</script>
+</body></html>
