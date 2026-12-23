@@ -599,7 +599,7 @@ const CONSMSG={
  family:{火:'家族や人間関係は、自分の考えを言いやすい日です。言い方だけ、やわらかくしましょう。',風:'家族や人間関係は、しばらく話していない人に連絡するのに合う日です。',地:'家族や人間関係は、小さな約束を守ることが、信頼につながる日です。',水:'家族や人間関係は、相手の気持ちに気づきやすい日です。自分の気持ちも、同じくらい大切にしましょう。'},
  other:{火:'気になっていることは、思いきって手をつけると軽くなる日です。まず一つ、小さく始めてみましょう。',風:'気になっていることは、だれかに話すと整理しやすい日です。',地:'気になっていることは、紙に書き出すと、落ち着いて考えやすい日です。',水:'気になっていることは、答えを急がなくてよい日です。今日は、気持ちを休めることを先にしましょう。'},
  health:{火:'健康は、体を動かすと気分も上向きやすい日です。がんばりすぎには気をつけましょう。',風:'健康は、予定がつまって疲れがたまりやすい日です。合間に、深く息をしましょう。',地:'健康は、食事と睡眠をととのえるのに合う日です。いつもより少し早く休みましょう。',水:'健康は、冷えや疲れを感じやすい日です。温かいものを飲んで、体を休めましょう。'}};
-function consDl(e,wrap){const ks=CONS.filter(c=>e?.cons?.[c.k]);if(!ks.length)return'';const el=SIGN_EL[Math.floor(longitudes(new Date()).Moon/30)%4];
+function consDl(e,wrap){const ks=CONS.filter(c=>e?.cons?.[c.k]);if(!ks.length)return'';const el=moonDay(new Date()).el;
   const h=ks.map(c=>`<dt>気になっていること（${c.ja}）</dt><dd>${CONSMSG[c.k][el]}</dd>`).join('');return wrap?`<dl style="margin-top:14px">${h}</dl>`:h}
 const consTxt=e=>CONS.filter(c=>e?.cons?.[c.k]).map(c=>c.ja).join('・');
 const KINDS={plan:'予定',visit:'受診',med:'薬',test:'検査',event:'できごと'};
@@ -649,8 +649,6 @@ let bg=(()=>{try{return localStorage.getItem('holos-bg')==='black'?'black':'pape
 const dark=()=>bg==='black';
 const isDusk=()=>forceNight!==null?forceNight:(h=>h>=17||h<5)(new Date().getHours());
 
-// moon age (days since new moon), approximate
-const moonAge=s=>{const jd=parse(s).getTime()/864e5+2440587.5;return((jd-2451550.1)/29.530588%1+1)%1*29.530588};
 
 // ---------- 28-day moon calendar ----------
 const A=(i,f=0)=>((i+f)/28)*Math.PI*2-Math.PI/2;
@@ -666,10 +664,10 @@ function drawCal(d,ci){
  for(let i=0;i<28;i++){const date=add(s0,i),e=d.entries[date],[tx,ty]=P(A(i,.5),178),[ux,uy]=P(A(i),172),[vx,vy]=P(A(i),184);
   h+=`<line x1="${ux}" y1="${uy}" x2="${vx}" y2="${vy}" stroke="var(--ink)" stroke-opacity="${i%7?'.2':'.5'}"/>`;
   // moon & sekki, faint
-  const ag=moonAge(date),ag2=moonAge(add(date,1));const[mx,my]=P(A(i,.5),194);
-  if(ag2<ag)h+=`<circle cx="${mx}" cy="${my}" r="3.4" fill="var(--ink)" opacity=".55"/>`;
-  else if(ag<14.77&&ag2>=14.77)h+=`<circle cx="${mx}" cy="${my}" r="3.4" fill="none" stroke="var(--ink)" opacity=".6"/>`;
-  const dd=parse(date),sk=SEKKI.find(([m,day])=>dd.getMonth()+1===m&&dd.getDate()===day);
+  const dt0=parse(date),nmoon=phaseHit(dt0,0),fmoon=phaseHit(dt0,180);const[mx,my]=P(A(i,.5),194);
+  if(nmoon)h+=`<circle cx="${mx}" cy="${my}" r="3.4" fill="var(--ink)" opacity=".55"/>`;
+  else if(fmoon)h+=`<circle cx="${mx}" cy="${my}" r="3.4" fill="none" stroke="var(--ink)" opacity=".6"/>`;
+  const k1=Math.floor(sunSekki(dt0)/3),k0=Math.floor(sunSekki(parse(add(date,-1)))/3),sk=k1!==k0&&[0,0,SEK24[k1]];
   if(sk){const[sx,sy]=P(A(i,.5),208);h+=`<text class="sk" x="${sx}" y="${sy+2.5}" text-anchor="middle">${sk[2]}</text>`}
   if(i%7===0){const[lx,ly]=P(A(i,.1),164);h+=`<text class="sk" x="${lx}" y="${ly+2.5}" text-anchor="middle" style="font-family:var(--serif);font-style:italic">${short(date)}</text>`}
   if(e){BODY.forEach((b,j)=>{const v=e.body?.[b.k];if(v)h+=`<path d="${seg(i,R[j],9)}" fill="none" stroke="${css(b.v)}" stroke-width="${5+v*1.4}" opacity="${[0,.28,.58,.95][v]}"/>`});
@@ -831,6 +829,19 @@ function lastNewMoon(now,LF=longitudes){ // walk back to the last time elongatio
       let a=t2.getTime(),b=t.getTime();for(let k=0;k<30;k++){const m=(a+b)/2,em=elong(LF(new Date(m)));if(em>180)a=m;else b=m}return new Date(b)}
     t=t2;e=e2}
   return null}
+// その日の月と太陽（1日の中で表示が変わらないように、日で決める）
+// 月の星座＝正午の空。新月・満月の日は、その瞬間の空。満月などの名前は、その瞬間をふくむ日だけにつける。
+const dayStart=n=>new Date(n.getFullYear(),n.getMonth(),n.getDate()),dayEnd=n=>new Date(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1).getTime()-1);
+const half=(a,b,before)=>{for(let i=0;i<30;i++){const m=(a+b)/2;if(before(m))a=m;else b=m}return new Date(b)};
+function phaseHit(now,g){const a=dayStart(now).getTime(),b=dayEnd(now).getTime(),f=t=>((elong(longitudes(new Date(t)))-g+540)%360)-180;return f(a)<0&&f(b)>=0?half(a,b,t=>f(t)<0):null}
+function moonDay(now){
+  const a=dayStart(now),b=dayEnd(now),noon=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12),sg=t=>Math.floor(longitudes(new Date(t)).Moon/30);
+  let ph='',ref=noon;for(const[g,n]of[[0,'新月'],[90,'上弦の月'],[180,'満月'],[270,'下弦の月']]){const t=phaseHit(now,g);if(t){ph=n;if(g%180===0)ref=t}}
+  if(!ph){const e=elong(longitudes(noon));ph=e<67.5?'三日月':e<180?'満ちていく月':e<292.5?'欠けていく月':'有明の月'}
+  const s0=sg(a),s1=sg(b),sign=sg(ref),move=s0!==s1?half(a.getTime(),b.getTime(),t=>sg(t)===s0):null;
+  const mh=move?new Date(move.getTime()+18e5).getHours():0,late=move&&mh===0&&move.getHours()===23;
+  return{ph,ref,sign,el:SIGN_EL[sign%4],note:move?`月は${late?'夜中の12':mh}時ごろ、${SIGNS[s0]}から${SIGNS[s1]}へ移ります。`:''}}
+const sunSekki=now=>{const s=longitudes(dayEnd(now)).Sun;return Math.floor((((s-315)%360+360)%360)/5)}; // 節気と候は、その瞬間をふくむ日のはじめから
 function lastMoonReturn(now,natMoon,LF=longitudes){
   const d=x=>((LF(x).Moon-natMoon)%360+360)%360;let t=new Date(now.getTime()),e=d(t);
   for(let i=0;i<30*4;i++){const t2=new Date(t.getTime()-6*3600e3),e2=d(t2);if(e2>e+180){let a=t2.getTime(),b=t.getTime();for(let k=0;k<30;k++){const m=(a+b)/2;if(d(new Date(m))>180)a=m;else b=m}return new Date(b)}t=t2;e=e2}
@@ -861,7 +872,7 @@ const READINGS={
  rain:['ひとりの時間がほしい日','「浸りたい」を選んだ日は、人と会うより、自分の気持ちと向き合いたい日だったのですね。今夜は、温かいものを飲んで、ゆっくりすごしてください。']};
 function tomorrowLine(){const t=new Date();t.setDate(t.getDate()+1);t.setHours(12,0,0,0);const bd=baseDate();
   if(birthBase(bd)){const n=personalDay(bd,t);return`明日のあなたの数は${n}。明日は、${NUMMSG[n]}`}
-  const mk=Math.floor(longitudes(t).Moon/30),el=SIGN_EL[mk%4];return`明日の月は${SIGNS[mk]}、${el}のエレメント。${TMR[el]}`}
+  const{sign:mk,el}=moonDay(t);return`明日の月は${SIGNS[mk]}、${el}のエレメント。${TMR[el]}`}
 const MONTH_MSG={火:'何かを始めるのに合う月です。',風:'人と会ったり、話したりすることから何かが動きそうな月です。',地:'暮らしや身のまわりを整えるのに合う月です。',水:'自分の気持ちを大切にしたい月です。'};
 const TMR={火:'気持ちが前に向きやすい日です。',風:'人と話すと、ものごとが進みやすい日です。',地:'手を動かして、こつこつ進めるのが合う日です。',水:'気持ちを大切にして、ゆっくり進むのが合う日です。'};
 const AFF=['よくやった、わたし。','今日はこれで十分。','明日もわたしの味方でいる。'];
@@ -892,9 +903,9 @@ const red=n=>{while(n>9)n=String(n).split('').reduce((a,c)=>a+ +c,0);return n};
 function personalDay(birthDate,now){const[,bm,bd]=birthDate.split('-').map(Number);const py=red(bm+bd+String(now.getFullYear()).split('').reduce((a,c)=>a+ +c,0));const pm=red(py+now.getMonth()+1);return red(pm+now.getDate())}
 function natalLon(date){return longitudes(birthUTC(date))}
 function dailySky(birthDate,now){
-  const nat=natalLon(birthDate),tr=longitudes(now),bb=birthBase(birthDate);
+  const nat=natalLon(birthDate),mdy=moonDay(now),tr=longitudes(mdy.ref),bb=birthBase(birthDate);
   let best=null;for(const t of ['Sun','Moon']){const dd=Math.abs(((tr.Moon-nat[t]+540)%360)-180);for(const[a,name,orb]of ASP){const off=Math.abs(dd-a);if(off<=orb&&(!best||off<best.off))best={t,name,off}}}
-  const mk=Math.floor(tr.Moon/30),mel=SIGN_EL[mk%4],top=topEls(bb);
+  const mk=mdy.sign,mel=mdy.el,top=topEls(bb);
   const elLine=top.includes(mel)?`今日の月は${SIGNS[mk]}で、${mel}のエレメント。あなたの生まれた日の空に多い${mel}と同じなので、いつもの自分のままで動きやすい日です。`:`今日の月は${SIGNS[mk]}で、${mel}のエレメント。あなたの生まれた日の空に多い${top}とはちがう性質なので、いつもとちがう気分を楽しめます。`;
   const mr=lastMoonReturn(now,nat.Moon),mrEl=mr?SIGN_EL[Math.floor(longitudes(mr).Sun/30)%4]:null;
   return{mr,mrEl,asc:ascOf(birthDate),nat,tr,best,asp:best?ASPMSG[best.t+'-'+best.name]:'今日の月は、生まれた日の太陽とも月とも、とくに強い角度をつくっていません。ふだんどおりの一日になりそうです。',elLine,num:personalDay(birthDate,now)}}
@@ -913,7 +924,7 @@ function drawFortune(d){
   const bd=baseDate();
   if(!birthBase(bd)||(editBirth&&demo==='mine')){box.innerHTML='<div class="fortune"><h3>あなたの今日の星まわり</h3><p class="en">Your sky today</p><p style="margin:0;font-size:15px">生まれた日を入れると、毎日、生まれた日の空と今日の空を重ねた読みが届きます。</p>'+birthForm()+'</div>';box.firstElementChild.insertAdjacentHTML('beforeend',consDl(e,true));return}
   const f=dailySky(bd,new Date());
-  box.innerHTML=`<div class="fortune"><h3>あなたの今日の星まわり</h3><p class="en">Your sky today</p>${wheel(f.nat,f.tr,f.best,f.asc)}<dl><dt>月とあなたの星</dt><dd>${f.asp}</dd><dt>今日の月</dt><dd>${f.elLine}</dd>${consDl(e)}<dt>今日の数（数秘のパーソナルデー）</dt><dd><b>${f.num}</b>${NUMMSG[f.num]}</dd>${f.mr?`<dt>あなたの今月（ムーンリターン）・有料版の見本</dt><dd>${f.mr.getMonth()+1}月${f.mr.getDate()}日に、月が生まれた日の月の位置に戻りました。そこから${Math.floor((new Date()-f.mr)/864e5)+1}日目です。今月のあなたは${f.mrEl}のエレメントの月。${MONTH_MSG[f.mrEl]}</dd>`:''}</dl><p class="fine">見本の値です。星の位置はこのアプリの中で計算していて、天文暦の検算はまだです。${/^\d{2}:\d{2}$/.test(bTime())?'生まれた時刻を入れて計算しています。':'生まれた時刻がわからないときは、正午としています。'}「今日の数」は、数秘のパーソナルデーの出し方で出した、あなたの今日の数です。${demo!=='mine'?'見本では、架空の生まれた日を使っています。':''}${demo==='mine'?'<button type="button" id="birthEdit" style="margin-top:8px">生まれた日を変える</button>':''}</p></div>`}
+  box.innerHTML=`<div class="fortune"><h3>あなたの今日の星まわり</h3><p class="en">Your sky today</p>${wheel(f.nat,f.tr,f.best,f.asc)}<dl><dt>月とあなたの星</dt><dd>${f.asp}</dd><dt>今日の月</dt><dd>${f.elLine}</dd>${consDl(e)}<dt>今日の数（数秘のパーソナルデー）</dt><dd><b>${f.num}</b>${NUMMSG[f.num]}</dd>${f.mr?`<dt>あなたの今月（ムーンリターン）・有料版の見本</dt><dd>${f.mr.getMonth()+1}月${f.mr.getDate()}日に、月が生まれた日の月の位置に戻りました。そこから${Math.floor((new Date()-f.mr)/864e5)+1}日目です。今月のあなたは${f.mrEl}のエレメントの月。${MONTH_MSG[f.mrEl]}</dd>`:''}</dl><p class="fine">星の位置はこのアプリの中で計算し、NASA の天文データと照らし合わせて確かめています。${/^\d{2}:\d{2}$/.test(bTime())?'生まれた時刻を入れて計算しています。':'生まれた時刻がわからないときは、正午としています。'}「今日の数」は、数秘のパーソナルデーの出し方で出した、あなたの今日の数です。${demo!=='mine'?'見本では、架空の生まれた日を使っています。':''}${demo==='mine'?'<button type="button" id="birthEdit" style="margin-top:8px">生まれた日を変える</button>':''}</p></div>`}
 
 document.addEventListener('click',e=>{if(e.target.id==='birthSet'){const v=$('#birthIn').value;if(!birthBase(v)){toast('1900年から2099年の日付を選んでください');return}birth=v;btime=$('#btimeIn').value;bpref=$('#bprefIn').value;ls('holos-star-birth',birth);ls('holos-star-btime',btime);ls('holos-star-bpref',bpref);editBirth=false;render();toast('星まわりを出しました')}
  if(e.target.id==='birthEdit'){editBirth=true;render()}
@@ -969,19 +980,19 @@ const TONE_MEAN=['','目的を決める','向き合う・試される','動か�
 function almanac(now){
   const y=now.getFullYear(),m=now.getMonth()+1,d=now.getDate(),wd='日月火水木金土'[now.getDay()],WE=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][now.getDay()];
   const lon=longitudes(now),prev=longitudes(new Date(now.getTime()-864e5));
-  const rel=(((lon.Sun-315)%360)+360)%360,k=Math.floor(rel/5),si=Math.floor(k/3),sek=SEK24[si],kou=KOU[k],pos=['初候','次候','末候'][k%3];
+  const k=sunSekki(now),si=Math.floor(k/3),sek=SEK24[si],kou=KOU[k],pos=['初候','次候','末候'][k%3];
   const L0=(315+si*15)%360,L1=(L0+15)%360,L2=(L0+30)%360,nx=SEK24[(si+1)%24],nx2=SEK24[(si+2)%24];
-  const t0=crossSun(L0,now.getTime(),-1),t1=crossSun(L1,now.getTime(),1),t2=t1&&crossSun(L2,t1.getTime()+864e5,1);
+  const t0=crossSun(L0,dayEnd(now).getTime(),-1),t1=crossSun(L1,dayEnd(now).getTime(),1),t2=t1&&crossSun(L2,t1.getTime()+864e5,1);
   const ji=((jdn(y,m,d)+49)%60+60)%60,kan='甲乙丙丁戊己庚辛壬癸'[ji%10]+'子丑寅卯辰巳午未申酉戌亥'[ji%12];
-  const e=elong(lon),PH=['新月','三日月','上弦の月','満ちていく月','満月','欠けていく月','下弦の月','有明の月'],ph=PH[Math.floor(((e+22.5)%360)/45)];
+  const mdy=moonDay(now),ph=mdy.ph;
   const nm=lastNewMoon(now),age=nm?((now-nm)/864e5).toFixed(1):'';
-  const ms=Math.floor(lon.Moon/30),mel=SIGN_EL[ms%4],ss=Math.floor(lon.Sun/30);
+  const ms=mdy.sign,mel=mdy.el,ss=Math.floor(longitudes(dayEnd(now)).Sun/30);
   const retro=Object.keys(PL_JA).filter(p=>((lon[p]-prev[p]+540)%360)-180<0).map(p=>PL_JA[p]);
   const digs=`${y}${pad(m)}${pad(d)}`;let u=[...digs].reduce((a,c)=>a+ +c,0);const usteps=[u];while(u>9){u=[...String(u)].reduce((a,c)=>a+ +c,0);usteps.push(u)}
   const kin=kinOf(y,m,d),seal=SEALS[(kin-1)%20],tone=(kin-1)%13+1,wsKin=((kin-tone)%260+260)%260+1,wsSeal=SEALS[(wsKin-1)%20];
   let tzSvg='<svg class="tz" viewBox="0 0 130 200" role="img" aria-label="ツォルキン260日の表。今日はKIN '+kin+'">';for(let k=1;k<=260;k++){const c=Math.floor((k-1)/20),r=(k-1)%20,inW=((k-wsKin+260)%260)<13;tzSvg+=`<rect x="${c*10+1}" y="${r*10+1}" width="8" height="8" rx="1.5" fill="${k===kin?'var(--ink)':inW?'var(--soft)':'var(--line)'}"${k!==kin&&inW?' fill-opacity=".55"':''}/>`}tzSvg+='</svg>';
   // arc: three solar terms across 30 degrees, sun where it is now; moon phases inside the window
-  const W=320,X=a=>20+(a/30)*(W-40),Y=a=>{const u=a/30;return 118-4*92*u*(1-u)},ang=((lon.Sun-L0)%360+360)%360;
+  const W=320,X=a=>20+(a/30)*(W-40),Y=a=>{const u=a/30;return 118-4*92*u*(1-u)},ang=Math.max(0,((lon.Sun-L0+540)%360)-180);
   const win0=t0?t0.getTime():now-15*864e5,win1=t2?t2.getTime():now+30*864e5;
   const phs=[];[[0,'NEW MOON'],[180,'FULL MOON']].forEach(([g,lab])=>{let t=crossMoon(g,win0-864e5);while(t&&t.getTime()<win1){const a=((longitudes(t).Sun-L0)%360+360)%360;if(a<=30)phs.push([a,lab,t,g]);t=crossMoon(g,t.getTime()+2*864e5)}});
   let svg=`<svg class="arc" viewBox="0 -28 ${W} 188" role="img" aria-label="太陽の黄経と節気、新月と満月"><line class="fn" x1="20" y1="118" x2="${W-20}" y2="118"/><path class="ln" d="M${X(0)} ${Y(0)} Q ${X(15)} ${118-2*92} ${X(30)} ${Y(30)}"/>`;
@@ -995,9 +1006,9 @@ function almanac(now){
   <p class="kou"><small>${pos}</small><ruby>${kou[0]}<rt>${kou[1]}</rt></ruby></p>
   <p class="ex">七十二候は「${kou[1]}」。${SEK_MOOD[sek]}</p><details class="why"><summary>What's this?</summary><p>二十四節気は、一年を24に分けた季節の名前。それをさらに5日ほどずつ3つ（初候・次候・末候）に分けたのが七十二候です。いまの日本の七十二候は、明治のはじめの暦（略本暦）のものです。</p></details>
   ${svg}
-  <p class="ex">黒い丸が今日の太陽。次の節気「${nx}」まで、あと${t1?Math.max(0,Math.ceil((t1-now)/864e5)):''}日。</p><details class="why"><summary>What's this?</summary><p>太陽は一年かけて、空の通り道（黄道）を一周します。その位置を角度で表したのが黄経で、15°進むごとに節気が一つ変わります。大きな黒い丸が今日の太陽、小さな黒い丸が新月、白い丸が満月です。</p></details>
+  <p class="ex">黒い丸が今日の太陽。次の節気「${nx}」まで、あと${t1?Math.round((dayStart(t1)-dayStart(now))/864e5):''}日。</p><details class="why"><summary>What's this?</summary><p>太陽は一年かけて、空の通り道（黄道）を一周します。その位置を角度で表したのが黄経で、15°進むごとに節気が一つ変わります。大きな黒い丸が今日の太陽、小さな黒い丸が新月、白い丸が満月です。</p></details>
   <div class="facts">
-   <div><small>Moon　月</small><p>${ph}・${SIGNS[ms]}の月</p><em>${PH_MEAN[ph]}月は${SIGNS[ms]}（${mel}）。${MOON_SIGN_MEAN[ms]}</em><details class="why"><summary>What's this?</summary><p>月齢は、新月の日から数えた日数で、約29.5日でひとめぐりします。月は2日半ほどで次の星座へ移ります。火・地・風・水は、12の星座を四つの性質に分けたものです。</p></details></div>
+   <div><small>Moon　月</small><p>${ph}・${SIGNS[ms]}の月</p><em>${PH_MEAN[ph]}月は${SIGNS[ms]}（${mel}）。${MOON_SIGN_MEAN[ms]}${mdy.note}</em><details class="why"><summary>What's this?</summary><p>月齢は、新月の日から数えた日数で、約29.5日でひとめぐりします。月は2日半ほどで次の星座へ移ります。火・地・風・水は、12の星座を四つの性質に分けたものです。</p></details></div>
    <div><small>Sun　太陽</small><p>${SIGNS[ss]}の太陽${retro.length?'　'+retro.join('・')+'が逆行中':''}</p><em>今日の空は、${SUN_SIGN_MEAN[ss]}${retro.length?'逆行中の星もあり、先へ急ぐより、いまあるものを見直したり深めたりするのに向く日とされます。':'まっすぐ前へ進めやすい日とされます。'}</em><details class="why"><summary>What's this?</summary><p>太陽は1か月ほどで次の星座へ移ります。逆行は、地球から見ると星が星座の中を後ろへ戻っていくように見える時期のことです。星が本当に戻るわけではありません。</p></details></div>
    <div><small>East　干支</small><p>${kan}（${['きのえ','きのと','ひのえ','ひのと','つちのえ','つちのと','かのえ','かのと','みずのえ','みずのと'][ji%10]}${['ね','うし','とら','う','たつ','み','うま','ひつじ','さる','とり','いぬ','い'][ji%12]}）の日</p><em>${STEM_EL[ji%10]===BR_EL[ji%12]?`五行では「${STEM_EL[ji%10]}」が重なる日。${GOGYO[STEM_EL[ji%10]]}力が強く出やすいとされます。`:`五行では「${STEM_EL[ji%10]}」と「${BR_EL[ji%12]}」の日。${GOGYO[STEM_EL[ji%10]]}ことと、${GOGYO[BR_EL[ji%12]]}ことが合わさる日とされます。`}</em><details class="why"><summary>What's this?</summary><p>干支は、十干（甲・乙・丙…）と十二支（子・丑・寅…）を組み合わせた60の名前。年だけでなく日にもあり、60日でひとめぐりします。五行は、木・火・土・金・水の五つで、ものごとを見る東洋の考え方です。</p></details></div>
    <div><small>Number　今日の数</small><p>${u}</p><em>${UD_MEAN[u]}</em><details class="why"><summary>What's this?</summary><p>数秘の数え方で、今日の日付の数字を全部足して一桁にした数です（${[...digs].join('+')}＝${usteps.join('→')}）。だれにとっても同じ「今日の数」です。</p></details></div>
