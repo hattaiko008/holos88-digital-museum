@@ -274,6 +274,30 @@ nav.top a.l{font:700 14px/1 var(--g);text-decoration:none}
  .story .big:not(.b2){font-size:clamp(28px,3.3vw,48px)}
 }
 </style>
+<style>
+/* 解説は、押すとひらく（12/23 ECHO「今の人、解説読まないから」） */
+.mo{margin:10px 0 0}.mo>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;font:700 14px/1.5 var(--g);border-bottom:1px solid currentColor}
+.mo>summary::-webkit-details-marker{display:none}.mo>summary::after{content:"+";font:800 18px/1 var(--h)}.mo[open]>summary::after{content:"−"}
+.mo>summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.mo>p,.mo>ul{margin-top:14px!important}
+.tie .mo>p,.story .mo>p{margin-bottom:1.2em}
+.meta .mo,.home .mo{margin:0}.meta .mo>summary,.home .mo>summary{display:flex;justify-content:space-between;border:0;font-size:17px;min-height:32px}
+.meta li{align-items:start}.meta .mo>p{margin:6px 0 4px!important}
+.plan .mo{margin:0}
+.stop>p,.row div>p,.plans .lead,.tw th{text-wrap:balance;word-break:auto-phrase}
+.tw{margin:0 0 40px;background:#fff8f1;color:#15213f;padding:8px 18px 14px}
+.tw table{width:100%;border-collapse:collapse;font-family:var(--g)}
+.tw th,.tw td{border-bottom:1px solid rgba(21,33,63,.2);padding:11px 2px;text-align:center;vertical-align:middle}
+.tw thead th{font:600 17px/1.3 var(--m);border-bottom:2px solid #15213f}.tw thead small{display:block;font:500 12px/1.4 var(--g);white-space:nowrap}
+.tw tbody th{text-align:left;font:700 15px/1.5 var(--g);padding-right:8px}.tw tbody small{display:block;font:500 12.5px/1.5 var(--g);color:#4a5470}
+.tw td{width:19%;font-size:20px;line-height:1}.tw thead th:first-child{width:43%}.tw .n{color:#6b7387}
+.tw .tn{margin:12px 0 0;font:500 13px/1.6 var(--g)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.plans .lead .ib{display:inline-block}
+@media(max-width:699px){.stop{display:grid;grid-template-columns:118px minmax(0,1fr);column-gap:20px;grid-template-rows:auto auto auto 1fr;align-items:start}.stop .ph{grid-row:1/5;width:118px;padding:4px;border-radius:20px}.stop .ph img{border-radius:16px}.stop>*:not(.ph){grid-column:2}.stop .t{margin-top:4px}}
+@media(max-width:719px){.row,.row.flip{grid-template-columns:128px minmax(0,1fr);gap:20px;align-items:start}.row .ph,.row.flip .ph{width:128px;order:0;padding:4px;border-radius:22px}.row .ph img{border-radius:18px}.row h3{font-size:23px}}
+@media(max-width:420px){.tw{padding:6px 12px 12px}.tw tbody th{font-size:14px}}
+</style>
 </head>
 <body>
 
@@ -323,15 +347,15 @@ nav.top a.l{font:700 14px/1 var(--g);text-decoration:none}
     <div class="rows">
       <div class="row rv">
         <div class="ph"><img src="img/life/alm.jpg" alt="冬至の日の、今日の暦の画面。ジョージ・イネス《冬の空》、大きな日付、節気と候、太陽の通り道" width="550" height="1100" loading="lazy"></div>
-        <div><h3>今日がどんな日か、わかる。</h3><p>二十四節気と七十二候、月のかたち、干支、13の月の暦。いくつもの暦から、今日がどんな日かをひとことで読みます。暦の仕組みは覚えなくても大丈夫。くわしく知りたい欄だけ、ひらいて読めます。</p></div>
+        <div><h3>今日がどんな日か、わかる。</h3><p>季節、月、干支。いくつもの暦から、今日を読みます。</p><details class="mo"><summary>くわしく</summary><p>二十四節気と七十二候、月のかたち、干支、13の月の暦。いくつもの暦から、今日がどんな日かをひとことで読みます。暦の仕組みは覚えなくても大丈夫。くわしく知りたい欄だけ、ひらいて読めます。干支や13の月の暦などの意味は、月読からお読みいただけます。</p></details></div>
       </div>
       <div class="row flip rv">
         <div class="ph"><img src="img/star/chart.jpg" alt="星の記録の画面。28の星が灯った星図" width="550" height="1100" loading="lazy"></div>
-        <div><h3>1つ選ぶだけで、<br>記録になる。</h3><p>今日の気持ちは、どれに近いですか。「外へ向かう」「動きたい」「落ち着きたい」「浸りたい」の4つから、1つ選ぶだけです。4つには、昔から世界を形づくるものと考えられてきた火・風・地・水の色がついています。選ぶと、その色の星が星図に1つ灯ります。7日で小さな星座に、28日で1か月の星図に。書く気になれない日は、選ぶだけで十分です。</p></div>
+        <div><h3>1つ選ぶだけで、<br>記録になる。</h3><p>今日の気持ちを、4つから1つ。それが今日の星になります。</p><details class="mo"><summary>くわしく</summary><p>今日の気持ちは、どれに近いですか。「外へ向かう」「動きたい」「落ち着きたい」「浸りたい」の4つから、1つ選ぶだけです。4つには、昔から世界を形づくるものと考えられてきた火・風・地・水の色がついています。選ぶと、その色の星が星図に1つ灯ります。7日で小さな星座に、28日で1か月の星図に。書く気になれない日は、選ぶだけで十分です。</p></details></div>
       </div>
       <div class="row rv">
         <div class="ph"><img src="img/life/rings.jpg" alt="3年分の記録が年輪になった画面" width="550" height="1100" loading="lazy"></div>
-        <div><h3>記録は、あなたの<br>スマホの中だけ。</h3><p>書いた記録は、あなたのスマホ（またはパソコン）の中にだけ保存されます。インターネットの向こうへは送らないので、HOLOS にも、ほかのだれにも見えません。無料の朔は、登録もログインもいりません。<br>続けていくと、1年分の記録が木の年輪のような1枚の図になります。3年続ければ、輪が3つ。去年の今ごろはどうだったか、自分の季節をいつでもふりかえれます。<br>機種を変えるときのために、暮らしの暦には記録の控えをファイルに書き出すボタンがあります。</p></div>
+        <div><h3>記録は、あなたの<br>スマホの中だけ。</h3><p>HOLOS にも、ほかのだれにも見えません。登録もログインもいりません。</p><details class="mo"><summary>くわしく</summary><p>書いた記録は、あなたのスマホ（またはパソコン）の中にだけ保存されます。インターネットの向こうへは送らないので、HOLOS にも、ほかのだれにも見えません。無料の朔は、登録もログインもいりません。<br>続けていくと、1年分の記録が木の年輪のような1枚の図になります。3年続ければ、輪が3つ。去年の今ごろはどうだったか、自分の季節をいつでもふりかえれます。<br>機種を変えるときのために、暮らしの暦には記録の控えをファイルに書き出すボタンがあります。</p></details></div>
       </div>
     </div>
     <p class="needle rv">なんでもない日、ありがとう。</p>
@@ -344,8 +368,8 @@ nav.top a.l{font:700 14px/1 var(--g);text-decoration:none}
   <h2><span class="nb">宇宙の流れと、</span><span class="nb">今日のごはんと、</span><br><span class="nb">あなたの心の奥は、</span><span class="nb">つながっている。</span></h2>
   <ol class="chain" aria-label="つながっているもの"><li>宇宙の流れ</li><li>季節の移ろい</li><li>毎日の暮らし</li><li>食べたもの</li><li>気持ち</li><li>心の奥</li></ol>
   <p><span class="kk">月が満ちて、</span><span class="kk">欠けていく。</span><span class="kk">季節が、</span><span class="kk">少しずつ移っていく。</span><br><span class="kk">その大きな流れの中で、</span><span class="kk">私たちは毎日ごはんを食べて、</span><span class="kk">眠って、</span><span class="kk">人に会って、</span><span class="kk">ときどき落ちこみます。</span></p>
-  <p><span class="kk">今日食べたもの、</span><span class="kk">ゆうべの眠り、</span><span class="kk">ふと浮かんだ気持ち、</span><span class="kk">心のずっと奥にあるもの。</span><br><span class="kk">ばらばらに見えて、</span><span class="kk">ぜんぶ同じ流れの中にあります。</span></p>
-  <p><span class="kk">暦をひらいて、</span><span class="kk">今日を1つ残す。</span><br><span class="kk">それは、</span><span class="kk">大きな流れと自分とを、</span><span class="kk">毎日少しずつ</span><span class="kk">結び直すことです。</span></p>
+  <details class="mo"><summary>つづきを読む</summary><p><span class="kk">今日食べたもの、</span><span class="kk">ゆうべの眠り、</span><span class="kk">ふと浮かんだ気持ち、</span><span class="kk">心のずっと奥にあるもの。</span><br><span class="kk">ばらばらに見えて、</span><span class="kk">ぜんぶ同じ流れの中にあります。</span></p>
+  <p><span class="kk">暦をひらいて、</span><span class="kk">今日を1つ残す。</span><br><span class="kk">それは、</span><span class="kk">大きな流れと自分とを、</span><span class="kk">毎日少しずつ</span><span class="kk">結び直すことです。</span></p></details>
 </div></section>
 
 <section class="story" id="story"><div class="in-w">
@@ -357,10 +381,10 @@ nav.top a.l{font:700 14px/1 var(--g);text-decoration:none}
     </div>
     <div class="tx rv">
       <p><span class="kk">毎日、</span><span class="kk">少しだけ記録をつける。</span><br><span class="kk">それは、</span><span class="kk">自分の心の声に</span><span class="kk">耳をすますこと。</span><br><span class="kk">自分を知る、</span><span class="kk">いちばん最初の一歩です。</span><br><span class="kk">小さな積み重ねは、</span><span class="kk">いつか自分を支える</span><span class="kk">糧になります。</span></p>
-      <p><span class="kk">いつも笑顔でいるのは、</span><span class="kk">しんどい。</span><br><span class="kk">無理に笑わなくていい。</span><br><span class="kk">記録を見返すと、</span><span class="kk">「そういえば、</span><span class="kk">この時期はいつもこうだった」</span><span class="kk">「前はこんなとき、</span><span class="kk">どうしていたかな」と、</span><span class="kk">自分のことが</span><span class="kk">少しずつわかってきます。</span><br><span class="kk">大きな病気をしたときには、</span><span class="kk">回復への手立てにも</span><span class="kk">なってくれます。</span></p>
+      <details class="mo"><summary>つづきを読む</summary><p><span class="kk">いつも笑顔でいるのは、</span><span class="kk">しんどい。</span><br><span class="kk">無理に笑わなくていい。</span><br><span class="kk">記録を見返すと、</span><span class="kk">「そういえば、</span><span class="kk">この時期はいつもこうだった」</span><span class="kk">「前はこんなとき、</span><span class="kk">どうしていたかな」と、</span><span class="kk">自分のことが</span><span class="kk">少しずつわかってきます。</span><br><span class="kk">大きな病気をしたときには、</span><span class="kk">回復への手立てにも</span><span class="kk">なってくれます。</span></p>
       <p><span class="kk">新年に新しくする</span><span class="kk">スケジュール帳も、</span><span class="kk">2月くらいからは</span><span class="kk">すっからかん。</span><br><span class="kk">日記もジャーナリングも</span><span class="kk">続かない。</span><br><span class="kk">そんなことはありませんか？</span><br><span class="kk">自分との対話を続けることが</span><span class="kk">楽しくなるものを、</span><span class="kk">作りたかった。</span></p>
       <p><span class="kk">自分の取扱説明書は、</span><span class="kk">どこにも売っていません。</span><br><span class="kk">これは、</span><span class="kk">三日坊主にもなれない</span><span class="kk">ズボラな私が、</span><span class="kk">私らしく生きるために作った、</span><span class="kk">ガイドであり、</span><span class="kk">ダイアログ（対話）の場所です。</span></p>
-      <p><span class="kk">以前、お受けしていたように、</span><span class="kk">ひとりひとりのご相談に</span><span class="kk">お応えすることは、</span><span class="kk">いまはできません。</span><br><span class="kk">だからこそ、</span><span class="kk">毎日そばに置いて、</span><span class="kk">自分の足元を固めて</span><span class="kk">生きるための道具を</span><span class="kk">作りました。</span></p>
+      <p><span class="kk">以前、お受けしていたように、</span><span class="kk">ひとりひとりのご相談に</span><span class="kk">お応えすることは、</span><span class="kk">いまはできません。</span><br><span class="kk">だからこそ、</span><span class="kk">毎日そばに置いて、</span><span class="kk">自分の足元を固めて</span><span class="kk">生きるための道具を</span><span class="kk">作りました。</span></p></details>
       <p class="last">あなたの毎日にも。</p>
       <p class="sig"><span class="who">HOLOS 発行人</span>hachico</p>
     </div>
@@ -370,7 +394,7 @@ nav.top a.l{font:700 14px/1 var(--g);text-decoration:none}
 <section class="gal"><div class="in-w">
   <div class="hd rv">
     <div class="lt"><h2>1日1枚、<span class="sub">その季節の、どこかの、<br>いつかの絵。</span></h2><p class="small"><span class="ln">絵は節気のあいだ、毎日かわります。私個人の好みが強めで、馬の絵がたくさんです。</span><span class="ln">どれも、世界の美術館がだれでも使えるように公開している絵です。</span></p></div>
-    <div class="lead"><p><span class="kk">いまと同じ季節を、</span><br><span class="kk">どこかの国の、いつかの時代の</span><br><span class="kk">画家が描いた絵です。</span></p><p><span class="kk">忙しなく情報過多な、こんな時代に、</span><br><span class="kk">のどかで美しい風景をながめていると、</span><br><span class="kk">「これでいいんだ」と思えてきます。</span><br><span class="kk">多くを望むよりも、</span><br><span class="kk">足元の暮らしに戻ってこられる。</span><br><span class="kk">そんな絵を、季節ごとに集めています。</span></p></div>
+    <div class="lead"><p><span class="kk">いまと同じ季節を、</span><br><span class="kk">どこかの国の、いつかの時代の</span><br><span class="kk">画家が描いた絵です。</span></p><details class="mo"><summary>つづきを読む</summary><p><span class="kk">忙しなく情報過多な、こんな時代に、</span><br><span class="kk">のどかで美しい風景をながめていると、</span><br><span class="kk">「これでいいんだ」と思えてきます。</span><br><span class="kk">多くを望むよりも、</span><br><span class="kk">足元の暮らしに戻ってこられる。</span><br><span class="kk">そんな絵を、季節ごとに集めています。</span></p></details></div>
   </div>
   <div class="mosaic" id="mosaic"></div>
 </div></section>
@@ -380,17 +404,17 @@ nav.top a.l{font:700 14px/1 var(--g);text-decoration:none}
   <p class="intro rv"><span class="kk">朝ひらいて、</span><span class="kk">昼に1つ選び、</span><span class="kk">夜に読む。</span><br><span class="kk">続けるほど、</span><span class="kk">あとから見えるものが</span><span class="kk">増えていきます。</span></p>
   <svg class="arc" viewBox="0 0 1200 170" aria-hidden="true"><path d="M30 160 Q600 -60 1170 160" fill="none" stroke="#15213f" stroke-width="1.2"/><circle cx="160" cy="105" r="9" fill="#e8692a"/><circle cx="450" cy="52" r="9" fill="#15213f"/><circle cx="750" cy="52" r="9" fill="#15213f"/><circle cx="1040" cy="105" r="9" fill="none" stroke="#15213f" stroke-width="1.6"/></svg>
   <div class="stops">
-    <div class="stop rv"><div class="ph"><img src="img/star/top.jpg" alt="冬至の日の、今日の暦。ジョージ・イネス《冬の空》と大きな日付" width="550" height="1100" loading="lazy"></div><p class="t">Morning</p><h3>朝、ひらく</h3><p>いちばん上に今日の暦。<br>今日という日を、いくつもの見方で読めます。<br>季節の絵／二十四節気と七十二候／太陽の通り道（次の節気まであと何日）／月の形と、月のいる星座／今日の空（太陽の星座、逆行中の星）／干支と五行／今日の数／マヤの暦の紋章と音。<br>気になった欄は「What's this?」で、その見方の成り立ちから読めます。</p></div>
-    <div class="stop rv"><div class="ph"><img src="img/star/skies.jpg" alt="今日のあなたは？ 火・風・地・水の4つの絵から1つを選ぶ画面" width="550" height="1100" loading="lazy"></div><p class="t">Day</p><h3>気持ちを1つ選ぶ</h3><p>今日の気分を、4つから1つ選びます。外へ向かう（火）、動きたい（風）、落ち着きたい（地）、浸りたい（水）。<br>4つのエレメントに呼応した選び方です。<br>暮らしの暦では、睡眠・食事・体調と、その日のお天気もいっしょに残せます。<br>見返すと、予定と体調がどう連動していたか、自分の得意な季節や苦手な天候など、いろんなことがよくわかります。</p></div>
-    <div class="stop rv"><div class="ph"><img src="img/life/sched.jpg" alt="暮らしの暦の予定のカレンダー。予定を書く、Googleカレンダーから取りこむのボタン" width="550" height="1100" loading="lazy"></div><p class="t">Schedule</p><h3>予定も、ここで</h3><p>毎日の予定も、同じアプリに書けます。<br>Googleカレンダーの予定を取りこむこともできます。<br>予定と、体調・眠り・気分が同じ場所に並ぶので、「人に会った次の日は、ひとりになりたくなる」「雨の前の晩は、眠りが浅い」など、行動と心身のつながりが見えてきます。<br>玉章の毎月の便りでは、控えを送ってくださった方に、1か月のふりかえりをお届けします。</p></div>
-    <div class="stop rv"><div class="ph"><img src="img/star/night.jpg" alt="夜9時のメッセージ GOOD LUCK &amp; GOOD NIGHT" width="550" height="1100" loading="lazy"></div><p class="t">Night</p><h3>夜9時ごろ、読む</h3><p>夜9時ごろ、アプリに夜のメッセージが届きます（月読プランから）。<br>中身は、その日に選んだ気分によって変わります。<br>今日1日をふりかえって、よくやった自分をねぎらう時間。<br>そして、明日の自分へ向けた短い言葉。<br>最後に、今日の自分へのひとことを残せます。<br>そしてその残したひとことが、記録が、未来のあなたに語りかけてくれます。</p></div>
-    <div class="stop rv"><div class="ph"><img src="img/star/map.jpg" alt="今月の星図。4つの気持ちの数" width="550" height="1100" loading="lazy"></div><p class="t">Later</p><h3>ふりかえる</h3><p>たまった記録は、3つの形で見返せます。<br>1か月分はカレンダーに、星の記録は夜空の星の図に、1年分は木の年輪のような円に。<br>並べてみると、元気な時期、疲れやすい時期など、自分の調子の移り変わりが見えてきます。<br>病院にかかるときは、記録をまとめた「からだのカルテ」も出せます（月読プランから）。</p></div>
+    <div class="stop rv"><div class="ph"><img src="img/star/top.jpg" alt="冬至の日の、今日の暦。ジョージ・イネス《冬の空》と大きな日付" width="550" height="1100" loading="lazy"></div><p class="t">Morning</p><h3>朝、ひらく</h3><p>いちばん上に、今日の暦。</p><details class="mo"><summary>くわしく</summary><p>いちばん上に今日の暦。<br>今日という日を、いくつもの見方で読めます。<br>季節の絵／二十四節気と七十二候／太陽の通り道（次の節気まであと何日）／月の形と、月のいる星座／今日の空（太陽の星座、逆行中の星）／干支と五行／今日の数／マヤの暦の紋章と音。<br>気になった欄は「What's this?」で、その見方の成り立ちから読めます。</p></details></div>
+    <div class="stop rv"><div class="ph"><img src="img/star/skies.jpg" alt="今日のあなたは？ 火・風・地・水の4つの絵から1つを選ぶ画面" width="550" height="1100" loading="lazy"></div><p class="t">Day</p><h3>気持ちを1つ選ぶ</h3><p>火・風・地・水から1つ。</p><details class="mo"><summary>くわしく</summary><p>今日の気分を、4つから1つ選びます。外へ向かう（火）、動きたい（風）、落ち着きたい（地）、浸りたい（水）。<br>4つのエレメントに呼応した選び方です。<br>暮らしの暦では、睡眠・食事・体調と、その日のお天気もいっしょに残せます。<br>見返すと、予定と体調がどう連動していたか、自分の得意な季節や苦手な天候など、いろんなことがよくわかります。</p></details></div>
+    <div class="stop rv"><div class="ph"><img src="img/life/sched.jpg" alt="暮らしの暦の予定のカレンダー。予定を書く、Googleカレンダーから取りこむのボタン" width="550" height="1100" loading="lazy"></div><p class="t">Schedule</p><h3>予定も、ここで</h3><p>予定と体調を、同じ画面に。</p><details class="mo"><summary>くわしく</summary><p>毎日の予定も、同じアプリに書けます。<br>Googleカレンダーの予定を取りこむこともできます。<br>予定と、体調・眠り・気分が同じ場所に並ぶので、「人に会った次の日は、ひとりになりたくなる」「雨の前の晩は、眠りが浅い」など、行動と心身のつながりが見えてきます。<br>玉章の毎月の便りでは、控えを送ってくださった方に、1か月のふりかえりをお届けします。</p></details></div>
+    <div class="stop rv"><div class="ph"><img src="img/star/night.jpg" alt="夜9時のメッセージ GOOD LUCK &amp; GOOD NIGHT" width="550" height="1100" loading="lazy"></div><p class="t">Night</p><h3>夜9時ごろ、読む</h3><p>今日の自分をねぎらう言葉が届きます（月読から）。</p><details class="mo"><summary>くわしく</summary><p>夜9時ごろ、アプリに夜のメッセージが届きます（月読プランから）。<br>中身は、その日に選んだ気分によって変わります。<br>今日1日をふりかえって、よくやった自分をねぎらう時間。<br>そして、明日の自分へ向けた短い言葉。<br>最後に、今日の自分へのひとことを残せます。<br>そしてその残したひとことが、記録が、未来のあなたに語りかけてくれます。</p></details></div>
+    <div class="stop rv"><div class="ph"><img src="img/star/map.jpg" alt="今月の星図。4つの気持ちの数" width="550" height="1100" loading="lazy"></div><p class="t">Later</p><h3>ふりかえる</h3><p>記録が、星図や年輪になります。</p><details class="mo"><summary>くわしく</summary><p>たまった記録は、3つの形で見返せます。<br>1か月分はカレンダーに、星の記録は夜空の星の図に、1年分は木の年輪のような円に。<br>並べてみると、元気な時期、疲れやすい時期など、自分の調子の移り変わりが見えてきます。<br>病院にかかるときは、記録をまとめた「からだのカルテ」も出せます（月読プランから）。</p></details></div>
   </div>
   <div class="home rv">
-    <div><h4>iPhone で、ホーム画面に置く</h4><p>Safari でひらき、下の共有ボタン（四角から上向きの矢印）から「ホーム画面に追加」。アプリのように、ひと押しでひらけます。</p></div>
-    <div><h4>Android で、ホーム画面に置く</h4><p>Chrome でひらき、右上の「︙」から「ホーム画面に追加」。</p></div>
+    <div><details class="mo hm"><summary>iPhone で、ホーム画面に置く</summary><p>Safari でひらき、下の共有ボタン（四角から上向きの矢印）から「ホーム画面に追加」。アプリのように、ひと押しでひらけます。</p></details></div>
+    <div><details class="mo hm"><summary>Android で、ホーム画面に置く</summary><p>Chrome でひらき、右上の「︙」から「ホーム画面に追加」。</p></details></div>
   </div>
-  <p class="beta rv"><b>いまは β版です。</b>App Store や Google Play で配る正式なアプリではなく、ページをひらいて使う形の、<br>試しの版です。使っていただきながら、画面や中身を少しずつ整えていきます。</p>
+  <p class="beta rv"><b>いまは β版です。</b>ページをひらいて使います。画面や中身は、少しずつ整えていきます。</p>
 </div></section>
 
 <section class="apps" id="apps">
@@ -400,7 +424,7 @@ nav.top a.l{font:700 14px/1 var(--g);text-decoration:none}
       <div class="ph"><img src="img/life/sheet.jpg" alt="からだのカルテの画面" width="550" height="1100" loading="lazy"></div>
     </div>
     <ul class="meta rv" id="lifeMeta"></ul>
-    <p class="for rv">体調の波を知りたい人に。通院や服薬の記録にも。<br>忙しすぎる方にも。大切な方の記録にも。<br>朔（無料）から、今日の暦と毎日の記録はずっと使えます。<br>まずは今日、1日目をひらいてみてください。</p>
+    <p class="for rv">体調の波を知りたい人に。<br>通院や服薬の記録にも。</p>
   </article>
   <article class="app star">
     <div class="top rv">
@@ -408,7 +432,7 @@ nav.top a.l{font:700 14px/1 var(--g);text-decoration:none}
       <div class="ph"><img src="img/star/fortune.jpg" alt="あなたの今日の星まわりの画面" width="550" height="1100" loading="lazy"></div>
     </div>
     <ul class="meta rv" id="starMeta"></ul>
-    <p class="for rv">気持ちの移り変わりを、星図で眺めたい人に。<br>星まわりを、自分をふりかえる物差しとして使いたい人に。<br>朔（無料）から使えます。前の月までの星図と年輪のふりかえりは、月読プランから。<br>暮らしの暦とは、上のタブで切りかえます。気分の記録は、2つの暦で1つにつながっています。</p>
+    <p class="for rv">気持ちの移り変わりを、星図で眺めたい人に。<br>気分の記録は、暮らしの暦とつながっています。</p>
   </article>
 </section>
 
@@ -419,7 +443,8 @@ nav.top a.l{font:700 14px/1 var(--g);text-decoration:none}
   </figure>
   <div>
     <h2 class="rv">3つのプラン</h2>
-    <p class="lead rv">暮らしの暦も星の記録も、今日の暦と毎日の記録はずっと無料です。<br>夜のメッセージや、前の月までの星図・年輪のふりかえりは月読プランから。ダウンロードはいりません。holos88.com のページをひらけば、そのまま使えます。月の満ち欠けにあわせてもう少し深く読みたい人には月読。毎月、自分のための便りを受けとりたい人には玉章。はじめての方は、ひらいた日から7日間、月読までお試しいただけます。お申し込みは PayPal からです。</p>
+    <p class="lead rv"><span class="ib">無料は、毎日の記録まで。</span><span class="ib">くわしく記して読み解くなら、月読から。</span><br>はじめての7日間は、月読までお試しいただけます。</p>
+    <div class="tw rv" id="cmp"></div>
     <div id="plansList"></div>
     <div class="join rv"><p><span class="ib">大切な方をご招待いただくと、</span><span class="ib">お二人とも</span><span class="ib">ご優待価格でお使いいただけます。</span></p><p class="yu"><span class="ib">月読　月額 <b>666</b>円（税込）</span><span class="ib">玉章　月額 <b>2,222</b>円（税込）</span></p><p class="nt"><span class="ib">ご継続中は、</span><span class="ib">ずっとこの価格のままです。</span><br><span class="ib">一度ご解約のうえ、</span><span class="ib">あらためてご加入いただく場合は、</span><span class="ib">通常の価格となります。</span></p><p class="nt"><span class="ib">ご招待のコードは、月読・玉章をお使いの方が、</span><span class="ib"><a href="members/index.html#share">会員の方の入口</a>から出せます。</span></p></div>
     
@@ -472,10 +497,10 @@ const ic={sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.4 5.6 6 .5-4.6 4 1.4 5.9L12 16l-5.2 3 1.4-5.9-4.6-4 6-.5z"/></svg>',
  note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6"/></svg>'};
-const li=a=>a.map(([i,h,d])=>`<li>${ic[i]}<span><b>${esc(h)}</b>${esc(d)}</span></li>`).join('');
+const li=a=>a.map(([i,h,d])=>`<li>${ic[i]}<details class="mo"><summary>${esc(h)}</summary><p>${esc(d)}</p></details></li>`).join('');
 $('#lifeMeta').innerHTML=li([
  ['sun','今日の暦と、毎日かわる絵','二十四節気・七十二候と、季節の絵が毎朝かわります。今日がどんな季節の、どんな日かがわかり、1日の始まりに少し立ちどまれます。'],
- ['note','毎日の記録','睡眠・食事・体調・気分、食べたもの、仕事を、選ぶだけで残せます。あとで見返すと、眠れなかった日と食べたもの、忙しさと体調のつながりに気づけます。'],
+ ['note','毎日の記録','睡眠・体調・気分は選ぶだけ、食べたものは短いことばで残せます。月読からは、食事の種類や栄養、体重、仕事なども。あとで見返すと、眠れなかった日と食べたもの、忙しさと体調のつながりに気づけます。'],
  ['cal','予定のカレンダー','Googleカレンダーの予定を取りこめます。予定と体調を同じ画面で見られるので、水曜日だけなぜか調子が落ちる、といった、自分では気づきにくい傾向が見えてきます。'],
  ['star','月の暦と、1年の年輪','28日ごとの月の暦と、1年分を木の年輪のような円にした図で、記録を見返せます。季節ごとの自分の調子の波が、ひと目でわかります。'],
  ['phone','からだのカルテ','期間を選ぶと、その間の体調・眠り・服薬などの記録が1枚の表になります。病院で「いつから、どんなふうに」をうまく話せないときの手がかりになります。']]);
@@ -487,10 +512,14 @@ $('#starMeta').innerHTML=li([
  ['phone','夜9時ごろのメッセージ','その日の記録に合わせた短いメッセージが出ます。1日をふりかえって自分をねぎらい、明日へ気持ちを切りかえる時間に。']]);
 
 const PL=[
- ['朔','SAKU',1,'<p class="yen"><b>0</b>円</p>',['今日の暦と、毎日かわる絵','毎日の記録','予定のカレンダー']],
- ['月読','TSUKUYOMI',0,'<span class="tag">はじめての方に</span><p class="yen">月額 <b>888</b>円<small>（税込）</small></p>',['朔のすべてと、POOR HOLOS ALMANAC の深読み','夜9時のメッセージと眠る前のからだを巡る1分、今日のしるし','前の月までの星図と年輪のふりかえり、からだのカルテ','新月ごとの「今月の提言」と新月のゴール、今日の星まわり','「気になっていること」への読み']],
+ ['朔','SAKU',1,'<p class="yen"><b>0</b>円</p>',['今日の暦と、毎日かわる絵','毎日の基本の記録（気分・からだ・食べたもの・ひとこと）','今月の星図と、予定のカレンダー','記録の控えの書き出し']],
+ ['月読','TSUKUYOMI',0,'<span class="tag">はじめての方に</span><p class="yen">月額 <b>888</b>円<small>（税込）</small></p>',['朔のすべてと、POOR HOLOS ALMANAC の深読み','くわしい記録（食事の種類と栄養、体重と睡眠時間、仕事、自分メモなど）と、そのまとめ','干支・今日の数・マヤ暦などの意味','夜9時のメッセージと眠る前のからだを巡る1分、今日のしるし','前の月までの星図と年輪のふりかえり、からだのカルテ','新月ごとの「今月の提言」と新月のゴール、今日の星まわり','「気になっていること」への読み']],
  ['玉章','TAMAZUSA',0,'<span class="tag">hachico が、あなたに書く便り付き</span><p class="yen">月額 <b>3,333</b>円<small>（税込）</small></p>',['月読のすべてと、WATCH THE NOW の有料版','毎月、あなたへの便り。印刷して手元に残せる PDF で、8つの柱でお届けします','>hachico からの手紙','>送っていただいた記録の控えをもとにした、1か月のふりかえり','>記録と「気になっていること」から見えた、あなたのくせ','>先月の新月のゴールのふりかえり','>問いと、書きこむところ','>来月の暦と、東洋の見方で読む養生','>今月の小さな一歩','>暦のカード','>はじめの月だけ、星霊図の成分表','月に1度、メンバーの集まり（オンライン・準備中）']]];
-$('#plansList').innerHTML=PL.map(p=>`<div class="plan rv"><div><div class="kan">${esc(p[0])}</div><div class="ro">${esc(p[1])}</div>${p[2]?'<span class="free">FREE</span>':''}${p[3]}</div><ul>${p[4].map(x=>x[0]==='>'?`<li class="sub">${esc(x.slice(1))}</li>`:`<li${x.includes('のすべて')?' class="inh"':''}>${esc(x)}</li>`).join('')}</ul><a class="pbtn" href="${p[2]?'open/':'members/#join'}">${p[2]?'無料でひらく':esc(p[0])+'に申し込む（PayPal）'}</a></div>`).join('');
+const C=[['今日の暦と絵',1,1,1],['毎日の基本の記録','気分・からだ・食べたもの・ひとこと',1,1,1],['予定、今月の星図',1,1,1],['記録の控え',1,1,1],
+ ['くわしい記録','栄養・体重・睡眠・仕事など',0,1,1],['暦の意味、星まわり',0,1,1],['夜9時のメッセージ',0,1,1],['年輪、過去の星図',0,1,1],['からだのカルテ',0,1,1],['新月のゴールと提言',0,1,1],['ALMANAC の深読み',0,1,1],
+ ['hachico の便り',0,0,1],['WATCH THE NOW の有料版',0,0,1]];
+$('#cmp').innerHTML=`<table><thead><tr><th scope="col"><span class="vh">できること</span></th>${[['朔','無料'],['月読','888円'],['玉章','3,333円']].map(h=>`<th scope="col">${h[0]}<small>${h[1]}</small></th>`).join('')}</tr></thead><tbody>${C.map(c=>`<tr><th scope="row">${esc(c[0])}${typeof c[1]==='string'?`<small>${esc(c[1])}</small>`:''}</th>${c.slice(-3).map(v=>`<td>${v?'<span class="y" role="img" aria-label="使えます">○</span>':'<span class="n" role="img" aria-label="使えません">–</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="tn">料金は月額・税込です。お支払いは PayPal から。</p>`;
+$('#plansList').innerHTML=PL.map(p=>`<div class="plan rv"><div><div class="kan">${esc(p[0])}</div><div class="ro">${esc(p[1])}</div>${p[2]?'<span class="free">FREE</span>':''}${p[3]}</div><details class="mo"><summary>${p[0]==='玉章'?'便りの中身と、できること':'できること'}</summary><ul>${p[4].map(x=>x[0]==='>'?`<li class="sub">${esc(x.slice(1))}</li>`:`<li${x.includes('のすべて')?' class="inh"':''}>${esc(x)}</li>`).join('')}</ul></details><a class="pbtn" href="${p[2]?'open/':'members/#join'}">${p[2]?'無料でひらく':esc(p[0])+'に申し込む（PayPal）'}</a></div>`).join('');
 
 const F=[
  ['どんなことに役立ちますか','朝ひらいて今日の暦と絵を見るだけでも、季節に目が向いて、1日の始まりに少し立ちどまれます。毎日の記録を残しておくと、眠りや食事、忙しさと体調のつながりなど、ふだんは気づきにくい自分の傾向が見えてきます。病院で体調を伝えるときの手がかりにもなります。'],
@@ -498,8 +527,8 @@ const F=[
  ['記録はどこに残りますか','あなたのスマホのブラウザの中だけです。記録は外へ送りません（お天気を調べるときだけ、えらんだ都道府県の位置を天気の情報サービスに送ります）。ブラウザのデータを消すと、記録も消えます。'],
  ['スマホを機種変更したら、記録はどうなりますか','記録の控えをファイルに書き出して、新しいスマホで読みこめます。ときどき控えをとっておくと安心です。'],
  ['スマホとパソコンの両方で使えますか','使えます。ただ、いまのβ版では、記録はそれぞれの機械の中に別々に残るので、自動ではつながりません。片方で控えを書き出して、もう片方で戻すと、同じ記録を移せます。ふだん使う1台を決めておくのがおすすめです。'],
- ['料金はかかりますか','今日の暦と毎日の記録（朔）は、無料でお使いいただけます。夜9時のメッセージや、星図・年輪のふりかえりなどは、月読からお使いいただけます。月読は月額888円（税込）、玉章は月額3,333円（税込）で、PayPal での月ごとのお支払いです。新月ごとの号は、ご加入の日からすぐにお読みいただけます。はじめての方は、アプリをひらいた日から7日間、月読までお試しいただけます。'],
- ['やめたいときは、すぐにやめられますか','はい。月読・玉章は、PayPal の画面から、いつでも定期のお支払いを止めていただけます。止めると、月読・玉章の読みものと、会員だけの部屋はご覧いただけなくなります。今日の暦と毎日の記録（朔）は、そのまま無料でお使いいただけます。書いた記録も消えません。再度ご加入いただくと、前回までの星図やふりかえりも、そのまま続けてお使いいただけます。お休みのあいだにスマホを変えるときも、控えを書き出して新しいスマホで読みこめば、続きからお使いいただけます。<br>なお、記録はあなたのスマホの中だけにあるため、ブラウザのデータを消したり、ホーム画面のアイコンとあわせてサイトのデータを削除したりすると、書いた記録はすべて消えます。HOLOS の側でも元にもどすことはできません。残しておきたい記録は、控えを書き出しておいてください。'],
+ ['料金はかかりますか','今日の暦と毎日の基本の記録（朔）は、無料でお使いいただけます。くわしい記録や夜9時のメッセージや、星図・年輪のふりかえりなどは、月読からお使いいただけます。月読は月額888円（税込）、玉章は月額3,333円（税込）で、PayPal での月ごとのお支払いです。新月ごとの号は、ご加入の日からすぐにお読みいただけます。はじめての方は、アプリをひらいた日から7日間、月読までお試しいただけます。'],
+ ['やめたいときは、すぐにやめられますか','はい。月読・玉章は、PayPal の画面から、いつでも定期のお支払いを止めていただけます。止めると、月読・玉章の読みものと、会員だけの部屋はご覧いただけなくなります。今日の暦と毎日の基本の記録（朔）は、そのまま無料でお使いいただけます。書いた記録も消えません。再度ご加入いただくと、前回までの星図やふりかえりも、そのまま続けてお使いいただけます。お休みのあいだにスマホを変えるときも、控えを書き出して新しいスマホで読みこめば、続きからお使いいただけます。<br>なお、記録はあなたのスマホの中だけにあるため、ブラウザのデータを消したり、ホーム画面のアイコンとあわせてサイトのデータを削除したりすると、書いた記録はすべて消えます。HOLOS の側でも元にもどすことはできません。残しておきたい記録は、控えを書き出しておいてください。'],
  ['占いですか','当てるためのものではありません。暦や星、古い絵札を手がかりに、今日を少しちがう角度から見るための記録です。'],
  ['体調のことを相談できますか','このアプリは記録のためのもので、診断や治療の代わりにはなりません。気になる症状は、医師に相談してください。からだのカルテは、そのときの手がかりに使えます。'],
  ['アプリストアから入れるものですか','いいえ。今はβ版です。holos88.com のページをひらくだけで使えます。ホーム画面に置くと、アプリのようにひらけます。']];
