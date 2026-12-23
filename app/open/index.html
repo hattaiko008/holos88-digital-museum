@@ -209,9 +209,26 @@ function show(t,l){
 }
 $('#tb').innerHTML=TABS.map(t=>`<button role="tab" type="button" data-t="${t[0]}" aria-label="${t[1].replace(/<i>.*?<\/i>|<[^>]+>/g,'')}" aria-selected="false">${t[1]}<small>${t[2]}</small></button>`).join('');
 $('#sw').innerHTML=LOOK.map(l=>`<button type="button" data-l="${l[0]}" aria-pressed="false">${l[1]}</button>`).join('');
-$('#tb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});
+// 記録をはじめる前に、メールアドレスのお願い（12/23 ECHO GO）。受け取りは Substack（holos88）の公式の登録欄。アプリはアドレスを読まない・残さない
+// holos-mail：done＝登録した／later:日付＝あとで（7日たったら、もう1回だけ）／no＝もう出さない。PayPal の会員と持ち主には出さない
+const mailAsk=(()=>{const day=()=>Math.floor(Date.now()/864e5);
+ const need=()=>{if(PN.owner||/^I-/.test(ls('holos_sid')||''))return false;const v=ls('holos-mail')||'';if(v==='done'||v==='no')return false;const m=v.match(/^later:(\d+)$/);return !m||day()-m[1]>=7};
+ return next=>{if(!need()||!navigator.onLine||document.querySelector('.mailbg'))return next();
+  const back=document.activeElement,b=document.createElement('div');b.className='mailbg';
+  b.innerHTML='<section class="mail" role="dialog" aria-modal="true" aria-labelledby="mailH"><h3 id="mailH" tabindex="-1">記録をはじめる前に</h3><p>メールアドレスをご登録ください。<br><span>HOLOSからの定期的なお知らせのほか、</span><span>アプリの使い方やメンテナンスの</span><span>お知らせもお届けします。</span></p><div class="box"><iframe title="メールアドレスの登録（Substack）" src="https://holos88.substack.com/embed"></iframe></div><p class="alt">欄が出ないときは、<a href="https://holos88.substack.com/subscribe" target="_blank" rel="noopener">こちらの画面</a>から</p><button class="go" type="button">登録したので、記録へ進む</button><button class="late" type="button">あとで</button></section>';
+  document.body.append(b);
+  // 上のロゴと紹介文は隠し、入力欄から見せる。登録のあとに画面が変わったら、全体を見せる（Substack の紹介文の行数が変わったら TOP を直す）
+  const box=b.querySelector('.box'),f=box.firstChild,TOP=206;let n=0;
+  const fit=()=>{const m=b.querySelector('.mail').clientWidth,w=Math.min(366,m-24),k=w/366,all=n>1;box.style.width=w+'px';box.style.marginLeft=(m-44-w)/2+'px';box.style.height=(all?340:130)*k+'px';f.style.transform=`scale(${k}) translateY(${all?0:-TOP}px)`};
+  f.addEventListener('load',()=>{n++;fit()});fit();addEventListener('resize',fit);b.querySelector('h3').focus();
+  const end=v=>{ls('holos-mail',v);removeEventListener('resize',fit);removeEventListener('keydown',key);b.remove();next();if(back&&back.focus)back.focus()};
+  const later=()=>end(/^later:/.test(ls('holos-mail')||'')?'no':'later:'+day());
+  const key=e=>{if(e.key==='Escape')later()};addEventListener('keydown',key);
+  b.querySelector('.go').onclick=()=>end('done');b.querySelector('.late').onclick=later}})();
+const move=(t,l)=>t==='write'?mailAsk(()=>show(t,l)):show(t,l);
+$('#tb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)move(b.dataset.t)});
 $('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show('look',b.dataset.l)});
-addEventListener('message',e=>{const d=e.data;if(d&&d.holos==='go'&&TABS.some(t=>t[0]===d.tab))show(d.tab)});
+addEventListener('message',e=>{const d=e.data;if(d&&d.holos==='go'&&TABS.some(t=>t[0]===d.tab))move(d.tab)});
 addEventListener('storage',()=>{if(sample&&!ls('holos-ui-sample')&&Object.keys((rd0('holos-life-01')||{}).entries||{}).length){sample=false;Object.keys(frames).forEach(k=>stale.add(k));const sb=document.querySelector('[data-m=sample]');if(sb){sb.setAttribute('aria-pressed','false');sb.dataset.state='自分'}}const key=tab==='look'?look:tab;Object.keys(frames).forEach(k=>{if(k!==key)stale.add(k)})});
 $('#smpB').addEventListener('click',()=>{sample=!sample;ls('holos-ui-sample',sample?'on':'off');Object.keys(frames).forEach(k=>stale.add(k));show(tab)});
 const reloadAll=()=>{Object.keys(frames).forEach(k=>stale.add(k));paint();show(tab)};
@@ -274,13 +291,24 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b
 });
 document.addEventListener('click',e=>{if(e.target.id==='popX')$('#pop').classList.remove('on')});
 
-paint();show(tab);
+paint();move(tab);
 }
 </script>
 <style>.tnote{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;width:min(440px,calc(100% - 24px));background:var(--card);color:var(--ink);border:1px solid var(--ink);padding:16px 18px 14px;font:500 14.5px/1.85 var(--jp);box-shadow:0 8px 28px rgba(0,0,0,.14);backdrop-filter:blur(8px)}
 .tnote p{margin:0 0 8px}.tnote .r{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:6px}
 .tnote a{background:var(--btn);color:var(--btnink);text-decoration:none;padding:8px 14px;font-size:13.5px}.tnote button{background:none;border:0;color:var(--soft);font:inherit;font-size:13.5px;cursor:pointer;padding:8px 4px}
-.wk{background:var(--bg);max-height:calc(100dvh - 32px);overflow:auto;padding:20px 20px 16px}.wk h3{margin:0 0 12px;font-size:21px;font-weight:500}.wk .dd{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center;font-size:13px;margin:0 0 12px}.wk .dd i{display:block;aspect-ratio:1;border-radius:50%;margin-bottom:3px}.wk a,.wk button{display:block;width:100%;text-align:center;padding:11px}.wk button{border:1px solid var(--line);color:var(--ink);margin:8px 0}.wk .s{font-size:12.5px;color:var(--soft);margin:0}</style>
+.wk{background:var(--bg);max-height:calc(100dvh - 32px);overflow:auto;padding:20px 20px 16px}.wk h3{margin:0 0 12px;font-size:21px;font-weight:500}.wk .dd{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center;font-size:13px;margin:0 0 12px}.wk .dd i{display:block;aspect-ratio:1;border-radius:50%;margin-bottom:3px}.wk a,.wk button{display:block;width:100%;text-align:center;padding:11px}.wk button{border:1px solid var(--line);color:var(--ink);margin:8px 0}.wk .s{font-size:12.5px;color:var(--soft);margin:0}
+.mailbg{position:fixed;inset:0;z-index:70;background:rgba(21,24,23,.42);display:flex;align-items:flex-end;justify-content:center}
+.mail{width:100%;max-width:440px;max-height:100dvh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:18px 18px 0 0;padding:26px 22px calc(16px + env(safe-area-inset-bottom));font:500 15.5px/1.85 var(--jp)}
+@media(min-width:700px){.mailbg{align-items:center}.mail{border-radius:18px}}
+.mail h3:focus{outline:none}@media(max-width:350px){.mail{font-size:14.5px}}
+.mail h3{margin:0 0 8px;font-size:22px;line-height:1.5;font-weight:500}.mail p{margin:0}.mail p span{display:inline-block}
+.mail .box{position:relative;height:130px;margin:14px auto 4px;overflow:hidden;background:#fff;border-radius:8px}
+.mail .box iframe{position:absolute;left:0;top:0;width:366px;height:340px;border:0;transform-origin:0 0}
+.mail .go{display:block;width:100%;min-height:50px;border:0;border-radius:999px;background:var(--btn);color:var(--btnink);font:inherit;font-size:16px;cursor:pointer}
+.mail .late{display:block;margin:4px auto 0;min-height:44px;padding:0 24px;border:0;background:none;color:var(--soft);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.mail .alt{font-size:12.5px;color:var(--soft);text-align:center;margin:0 0 10px}.mail .alt a{color:inherit}
+</style>
 <script>
 // 会員の確かめ直し（PayPal の申し込みを、7日に1回ほど holos-members で確かめる。名簿は持たない）2026-12-21
 (()=>{const PN=window.HOLOS_PN||{};const API='https://holos-members.loveit-circus.workers.dev',g=k=>{try{return localStorage.getItem(k)}catch{return null}},st=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
