@@ -2471,6 +2471,22 @@
       },
       "note": "公開の準備（12/25 分）。ECHO 2026-12-24「16章も昨日同様に私が指摘しそうなところに気をつけて仕上げて。」（アプリのセッション経由）により、ECHO の校正を待たずに仕上げた。",
       "updated": "2026-12-24T18:00:00+09:00"
+    },
+    {
+      "file": "pages/whole-earth-now-17.html",
+      "title": "別冊 WHOLE EARTH, NOW? 17　人間を、中心から少しずらす　レオポルドの「土地の倫理」と、減っていくスズメ — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開の準備（12/26 分）。ECHO が原稿を読んで直し、2026-12-25「ではこれで進めて。」",
+      "updated": "2026-12-25T20:00:00+09:00"
     }
   ]
 }
