@@ -30,6 +30,8 @@ html[data-part=read] .aff-note{margin:14px 0 0;font-size:11.5px;line-height:1.8;
 html[data-part=read] .plan-tag{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid var(--line);border-radius:999px;font-size:11px;color:var(--soft);vertical-align:2px}
 html[data-part=read] .app{display:block!important;max-width:780px;margin-left:auto;margin-right:auto}
 .p-wait{text-align:center;padding:40px 10px}
+.p-yday{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;min-height:44px;padding:4px 18px;font:14px var(--jp);cursor:pointer}.p-ywrap{text-align:center;margin:14px 0 0}
+.reading .pastd{margin:6px 0 0;font-size:13px;opacity:.8}
 .p-wait p{color:var(--soft);font-size:14px;margin:0 0 16px}
 
 /* 見つけやすさ（12/21 ECHO「単一な感じで見つけにくい。濃い薄いで色分けして、見やすさとスタイリッシュさを」） */
@@ -522,19 +524,24 @@ const CENTERS=[-135,-45,45,135].map(a=>[200+Math.cos(a*Math.PI/180)*92,200+Math.
 const pos=i=>{if(i>=28)return[[168,158],[232,158]][i-28]||[200,150];const w=Math.floor(i/7)%4,k=i%7;return[CENTERS[w][0]+SHAPES[w][k][0]*.95,CENTERS[w][1]+SHAPES[w][k][1]*.95]};
 
 // ---------- state ----------
-const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+// 前の日にもどって読む（12/25 ECHO）：外側の画面が ?day= で日付を渡す。PAST のときは、その日の夜9時の空と、その日までの記録で組む
+const dayK=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const PAST=(v=>document.documentElement.dataset.part==='read'&&/^\d{4}-\d{2}-\d{2}$/.test(v||'')&&v<dayK(new Date())?v:null)(new URLSearchParams(location.search).get('day'));
+const NOW=()=>{if(!PAST)return new Date();const[y,m,d]=PAST.split('-').map(Number);return new Date(y,m-1,d,21)};
+const todayKey=()=>dayK(NOW()),DJ=()=>{const t=NOW();return`${t.getMonth()+1}月${t.getDate()}日`};
 let mine=load(),demo='mine',view='today',pick=null,justPlaced=false,forceNight=null;
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{entries:[]}}catch{return{entries:[]}}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(mine))}catch{}}
 const NOTES=['昼に少し外を歩いた。','返事を急がずにすんだ。','','朝、窓を開けた。','人と話して疲れた。','','早めに寝た。','雨の音が心地よかった。','やることが多かった。','','好きな音楽を聴いた。','少しだけ片づけた。','','何もしない時間があった。'];
 function sample(n){let s=7+n*13;const r=()=>(s=(s*9301+49297)%233280)/233280;const out=[];const base=new Date();base.setDate(base.getDate()-(n-1));
   for(let i=0;i<n;i++){const d=new Date(base);d.setDate(base.getDate()+i);const w=[.34,.24,.2,.22];let x=r(),k=0;while(x>w[k]&&k<3){x-=w[k];k++}
-    out.push({date:d.toISOString().slice(0,10),sky:ORDER[k],note:NOTES[Math.floor(r()*NOTES.length)]})}if(n===7)out[n-1].note='';out.forEach((e,i)=>{if(i<n-1)e.sign=cardFor(e.date).id});return{entries:out}}
-const data=()=>demo==='mine'?mine:sample(+demo);
-function cycleInfo(d){const now=new Date();if(demo!=='mine'){const st=d.entries[0]?.date||todayKey();const sd=new Date(st+'T12:00:00');return{start:st,day:Math.round((now-sd)/864e5),nmDate:sd,left:30}}
+    out.push({date:dayK(d),sky:ORDER[k],note:NOTES[Math.floor(r()*NOTES.length)]})}if(n===7)out[n-1].note='';out.forEach((e,i)=>{if(i<n-1)e.sign=cardFor(e.date).id});return{entries:out}}
+const allD=()=>demo==='mine'?mine:sample(+demo),data=()=>{const d=allD();return PAST?{...d,entries:d.entries.filter(e=>e.date<=PAST)}:d};
+const curE=()=>mine.entries.find(e=>e.date===todayKey());
+function cycleInfo(d){const now=NOW();if(demo!=='mine'){const st=d.entries[0]?.date||todayKey();const sd=new Date(st+'T12:00:00');return{start:st,day:Math.round((now-sd)/864e5),nmDate:sd,left:30}}
   const nm=lastNewMoon(now);const st=nm?new Date(nm.getTime()+9*3600e3).toISOString().slice(0,10):todayKey();const left=Math.round(29.53-(now-nm)/864e5);return{start:st,day:Math.floor((now-nm)/864e5),nmDate:nm,left}}
 const hasToday=d=>d.entries.length&&d.entries.at(-1).date===todayKey();
-const isNight=()=>forceNight!==null?forceNight:(h=>h>=21||h<5)(new Date().getHours());
+const isNight=()=>PAST?true:forceNight!==null?forceNight:(h=>h>=21||h<5)(new Date().getHours());
 // background: 'paper' (off-white; day paper, night ink-green) or 'black' (deep black all day)
 const GROUNDS=['paper','atlas','indigo','usuzumi'];
 let bg=(()=>{try{return localStorage.getItem('holos-bg')==='black'?'black':'paper'}catch{return'paper'}})();
@@ -595,7 +602,7 @@ const TMRNUM=['',
  '明日は「形にする」日です。仕上げたいことを1つ決めて、必要なものを今夜そろえておいてください。',
  '明日は「しめくくる」日です。終わらせたいことを1つ決めておくと、明日の夜が軽くなります。'];
 const TMREL={火:'明日は、動きたくなる日です。いちばん気になる用事を、朝のうちに片づけてください。',地:'明日は、手を動かすのが合う日です。仕上げたいことを1つ決めておいてください。',風:'明日は、人と話すと進む日です。連絡したい人を1人、決めておいてください。',水:'明日は、気持ちを大切にしたい日です。予定を1つ減らせないか、今夜見ておいてください。'};
-function tomorrowLine(){const t=new Date();t.setDate(t.getDate()+1);t.setHours(12,0,0,0);const bd=baseDate();
+function tomorrowLine(){const t=NOW();t.setDate(t.getDate()+1);t.setHours(12,0,0,0);const bd=baseDate();
   if(birthBase(bd))return TMRNUM[personalDay(bd,t)];
   return TMREL[moonDay(t).el]}
 const MONTH_MSG={火:'何かを始めるのに合う月です。',風:'人と会ったり、話したりすることから何かが動きそうな月です。',地:'暮らしや身のまわりを整えるのに合う月です。',水:'自分の気持ちを大切にしたい月です。'};
@@ -607,7 +614,7 @@ const CONSMSG={
  family:{火:'家族や人間関係は、自分の考えを言いやすい日です。言い方だけ、やわらかくしましょう。',風:'家族や人間関係は、しばらく話していない人に連絡するのに合う日です。',地:'家族や人間関係は、小さな約束を守ることが、信頼につながる日です。',水:'家族や人間関係は、相手の気持ちに気づきやすい日です。自分の気持ちも、同じくらい大切にしましょう。'},
  other:{火:'気になっていることは、思いきって手をつけると軽くなる日です。まず一つ、小さく始めてみましょう。',風:'気になっていることは、だれかに話すと整理しやすい日です。',地:'気になっていることは、紙に書き出すと、落ち着いて考えやすい日です。',水:'気になっていることは、答えを急がなくてよい日です。今日は、気持ちを休めることを先にしましょう。'},
  health:{火:'健康は、体を動かすと気分も上向きやすい日です。がんばりすぎには気をつけましょう。',風:'健康は、予定がつまって疲れがたまりやすい日です。合間に、深く息をしましょう。',地:'健康は、食事と睡眠をととのえるのに合う日です。いつもより少し早く休みましょう。',水:'健康は、冷えや疲れを感じやすい日です。温かいものを飲んで、体を休めましょう。'}};
-function consDl(e,wrap){const ks=CONS.filter(c=>e?.cons?.[c.k]);if(!ks.length)return'';const el=moonDay(new Date()).el;
+function consDl(e,wrap){const ks=CONS.filter(c=>e?.cons?.[c.k]);if(!ks.length)return'';const el=moonDay(NOW()).el;
   const h=ks.map(c=>`<dt>気になっていること（${c.ja}）</dt><dd>${CONSMSG[c.k][el]}</dd>`).join('');return wrap?`<dl style="margin-top:14px">${h}</dl>`:h}
 const consTxt=e=>CONS.filter(c=>e?.cons?.[c.k]).map(c=>c.ja).join('・');
 let cons={};
@@ -615,12 +622,12 @@ const TMR={火:'気持ちが前に向きやすい日です。',風:'人と話す
 const AFF=['よくやった、わたし。','今日はこれで十分。','明日もわたしの味方でいる。'];
 const FLOW=`<details class="flow"><summary>眠る前に、からだを巡る1分</summary><ol><li>楽に座るか、横になって、目を閉じます。</li><li>息を吸いながら、頭のてっぺんに意識を置きます。</li><li>息を吐きながら、その意識を、首のうしろ、背中、腰、足の裏へと下ろしていきます。</li><li>足の裏から床へ、その下の地面へ、遠くまで広げます。</li><li>次の吸う息で、こんどは空の高いところまで広げて、吐く息で、頭のてっぺんに戻ります。</li></ol><small>3回くりかえしたら、ふだんの息に戻ります。うまくできなくても大丈夫です。考えごとから、からだの感覚に戻ってから眠るための1分です。</small></details>`;
 const ymd=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
-function moonNow(){const nm=lastNewMoon(new Date());if(!nm)return null;const nx=lastNewMoon(new Date(nm.getTime()+31*864e5))||new Date(nm.getTime()+29.53*864e5);return{key:ymd(nm),days:(Date.now()-nm.getTime())/864e5,next:nx}}
+function moonNow(){const nm=lastNewMoon(NOW());if(!nm)return null;const nx=lastNewMoon(new Date(nm.getTime()+31*864e5))||new Date(nm.getTime()+29.53*864e5);return{key:ymd(nm),days:(NOW()-nm.getTime())/864e5,next:nx}}
 const gmd=t=>`${t.getMonth()+1}月${t.getDate()}日`;
 function drawGoal(){const box=$('#goal');const m=moonNow();if(!m){box.innerHTML='';return}
   const goals=(demo==='mine'?mine.goals:null)||[],g=goals.find(x=>x.moon===m.key);
   if(g){box.innerHTML=`<div class="goal"><h3>今月のゴール</h3><p class="en">Goal for this moon</p><p class="kept">${esc(g.text)}</p><small>毎日の「come true」は、このゴールを思い出すための一行です。次の新月（${gmd(m.next)}）に、また書き直せます。</small></div>`;return}
-  if(m.days>3){box.innerHTML='';return}
+  if(PAST||m.days>3){box.innerHTML='';return}
   box.innerHTML=`<div class="goal"><h3>新月のゴール</h3><p class="en">A goal for the new moon</p><p>新しい月が始まりました。いまの自分の延長では届かないところに、ゴールを1つ置いてみてください。できるかどうかは、まだ考えなくて大丈夫です。心から「やりたい」と思えることを。</p><input id="goalIn" maxlength="60" placeholder="例：自分の作ったものを、知らない人に届ける" aria-label="新月のゴール"><button class="save" type="button" id="goalSave">ゴールを置く</button><small>新月から3日のあいだ、ここに出ます。書いたゴールは「ふりかえる」に並びます。</small></div>`}
 function drawGoalList(){const goals=(demo==='mine'?mine.goals:null)||[];$('#goalList').innerHTML=goals.length?`<h2 class="h">新月のゴール</h2><ol class="goals">${goals.slice().reverse().map(x=>`<li><time>${x.moon.slice(0,7).replace('-','.')}</time><span>${esc(x.text)}</span></li>`).join('')}</ol>`:''}
 function lastCt(){const l=mine.entries.slice().reverse().find(x=>x.aff&&x.aff.ct);return l?l.aff.ct:''}
@@ -632,7 +639,7 @@ function affBox(e){
 const esc=x=>String(x||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function reading(d){const e=d.entries.at(-1);if(!e)return'';const[t,b]=READINGS[e.sky];
   const sg=e.sign?byId(e.sign):(demo!=='mine'&&peekCard?byId(peekCard):null),sl=sg?`<p>今朝のしるしは「${sg.name}」でした。${sg.night}</p>`:'';
-  return`<span class="tag">GOOD LUCK &amp; GOOD NIGHT ♡</span><h3>今日もおつかれさまでした。</h3><p>${b}</p>${consTxt(e)?`<p>${(t=>t?`今日気になっていた「${t}」のこと`:'今日気になっていたこと')(CONS.filter(c=>c.k!=='other'&&e.cons?.[c.k]).map(c=>c.ja).join('・'))}は、今夜はいったん置いておきましょう。明日の自分が、また考えてくれます。</p>`:''}${sl}<p class="tmr"><b>明日へのひとこと</b>${tomorrowLine()}</p><p>おやすみグンナイ⭐︎</p>${FLOW}${affBox(e)}`}
+  return`<span class="tag">GOOD LUCK &amp; GOOD NIGHT ♡</span>${PAST?`<p class="pastd">${DJ()}の夜のメッセージ</p>`:''}<h3>今日もおつかれさまでした。</h3><p>${b}</p>${consTxt(e)?`<p>${(t=>t?`今日気になっていた「${t}」のこと`:'今日気になっていたこと')(CONS.filter(c=>c.k!=='other'&&e.cons?.[c.k]).map(c=>c.ja).join('・'))}は、今夜はいったん置いておきましょう。明日の自分が、また考えてくれます。</p>`:''}${sl}<p class="tmr"><b>明日へのひとこと</b>${tomorrowLine()}</p><p>おやすみグンナイ⭐︎</p>${FLOW}${affBox(e)}`}
 
 // ---------- birth-sky base (sample values) ----------
 // Low-precision geocentric ecliptic longitudes (tropical, of date) after Paul Schlyter,
@@ -778,6 +785,7 @@ let peek=false,peekCard=null,revealNow=false; // a sample card chosen without sa
 function drawSign(d){
   const e=d.entries.at(-1),box=$('#sign');if(!e||e.date!==todayKey()){box.innerHTML='';return}
   const id=e.sign||(demo!=='mine'?peekCard:null);
+  if(!id&&PAST){box.innerHTML='';return}
   if(!id){box.className='sign';box.innerHTML=`<div class="fan"><h3>今日のしるし</h3><p>22枚の札をまぜて、伏せて並べました。気になる一枚を選んでください。</p><div class="row">${[-20,-13,-6.5,0,6.5,13,20].map((a,k)=>`<button type="button" data-pickcard style="transform:rotate(${a}deg);animation-delay:${k*70}ms" aria-label="${k+1}枚目の札"></button>`).join('')}</div></div>`;return}
   const c=byId(id),open=true,[,,sn,sd]=sekki(e.date);
   const art=c.img?`<img src="${c.img}" alt="${c.name}の札。古いタロットの絵" loading="lazy">`:`<svg viewBox="0 0 120 120" aria-hidden="true">${G[c.g]}</svg>`;
@@ -863,6 +871,7 @@ function drawIching(d,animate){
   const box=$('#iching'),e=d.entries.at(-1);
   if(!e||e.date!==todayKey()||!(e.sign||(demo!=='mine'&&peekCard))){box.innerHTML='';return}
   const lines=demo==='mine'?e.iching:(peekI||null);
+  if(!lines&&PAST){box.innerHTML='';return}
   if(!lines){box.innerHTML='<button class="ask" type="button" id="castBtn">もう少しアドバイスがほしいときは<b>易をひとつ立てる</b><small>I Ching, one hexagram</small></button>';return}
   const {i,h}=hexOf(lines),name=h[0]===h[1]?`${h[2]}為${TRI[h[0]].img}`:`${TRI[h[0]].img}${TRI[h[1]].img}${h[2]}`;
   const step=animate&&!reduce.matches?380:0;
@@ -954,12 +963,12 @@ function drawFortune(d){
   const box=$('#fortune'),e=d.entries.at(-1);if(!e||e.date!==todayKey()){box.innerHTML='';return}
   const bd=baseDate();
   if(!birthBase(bd)){box.innerHTML='<div class="fortune"><h3>あなたの今日の星まわり</h3><p class="en">Your sky today</p><p style="margin:0;font-size:15px">生まれた日を入れると、毎日、生まれた日の空と今日の空を重ねた読みが届きます。</p><button type="button" id="toBirth">生まれた日を入れる</button></div>';box.firstElementChild.insertAdjacentHTML('beforeend',consDl(e,true));return}
-  const f=dailySky(bd,new Date());
+  const f=dailySky(bd,NOW());
   const mel=SIGN_EL[Math.floor(f.tr.Moon/30)%4],tops=topEls(birthBase(bd)).split('と'),de=DAYEL[mel];
   const way=tops.includes(mel)?'あなたの生まれた日の空にも多い性質なので、いつもの自分のペースで大丈夫です。':`あなたはふだん、${tops.map(t=>ELWAY[t]).join('か、')}人です。今日は、そのペースを少し変えてみてください。`;
-  const tmr=new Date();tmr.setDate(tmr.getDate()+1);const n2=personalDay(bd,tmr),rc=recentLine(d);
+  const tmr=NOW();tmr.setDate(tmr.getDate()+1);const n2=personalDay(bd,tmr),rc=recentLine(d);
   const mrEnd=f.mr?new Date(f.mr.getTime()+27*864e5):null;
-  box.innerHTML=`<div class="fortune"><h3>あなたの今日の星まわり</h3><p class="en">Your sky today</p>${wheel(f.nat,f.tr,f.best,f.asc)}<dl><dt>今日の気持ち</dt><dd>${f.best?FEEL[f.best.t+'-'+f.best.name]:FEEL.none}</dd>${rc?`<dt>このところのあなた<span class="plan-tag">月読</span></dt><dd>${rc}</dd>`:''}<dt>今日の過ごし方</dt><dd>${de[0]}${way}${de[1]}</dd>${consDl(e)}<dt>今日の用事</dt><dd><b>${f.num}</b>${NUMDO[f.num]}明日は「${NUMNEXT[n2]}」日です。</dd>${f.mr?`<dt>この1か月（${mdj(f.mr)}〜${mdj(mrEnd)}ごろ）<span class="plan-tag">月読</span></dt><dd>${MONTHDO[f.mrEl]}<small style="display:block;margin-top:4px;font-size:11px;color:var(--soft)">月が生まれた日の位置に戻った日の、太陽の星座から読んでいます。HOLOSの読み方です。</small></dd>`:''}</dl><p class="fine">星の位置はこのアプリの中で計算し、NASA の天文データと照らし合わせて確かめています。${timedOK()?`生まれた時刻を入れて計算しています。${isDST(bd,bTime())?'当時のサマータイム（1時間）を引いています。':''}`:'生まれた時刻が入っていないので、正午の空で見ています。月は半日で7°ほど動くため、時刻を入れると、読みがよりたしかになります。'}「今日の数」は、数秘のパーソナルデーの出し方で出した、あなたの今日の数です。${demo!=='mine'?'見本では、架空の生まれた日を使っています。':''}</p></div>`}
+  box.innerHTML=`<div class="fortune"><h3>${PAST?`${DJ()}の、あなたの星まわり`:'あなたの今日の星まわり'}</h3><p class="en">${PAST?'Your sky that day':'Your sky today'}</p>${wheel(f.nat,f.tr,f.best,f.asc)}<dl><dt>今日の気持ち</dt><dd>${f.best?FEEL[f.best.t+'-'+f.best.name]:FEEL.none}</dd>${rc?`<dt>このところのあなた<span class="plan-tag">月読</span></dt><dd>${rc}</dd>`:''}<dt>今日の過ごし方</dt><dd>${de[0]}${way}${de[1]}</dd>${consDl(e)}<dt>今日の用事</dt><dd><b>${f.num}</b>${NUMDO[f.num]}明日は「${NUMNEXT[n2]}」日です。</dd>${f.mr?`<dt>この1か月（${mdj(f.mr)}〜${mdj(mrEnd)}ごろ）<span class="plan-tag">月読</span></dt><dd>${MONTHDO[f.mrEl]}<small style="display:block;margin-top:4px;font-size:11px;color:var(--soft)">月が生まれた日の位置に戻った日の、太陽の星座から読んでいます。HOLOSの読み方です。</small></dd>`:''}</dl><p class="fine">星の位置はこのアプリの中で計算し、NASA の天文データと照らし合わせて確かめています。${timedOK()?`生まれた時刻を入れて計算しています。${isDST(bd,bTime())?'当時のサマータイム（1時間）を引いています。':''}`:'生まれた時刻が入っていないので、正午の空で見ています。月は半日で7°ほど動くため、時刻を入れると、読みがよりたしかになります。'}「今日の数」は、数秘のパーソナルデーの出し方で出した、あなたの今日の数です。${demo!=='mine'?'見本では、架空の生まれた日を使っています。':''}</p></div>`}
 
 
 // ---------- outside weather ----------
@@ -1071,13 +1080,13 @@ function render(){
   {const el=SIGN_EL[Math.floor(longitudes(cy.nmDate||new Date()).Moon/30)%4];$('#monthMsg').hidden=!(cy.day<=2);$('#monthMsg').innerHTML=`<b>今月のあなたへ</b>新しい月（${(cy.nmDate||new Date()).getMonth()+1}月${(cy.nmDate||new Date()).getDate()}日の新月）が始まりました。今月の新月は${el}のエレメント。${MONTH_MSG[el]}`}
   const done=hasToday(d)&&!pick;
   $('#ask').hidden=done;$('#after').hidden=!done;
-  if(done){const e=d.entries.at(-1);$('#doneTitle').textContent=`今日のあなたは「${SKIES[e.sky].ja}」。今日の星がひとつ灯りました。`;
+  if(done){const e=d.entries.at(-1);$('#doneTitle').textContent=PAST?`${DJ()}のあなたは「${SKIES[e.sky].ja}」でした。`:`今日のあなたは「${SKIES[e.sky].ja}」。今日の星がひとつ灯りました。`;$('#doneText').hidden=!!PAST;
     const quiet=(e.note||'').length<10,lucky=[...e.date].reduce((a,c)=>(a*31+c.charCodeAt(0))%1000003,7)%3===0;$('#thanks').hidden=!(quiet&&(demo!=='mine'||lucky));
     $('#doneText').textContent=n%7===0?'星座がひとつ、できあがりました。また明日、次の星を。':`また明日、${n+1}つめの星を置きにきてください。`;
     $('#again').hidden=demo!=='mine';
     drawFortune(d);drawGoal();drawGoalList();drawSign(d);drawIching(d,false);$('#reading').hidden=!isNight();$('#waiting').hidden=isNight();if(isNight())$('#reading').innerHTML=reading(d);
     $('#tsuA').innerHTML=tsub();
-    if(LOCKED()){$('#tsuA').innerHTML=lockCard('今日の星まわり、新月のゴール、今日のしるしと易、夜のメッセージ');['#fortune','#goal','#sign','#iching'].forEach(x=>$(x).innerHTML='');$('#waiting').hidden=true;$('#reading').hidden=true}}
+    if(LOCKED()){$('#tsuA').innerHTML=lockCard(PAST?'前の日の星まわり、しるしと易、夜のメッセージ':'今日の星まわり、新月のゴール、今日のしるしと易、夜のメッセージ');['#fortune','#goal','#sign','#iching'].forEach(x=>$(x).innerHTML='');$('#waiting').hidden=true;$('#reading').hidden=true}}
   if(LOCKED()){$('#monthMsg').hidden=true;$('#goalList').innerHTML=''}
   $('#skies').innerHTML=ORDER.map(k=>`<button type="button" data-sky="${k}" aria-pressed="${pick===k}" style="--c:var(${SKIES[k].v});color:var(${SKIES[k].v})"><img class="pl" src="${SKIES[k].img}" alt="" loading="lazy"><span class="lab"><span class="elk" style="font-size:18px">${SKIES[k].el}</span><span style="color:var(--ink)">${SKIES[k].ja}</span></span></button>`).join('');
   $('#cons').innerHTML=`<h2>気になっていることは？<small>いくつでも。なくても大丈夫</small></h2><div class="chips">${CONS.map(c=>`<button type="button" data-con="${c.k}" aria-pressed="${!!cons[c.k]}">${c.ja}</button>`).join('')}</div>`;
@@ -1111,10 +1120,10 @@ document.addEventListener('click',e=>{
   const sky=e.target.closest('[data-sky]');if(sky){pick=sky.dataset.sky;render();$('#noteText').focus({preventScroll:true});return}
   const go=e.target.closest('[data-go]');if(go){view=go.dataset.go;$$('[data-go]').forEach(b=>b.setAttribute('aria-pressed',String(b===go)));$$('.screen').forEach(s=>s.hidden=s.dataset.screen!==view);$('#alm').hidden=view!=='today';if(view==='today')$('#alm').innerHTML=almanac(new Date());return}
   const dm=e.target.closest('[data-demo]');if(dm){demo=dm.dataset.demo;pick=null;peek=false;peekI=null;peekCard=null;render();return}
-  if(e.target.closest('[data-pickcard]')){const a=new Uint32Array(1);crypto.getRandomValues(a);const c=CARDS[a[0]%CARDS.length],t=mine.entries.at(-1);if(demo==='mine'&&t&&t.date===todayKey()){t.sign=c.id;save()}else peekCard=c.id;revealNow=!reduce.matches;justPlaced=false;render();toast(`今日のしるしは「${c.name}」`);return}
-  if(e.target.closest('#castBtn')){const L=castLines(),t=mine.entries.at(-1);if(demo==='mine'&&t&&t.date===todayKey()){t.iching=L;save()}else peekI=L;drawIching(data(),true);return}
+  if(e.target.closest('[data-pickcard]')){const a=new Uint32Array(1);crypto.getRandomValues(a);const c=CARDS[a[0]%CARDS.length],t=curE();if(demo==='mine'&&t&&t.date===todayKey()){t.sign=c.id;save()}else peekCard=c.id;revealNow=!reduce.matches;justPlaced=false;render();toast(`今日のしるしは「${c.name}」`);return}
+  if(e.target.closest('#castBtn')){const L=castLines(),t=curE();if(demo==='mine'&&t&&t.date===todayKey()){t.iching=L;save()}else peekI=L;drawIching(data(),true);return}
   if(e.target.closest('#drawSign')){const box=$('#sign');if(box.classList.contains('open'))return;box.classList.add('open');const c=cardFor(todayKey());
-    setTimeout(()=>{const t=mine.entries.at(-1);if(demo==='mine'&&t&&t.date===todayKey()){t.sign=c.id;save()}else peek=true;justPlaced=false;render();toast(`今日のしるしは「${c.name}」`)},reduce.matches?0:1150);return}
+    setTimeout(()=>{const t=curE();if(demo==='mine'&&t&&t.date===todayKey()){t.sign=c.id;save()}else peek=true;justPlaced=false;render();toast(`今日のしるしは「${c.name}」`)},reduce.matches?0:1150);return}
 });
 $('#place').addEventListener('click',()=>{
   if(!pick)return;
@@ -1135,8 +1144,8 @@ document.addEventListener('click',e=>{if(e.target.id!=='toBirth')return;view='ma
 document.addEventListener('click',e=>{const c=e.target.closest('[data-aff]');if(c){$('#affText').value=c.dataset.aff;return}
   if(e.target.id==='goalSave'){const v=$('#goalIn').value.trim().slice(0,60),m=moonNow();if(!v){toast('ゴールを書いてください');return}
     if(demo!=='mine'){toast('見本では保存しません');return}mine.goals=(mine.goals||[]).filter(x=>x.moon!==m.key).concat([{moon:m.key,text:v}]);save();render();drawGoal();drawGoalList();toast('新月のゴールを置きました')}
-  if(e.target.id==='affSave'){const t=mine.entries.at(-1),a={text:$('#affText').value.trim().slice(0,60),ct:$('#ctWord').value.trim().slice(0,30)};if(!a.text&&!a.ct){toast('ひとことを書くか、えらんでください');return}
-    if(demo==='mine'&&t&&t.date===todayKey()){t.aff=a;save();render();toast('今日の自分へのひとことを残しました')}else toast('見本では保存しません')}});
+  if(e.target.id==='affSave'){const t=curE(),a={text:$('#affText').value.trim().slice(0,60),ct:$('#ctWord').value.trim().slice(0,30)};if(!a.text&&!a.ct){toast('ひとことを書くか、えらんでください');return}
+    if(demo==='mine'&&t&&t.date===todayKey()){t.aff=a;save();render();toast(PAST?`${DJ()}の自分へのひとことを残しました`:'今日の自分へのひとことを残しました')}else toast('見本では保存しません')}});
 $('#bgBtn').addEventListener('click',()=>{bg=bg==='black'?'paper':'black';try{localStorage.setItem('holos-bg',bg)}catch{}render()});
 document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('paused',document.hidden));
 reduce.addEventListener?.('change',render);
@@ -1154,12 +1163,12 @@ render();
 /* 見本（タブ5つ）：画面の一部に、ほかのタブへの道と、方眼・だれとを足す */
 (()=>{const P=document.documentElement.dataset.part;if(!P)return;
 const $=s=>document.querySelector(s);
-const go=t=>{try{parent.postMessage({holos:'go',tab:t},'*')}catch{}};
+const go=(t,day)=>{try{parent.postMessage({holos:'go',tab:t,day},'*')}catch{}};
 const mk=h=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild};
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const dkey=()=>{const n=new Date();return`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`};
 const SK={sun:['火','外へ向かう','--fire'],wind:['風','動きたい','--air'],fog:['地','落ち着きたい','--earth'],rain:['水','浸りたい','--water']};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-p-go]');if(b)go(b.dataset.pGo)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p-go]');if(b)go(b.dataset.pGo,b.dataset.pDay)});
 
 if(P==='today'){
  const e=(rd('holos-life-01')||{}).entries?.[dkey()],s=e&&SK[e.sky];
@@ -1191,9 +1200,16 @@ if(P==='write'){
 }
 
 if(P==='read'){
- const w=mk('<div class="p-wait" hidden><p>まず「<span class="rr">記<i>しる</i></span>す」で今日の気分を選ぶと、<br>ここに今日のカード・易・星のことばが出ます。</p><button class="p-btn" type="button" data-p-go="write">今日を<span class="rr">記<i>しる</i></span>す</button></div>');
+ const q=new URLSearchParams(location.search),n=new Date(),f=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,RT=f(n),v=q.get('day')||'',PD=/^\d{4}-\d{2}-\d{2}$/.test(v)&&v<RT?v:null,mj=k=>`${+k.slice(5,7)}月${+k.slice(8)}日`;
+ const YD=f(new Date(n.getFullYear(),n.getMonth(),n.getDate()-1)),plan=rd('holos-plan-now')||{};
+ // 昨日の夜のメッセージを見のがしたとき：昨日の記録があれば、今日の画面から1回押すだけで読める
+ const hasY=!PD&&!q.get('demo')&&plan.plan!=='saku'&&((rd('holos-star-01')||{}).entries||[]).some(e=>e.date===YD);
+ const yb=()=>`<button class="p-yday" type="button" data-p-go="read" data-p-day="${YD}">昨日の夜のメッセージを読む</button>`;
+ const w=mk(PD?`<div class="p-wait" hidden><p>${mj(PD)}の記録は、まだありません。<br>「<span class="rr">記<i>しる</i></span>す」でその日の気分を選ぶと、<br>その日のことばと夜のメッセージが読めます。</p><button class="p-btn" type="button" data-p-go="write">${mj(PD)}を<span class="rr">記<i>しる</i></span>す</button></div>`
+  :`<div class="p-wait" hidden><p>まず「<span class="rr">記<i>しる</i></span>す」で今日の気分を選ぶと、<br>ここに今日のカード・易・星のことばが出ます。</p><button class="p-btn" type="button" data-p-go="write">今日を<span class="rr">記<i>しる</i></span>す</button>${hasY?`<p style="margin:18px 0 0">${yb()}</p>`:''}</div>`);
  $('#after').before(w);const up=()=>{w.hidden=!$('#after').hidden};up();
  new MutationObserver(up).observe($('#after'),{attributes:true,attributeFilter:['hidden']});
+ if(hasY)$('#waiting').after(mk(`<p class="p-ywrap">${yb()}</p>`));
 }
 })();
 </script>

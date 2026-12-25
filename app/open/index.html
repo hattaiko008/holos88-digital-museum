@@ -50,6 +50,13 @@ header{flex:none;display:flex;align-items:center;justify-content:space-between;p
 .bgbtn[data-bg=black] i{background:linear-gradient(90deg,#08090b 50%,#fff 50%)}
 .round{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;display:inline-flex;align-items:center;justify-content:center;padding:0;font:16px/1 var(--serif)}
 .round svg{width:16px;height:16px}
+.dnav{flex:none;position:relative;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px max(12px,calc(50% - 270px));border-bottom:1px solid var(--line)}
+.dnav[hidden]{display:none}.dnav p{margin:0;min-width:10.5em;text-align:center;font-size:15px;line-height:1.4;white-space:nowrap}.dnav p small{font-size:12px;color:var(--soft);margin-right:8px}
+.dnav .ar{width:44px;height:44px;border:0;background:none;padding:3px;flex:none}.dnav .ar svg{display:block;box-sizing:border-box;width:38px;height:38px;padding:9px;border:1px solid var(--line);border-radius:50%;background:var(--card)}.dnav .ar:disabled{opacity:.2;cursor:default}
+.dnav .tdy{position:absolute;right:max(12px,calc(50% - 270px));border:1px solid var(--mark);color:var(--mark);background:var(--bg);border-radius:999px;min-height:34px;padding:2px 11px;font-size:12.5px}
+.dnav .tdy[hidden]{display:none}.dnav.past{background:color-mix(in srgb,var(--mark) 10%,var(--bg))}.dnav.past p small{color:var(--mark)}
+@media(max-width:400px){.dnav{justify-content:flex-start;padding-left:4px}.dnav p{min-width:9.6em;font-size:14.5px}}
+@media(max-width:350px){.dnav{gap:0}.dnav p{min-width:0;font-size:13.5px}.dnav p small{margin-right:4px}.dnav .ar{width:42px}}
 .smp{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px max(16px,calc(50% - 270px));font-size:12.5px;color:var(--soft);border-bottom:1px solid var(--line)}
 .smp button{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;min-height:32px;padding:3px 12px;font-size:12px}
 .rr{position:relative;display:inline-block}.rr i{position:absolute;left:50%;top:-.78em;transform:translateX(-50%);font:400 .5em/1 sans-serif;font-style:normal;letter-spacing:0;white-space:nowrap;opacity:.85}
@@ -132,6 +139,7 @@ if(Date.now()<Date.UTC(2026,11,21,20,50)&&!HK()){document.write('<p class="gate"
  </div>
 </header>
 <div class="sw" id="sw" hidden></div>
+<div class="dnav" id="dnav" role="group" aria-label="日付を動かす" hidden><button type="button" class="ar" id="dPrev" aria-label="前の日へ"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p id="dLab" aria-live="polite"></p><button type="button" class="ar" id="dNext" aria-label="次の日へ"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="tdy" id="dNow">今日へ</button></div>
 <div class="smp" id="smp" hidden><span id="smpT"></span><button type="button" id="smpB"></button></div>
 <main id="main">
  <section id="lib" aria-label="読み物"></section>
@@ -172,6 +180,10 @@ const PN=(()=>{const g=k=>{try{return localStorage.getItem(k)}catch{return null}
  st('holos-plan-now',JSON.stringify(r));return r})();
 window.HOLOS_PN=PN;
 const TRIAL=()=>PN.trial?`はじめての7日間は、月読の中身もお試しでお使いいただけます（あと${PN.left}日）。`:PN.ended?'はじめての7日間のお試しは終わりました。月読の中身は、月読にご加入の方にお使いいただけます。':'';
+/* 日付をもどる・進む（12/25 ECHO）：今日・記す・ことばの3つで同じ日を見る。今日より先へは進まない */
+const dk=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,RT=dk(new Date()),okDay=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')&&dk(new Date(v+'T12:00'))===v&&v>='2000-01-01'&&v<RT,DAYT=['today','write','read'];
+const stepDay=(v,n)=>{const d=new Date(v+'T12:00');d.setDate(d.getDate()+n);return dk(d)};
+let day=(()=>{try{const v=sessionStorage.getItem('holos-day');sessionStorage.removeItem('holos-day');return okDay(v)?v:null}catch{return null}})();
 const rd0=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 let tab=ls('holos-ui-tab')||'today',look=ls('holos-ui-look')||'cal',bg=ls('holos-bg')==='black'?'black':'paper',night=null,sample=ls('holos-ui-sample')?ls('holos-ui-sample')!=='off':!Object.keys((rd0('holos-life-01')||{}).entries||{}).length,plan=PN.plan;
 if(!TABS.some(t=>t[0]===tab))tab='today';
@@ -187,10 +199,12 @@ function syncMood(){const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}
  if(cs){S.entries.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);ls('holos-star-01',JSON.stringify(S))}
  if(cl)ls('holos-life-01',JSON.stringify(L));return cl||cs}
 
-function url(k){let u=SRC[k];const p=[];if(bg==='black')p.push('bg=black');if(night!==null)p.push('night='+(night?1:0));if(sample&&DEMO[k])p.push('demo='+DEMO[k]);
+function url(k){let u=SRC[k];const p=[];if(bg==='black')p.push('bg=black');if(night!==null)p.push('night='+(night?1:0));if(sample&&DEMO[k])p.push('demo='+DEMO[k]);if(day&&DAYT.includes(k))p.push('day='+day);
  return u+(p.length?(u.includes('?')?'&':'?')+p.join('&'):'')}
 function frame(k){let f=frames[k];if(!f){f=document.createElement('iframe');f.title=k;$('#main').append(f);frames[k]=f;f.src=url(k);stale.delete(k)}
- else if(stale.has(k)){f.src=url(k);stale.delete(k)}return f}
+ else if(stale.has(k)){try{f.contentWindow.location.replace(new URL(url(k),location.href).href)}catch{f.src=url(k)}stale.delete(k)}return f}
+function setDay(v){v=okDay(v)?v:null;if(v===day)return;day=v;DAYT.forEach(k=>frames[k]&&stale.add(k))}
+function drawDay(){const v=day||RT,d=new Date(v+'T12:00'),n=Math.round((new Date(RT+'T12:00')-d)/864e5);$('#dnav').hidden=!DAYT.includes(tab);$('#dnav').classList.toggle('past',!!day);$('#dLab').innerHTML=`${n<3?`<small>${['今日','昨日','おととい'][n]}</small>`:''}${d.getFullYear()!==+RT.slice(0,4)?d.getFullYear()+'年':''}${d.getMonth()+1}月${d.getDate()}日（${'日月火水木金土'[d.getDay()]}）`;$('#dNext').disabled=!day;$('#dNow').hidden=!day}
 function paint(){
  document.body.classList.toggle('black',bg==='black');document.body.classList.toggle('night',bg!=='black'&&night===true);document.body.classList.toggle('dusk',bg!=='black'&&isDusk()&&night!==true);
  $('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--bg').trim()||'#fff';
@@ -202,6 +216,7 @@ function show(t,l){
  tab=t;if(l)look=l;ls('holos-ui-tab',tab);ls('holos-ui-look',look);
  $$('#tb button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===tab)));
  $('#sw').hidden=tab!=='look';$('#smp').hidden=!(tab==='look'||tab==='read');$('#smpT').textContent=sample?'見本の記録（架空）を表示しています':'自分の記録を表示しています';$('#smpB').textContent=sample?'自分の記録で見る':'見本で見る';{const r=$('[data-m=sample]');if(r){r.setAttribute('aria-pressed',String(sample));r.dataset.state=sample?'見本':'自分'}}if(tab==='look')$$('#sw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===look)));
+ drawDay();
  const key=tab==='look'?look:tab;
  Object.entries(frames).forEach(([k,f])=>f.classList.toggle('on',k===key&&tab!=='lib'));
  $('#lib').classList.toggle('on',tab==='lib');
@@ -228,9 +243,13 @@ const mailAsk=(()=>{const day=()=>Math.floor(Date.now()/864e5);
   const key=e=>{if(e.key==='Escape')later()};addEventListener('keydown',key);
   b.querySelector('.go').onclick=()=>end('done');b.querySelector('.late').onclick=later}})();
 const move=(t,l)=>t==='write'?mailAsk(()=>show(t,l)):show(t,l);
-$('#tb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)move(b.dataset.t)});
+$('#tb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='today')setDay(null);move(b.dataset.t)});
+$('#dPrev').addEventListener('click',()=>{setDay(stepDay(day||RT,-1));show(tab)});$('#dNext').addEventListener('click',()=>{setDay(stepDay(day||RT,1));show(tab)});$('#dNow').addEventListener('click',()=>{setDay(null);show(tab)});
+// ひらいたまま日付が変わったら、新しい今日で読み直す。書きかけがあるときは、その日のまま続きをひらく
+const roll=()=>{if(document.hidden||dk(new Date())===RT)return;const was=day||RT;let dr={};try{dr=JSON.parse(ls('holos-life-draft')||'{}')||{}}catch{}try{if(tab==='write'&&dr[was])sessionStorage.setItem('holos-day',was)}catch{}location.reload()};
+document.addEventListener('visibilitychange',roll);addEventListener('focus',roll);addEventListener('pageshow',e=>{if(e.persisted)roll()});
 $('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show('look',b.dataset.l)});
-addEventListener('message',e=>{const d=e.data;if(d&&d.holos==='go'&&TABS.some(t=>t[0]===d.tab))move(d.tab)});
+addEventListener('message',e=>{const d=e.data;if(d&&d.holos==='go'&&TABS.some(t=>t[0]===d.tab)){if(d.day!==undefined)setDay(d.day);move(d.tab)}});
 addEventListener('storage',()=>{if(sample&&!ls('holos-ui-sample')&&Object.keys((rd0('holos-life-01')||{}).entries||{}).length){sample=false;Object.keys(frames).forEach(k=>stale.add(k));const sb=document.querySelector('[data-m=sample]');if(sb){sb.setAttribute('aria-pressed','false');sb.dataset.state='自分'}}const key=tab==='look'?look:tab;Object.keys(frames).forEach(k=>{if(k!==key)stale.add(k)})});
 $('#smpB').addEventListener('click',()=>{sample=!sample;ls('holos-ui-sample',sample?'on':'off');Object.keys(frames).forEach(k=>stale.add(k));show(tab)});
 const reloadAll=()=>{Object.keys(frames).forEach(k=>stale.add(k));paint();show(tab)};
@@ -276,7 +295,7 @@ const openMenu=o=>{$('#menu').classList.toggle('on',o);$('#dim').classList.toggl
 $('#menuBtn').addEventListener('click',()=>openMenu(true));$('#menuX').addEventListener('click',()=>openMenu(false));$('#dim').addEventListener('click',()=>openMenu(false));
 addEventListener('keydown',e=>{if(e.key==='Escape')openMenu(false)});
 const POP={
- howto:`<h3 class="popT">使い方</h3><ol><li><b>今日</b>　開いたら、まずここ。今日の暦の絵と話、予定。</li><li><b><span class="rr">記<i>しる</i></span>す</b>　今日の気分を4つから1つ。いまの場所・だれと・からだ・食べたものは、書ける日だけ。くわしく書きたいときは「くわしく ＋」。</li><li><b>ことば</b>　<span class="rr">記<i>しる</i></span>したあとに。今日のカード、易、星のことば、夜9時ごろのメッセージ。</li><li><b>ふりかえる</b>　上の小さなボタンで、月の暦・年輪・星図・いまの場所・カルテ。</li><li><b>読み物</b>　WATCH THE NOW、ALMANAC、季節のおすすめ。</li></ol><p>右上の三本線から、生まれた日の空・控え・プランを開けます。くわしい解説のページは、これから作ります。</p>`,
+ howto:`<h3 class="popT">使い方</h3><ol><li><b>今日</b>　開いたら、まずここ。今日の暦の絵と話、予定。</li><li><b><span class="rr">記<i>しる</i></span>す</b>　今日の気分を4つから1つ。いまの場所・だれと・からだ・食べたものは、書ける日だけ。くわしく書きたいときは「くわしく ＋」。</li><li><b>ことば</b>　<span class="rr">記<i>しる</i></span>したあとに。今日のカード、易、星のことば、夜9時ごろのメッセージ。</li><li><b>前の日へ</b>　今日・<span class="rr">記<i>しる</i></span>す・ことばの上にある左の矢印で、前の日にもどれます。書き忘れた日に書き足したり、見のがした夜のメッセージを読んだりできます。</li><li><b>ふりかえる</b>　上の小さなボタンで、月の暦・年輪・星図・いまの場所・カルテ。</li><li><b>読み物</b>　WATCH THE NOW、ALMANAC、季節のおすすめ。</li></ol><p>右上の三本線から、生まれた日の空・控え・プランを開けます。くわしい解説のページは、これから作ります。</p>`,
  plan:`<h3 class="popT">プラン</h3><dl><dt>朔　SAKU</dt><dd>今日の暦と絵、毎日の基本の記録（気分・からだ・食べたもの・ひとこと）、今月の星図、予定のカレンダー、記録の控え。</dd><dt>月読　TSUKUYOMI</dt><dd>くわしい記録とそのまとめ、暦の意味、今日の星まわり、今日のしるし、夜9時のメッセージと眠る前のからだを巡る1分、新月のゴールと今月の提言、年輪、医師に見せる一枚、ALMANAC の深読み。</dd><dt>玉章　TAMAZUSA</dt><dd>月読のすべてに、新月ごとの、あなたのための便りと、WATCH THE NOW の有料版。</dd></dl><p class="src">${TRIAL()}玉章の便りは、玉章の方にだけ届きます。</p><p class="src"><a href="https://www.holos88.com/app/members/" target="_blank" rel="noopener">プランのご案内　→</a></p>`,
  letter:`<h3 class="popT">玉章の便り　見本</h3><p class="lt-n">架空の人（A さん）にあてて書いた見本です。本物の便りは、玉章の方に、新月ごとに届きます。</p>
 <div class="lt"><p class="lt-k">新月の便り　No.01　2027年1月8日</p><p>A4で5ページの、手紙の形のレポートです。印刷して、手元に残せます。</p><p>hachico の手紙／あなたのひと月の記録／記録から見えた、4つのこと／先月のゴールのふりかえり／問いと、書きこむところ／来月の暦と養生、今月のカード</p></div>

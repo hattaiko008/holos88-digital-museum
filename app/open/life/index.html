@@ -494,12 +494,14 @@ body.black .sky i.meteor{background:linear-gradient(90deg,rgba(255,246,220,0),rg
           <label for="note" style="font-size:14px;color:var(--soft)">ひとこと（書かなくても大丈夫）</label>
           <textarea id="note" rows="2" maxlength="120" placeholder="例：夕方、少し頭が重かった。"></textarea>
         </div>
-        <div class="step p-deep">
-          <label for="memo" style="font-size:14px;color:var(--soft)">自分メモ（2〜3行。自分だけが読む）</label>
-          <textarea id="memo" rows="3" maxlength="300" placeholder="例：午後、駅まで歩いた。肩のこりが続いている。来週の検診の予約をした。"></textarea>
+        <div class="step p-deep" style="--sc:var(--water)">
+          <h2><label for="memo">日記</label> <span class="tag">Diary, just for you</span></h2>
+          <textarea id="memo" class="diary" rows="7" maxlength="2000" placeholder="今日あったこと、考えたこと、覚えておきたいことを、好きなだけ。"></textarea>
+          <p class="kari">2,000字まで。このスマホの中だけに残ります。</p>
         </div>
-        <div class="p-tsu"><b>☾ くわしい記録は、月読で</b><p>気分のいまの場所、だれと過ごしたか、からだのくわしいメモ、食べたものの種類と栄養、体重と睡眠時間、仕事、自分メモ。前に書いた分は、そのまま残っています。</p><a href="https://www.holos88.com/app/members/" target="_top">月読のご案内へ</a></div>
+        <div class="p-tsu"><b>☾ くわしい記録は、月読で</b><p>気分のいまの場所、だれと過ごしたか、からだのくわしいメモ、食べたものの種類と栄養、体重と睡眠時間、仕事、日記。前に書いた分は、そのまま残っています。</p><a href="https://www.holos88.com/app/members/" target="_top">月読のご案内へ</a></div>
         <button class="place" id="place" type="button" disabled>今日を記録する</button>
+        <p class="hint" id="draftNote" hidden style="margin:10px 0 0;font-size:13px;text-align:center">前に書きかけた内容を<span style="display:inline-block">残してあります。</span></p>
         <p class="hint" style="margin:10px 0 0;font-size:12.5px;color:var(--soft);text-align:center">記録したあとも、<span style="display:inline-block">何度でも書き足したり</span><span style="display:inline-block">直したりできます。</span></p>
       </div>
       <div id="done" hidden>
@@ -542,7 +544,7 @@ body.black .sky i.meteor{background:linear-gradient(90deg,rgba(255,246,220,0),rg
         <button type="button" data-p="all" aria-pressed="false">すべて</button>
       </div>
       <div class="sheet" id="sheetBox"></div>
-      <div class="actions" id="sheetAct"><button class="ghost-btn" id="copy" type="button">表をコピーする</button><label style="display:inline-flex;align-items:center;gap:6px;font-size:14px"><input type="checkbox" id="withMemo"> 自分メモも表に入れる</label><label style="display:inline-flex;align-items:center;gap:6px;font-size:14px"><input type="checkbox" id="withFood"> 食べたものも表に入れる</label></div>
+      <div class="actions" id="sheetAct"><button class="ghost-btn" id="copy" type="button">表をコピーする</button><label style="display:inline-flex;align-items:center;gap:6px;font-size:14px"><input type="checkbox" id="withMemo"> 日記も表に入れる</label><label style="display:inline-flex;align-items:center;gap:6px;font-size:14px"><input type="checkbox" id="withFood"> 食べたものも表に入れる</label></div>
       <div class="graphs" id="graphs"></div>
       <div class="card">
         <h3>控え</h3>
@@ -610,7 +612,10 @@ const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
 const add=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
 const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
-const TODAY=(()=>{const t=iso(new Date()),y=iso(new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()-1)),q=new URLSearchParams(location.search).get('day');return document.documentElement.dataset.part==='write'&&q===y?y:t})();
+// 前の日にもどって見る・書く（12/25 ECHO）：外側の画面が ?day= で日付を渡す。RT＝本当の今日、AD＝今日のタブで見ている日、TODAY＝書きこむ日
+const RT=iso(new Date()),PDAY=(()=>{const v=new URLSearchParams(location.search).get('day')||'';return/^\d{4}-\d{2}-\d{2}$/.test(v)&&iso(parse(v))===v&&v<RT?v:null})(),PARTN=document.documentElement.dataset.part;
+const TODAY=PARTN==='write'&&PDAY?PDAY:RT,AD=PARTN==='today'&&PDAY?PDAY:RT;
+const mdw=k=>parse(k).toLocaleDateString('ja-JP',{month:'long',day:'numeric'});
 const short=s=>s.slice(5).replace('-','.');
 
 // ---------- state ----------
@@ -712,8 +717,10 @@ const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 function drawDetail(d){
  const date=sel||(d.entries[TODAY]?TODAY:dates(d).at(-1));const e=d.entries[date],ms=d.marks.filter(m=>m.date===date);
  if(!date){$('#detail').innerHTML='<h3>まだ記録はありません</h3><p>今日を記録すると、ここに一日ずつ並びます。</p>';return}
- $('#detail').innerHTML=`<h3>${parse(date).toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'short'})}</h3>`+(e?`<dl><dt>気持ち</dt><dd>${SKIES[e.sky].ja}</dd>${consTxt(e)?`<dt>気になること</dt><dd>${consTxt(e)}</dd>`:''}${workTxt(e)?`<dt>仕事</dt><dd>${workTxt(e)}</dd>`:''}<dt>外のお天気</dt><dd>${e.wx&&e.wx.w?WXN[e.wx.w]+(e.wx.t!==''&&e.wx.t!=null?'　'+esc(e.wx.t)+'℃':''):'—'}</dd>${BODY.map(b=>`<dt>${b.ja}</dt><dd>${e.body?.[b.k]?b.lv[e.body[b.k]-1]:'—'}</dd>`).join('')}${e.num?.sl!=null?`<dt>睡眠時間</dt><dd>${e.num.sl}時間</dd>`:''}${e.num?.w?`<dt>体重</dt><dd>${e.num.w}kg</dd>`:''}<dt>そのほか</dt><dd>${OPT.filter(o=>e.opt?.[o.k]).map(o=>o.ja).join('・')||'—'}</dd><dt>ひとこと</dt><dd>${esc(e.note)||'—'}</dd><dt>食べたもの</dt><dd>${esc(foodTxt(e))||'—'}</dd><dt>自分メモ</dt><dd style="white-space:pre-wrap">${esc(e.memo)||'—'}</dd><dt hidden></dt><dd hidden>${esc(e.note)||'—'}</dd></dl>`:'<p>この日の記録はありません。</p>')+(ms.length?`<p style="margin-top:10px">${ms.map(m=>`<span class="mk">${KINDS[m.kind]}</span>${esc(m.text)}`).join('<br>')}</p>`:'')+`<div class="actions"><button class="ghost-btn" type="button" data-open-mark="${date}">この日のできごとを書く</button></div>`;
+ $('#detail').innerHTML=`<div class="dhead"><button type="button" data-step="-1" aria-label="前の日"${date<=startOf(d)?' disabled':''}>‹</button><h3>${parse(date).toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'short'})}</h3><button type="button" data-step="1" aria-label="次の日"${date>=TODAY?' disabled':''}>›</button></div>`+(e?`<dl><dt>気持ち</dt><dd>${SKIES[e.sky].ja}</dd>${consTxt(e)?`<dt>気になること</dt><dd>${consTxt(e)}</dd>`:''}${workTxt(e)?`<dt>仕事</dt><dd>${workTxt(e)}</dd>`:''}<dt>外のお天気</dt><dd>${e.wx&&e.wx.w?WXN[e.wx.w]+(e.wx.t!==''&&e.wx.t!=null?'　'+esc(e.wx.t)+'℃':''):'—'}</dd>${BODY.map(b=>`<dt>${b.ja}</dt><dd>${e.body?.[b.k]?b.lv[e.body[b.k]-1]:'—'}</dd>`).join('')}${e.num?.sl!=null?`<dt>睡眠時間</dt><dd>${e.num.sl}時間</dd>`:''}${e.num?.w?`<dt>体重</dt><dd>${e.num.w}kg</dd>`:''}<dt>そのほか</dt><dd>${OPT.filter(o=>e.opt?.[o.k]).map(o=>o.ja).join('・')||'—'}</dd><dt>ひとこと</dt><dd>${esc(e.note)||'—'}</dd><dt>食べたもの</dt><dd>${esc(foodTxt(e))||'—'}</dd><dt>日記</dt><dd style="white-space:pre-wrap">${esc(e.memo)||'—'}</dd><dt hidden></dt><dd hidden>${esc(e.note)||'—'}</dd></dl>`:'<p>この日の記録はありません。</p>')+(ms.length?`<p style="margin-top:10px">${ms.map(m=>`<span class="mk">${KINDS[m.kind]}</span>${esc(m.text)}`).join('<br>')}</p>`:'')+`<div class="actions">${PARTN&&demo==='mine'?`<button class="ghost-btn" type="button" data-p-go="write" data-p-day="${date}">${e?'この日の記録を直す・書き足す':'この日を記録する'}</button>${e?`<button class="ghost-btn" type="button" data-p-go="read" data-p-day="${date}">この日のことば</button>`:''}`:''}<button class="ghost-btn" type="button" data-open-mark="${date}">この日のできごとを書く</button></div>`;
+ dayShown=date;
 }
+let dayShown=null;
 
 // ---------- export sheet ----------
 const SYM=['','△','○','◎'];
@@ -721,7 +728,7 @@ function rowsFor(d){const all=dates(d);const from=period==='all'?(all[0]||TODAY)
 function drawSheet(d){
  const days=rowsFor(d),rec=days.filter(k=>d.entries[k]),ms=d.marks.filter(m=>m.kind!=='plan'&&m.date>=days[0]&&m.date<=TODAY);
  const n=(f)=>rec.filter(k=>f(d.entries[k])).length;
- const head=['日付','お天気','気温','気持ち','気になること',...BODY.map(b=>b.ja),'睡眠時間','体重',...OPT.map(o=>o.ja),'仕事','できごと','ひとこと',...(withFood?['食べたもの']:[]),...(withMemo?['自分メモ']:[])];
+ const head=['日付','お天気','気温','気持ち','気になること',...BODY.map(b=>b.ja),'睡眠時間','体重',...OPT.map(o=>o.ja),'仕事','できごと','ひとこと',...(withFood?['食べたもの']:[]),...(withMemo?['日記']:[])];
  const rows=days.map(k=>{const e=d.entries[k],m=d.marks.filter(x=>x.kind!=='plan'&&x.date===k);return{k,m,cells:[k.replace(/-/g,'.'),e?.wx?.w?WXN[e.wx.w]:'',e?.wx&&e.wx.t!==''&&e.wx.t!=null?e.wx.t+'℃':'',e?SKIES[e.sky].ja:'',consTxt(e),...BODY.map(b=>e?SYM[e.body?.[b.k]||0]:''),e?.num?.sl!=null?e.num.sl+'時間':'',e?.num?.w?e.num.w+'kg':'',...OPT.map(o=>e?.opt?.[o.k]?'●':''),workTxt(e),m.map(x=>KINDS[x.kind]+'：'+x.text).join(' / '),e?.note||'',...(withFood?[foodTxt(e)]:[]),...(withMemo?[e?.memo||'']:[])]}});
  sheetRows=[head,...rows.map(r=>r.cells)];
  $('#sheetBox').innerHTML=`<h3>暮らしと体調の記録</h3><p class="meta">${days[0].replace(/-/g,'.')} – ${TODAY.replace(/-/g,'.')}（${days.length}日間）${demo!=='mine'?'　※架空の見本です':''}</p>
@@ -761,8 +768,8 @@ let place=ls('holos-place');
 const WXN={sun:'晴れ',cloud:'くもり',rain:'雨',snow:'雪'};
 let wx={w:null,t:'',auto:false},wxTried='';
 function wxFromCode(c){if(c<=1)return'sun';if(c<=48)return'cloud';if((c>=71&&c<=77)||c===85||c===86)return'snow';return'rain'}
-async function autoWx(){const k=todayKey()+place;if(wxTried===k||!place||wx.w)return;wxTried=k;const pf=PREF[+place];if(!pf)return;
-  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pf[1]}&longitude=${pf[2]}&current=temperature_2m,weather_code&timezone=Asia%2FTokyo`);const j=await r.json();if(wx.w)return;wx={w:wxFromCode(j.current.weather_code),t:String(Math.round(j.current.temperature_2m)),auto:true};drawWx()}
+async function autoWx(){const k=todayKey()+place;if(wxTried===k||!place||wx.w)return;wxTried=k;const pf=PREF[+place];if(!pf)return;const past=TODAY!==RT;
+  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pf[1]}&longitude=${pf[2]}&${past?`hourly=temperature_2m,weather_code&start_date=${TODAY}&end_date=${TODAY}`:'current=temperature_2m,weather_code'}&timezone=Asia%2FTokyo`);const j=await r.json();if(past){const h=j.hourly;if(!h||h.temperature_2m[12]==null)throw 0;j.current={weather_code:h.weather_code[12],temperature_2m:h.temperature_2m[12]}}if(wx.w)return;wx={w:wxFromCode(j.current.weather_code),t:String(Math.round(j.current.temperature_2m)),auto:true};drawWx()}
   catch{wx.auto='fail';drawWx()}}
 function drawWx(){const box=$('#wx');if(!box)return;
   box.innerHTML=`<h2>外のお天気</h2><div class="chips">${Object.entries(WXN).map(([k,v])=>`<button type="button" data-wx="${k}" aria-pressed="${wx.w===k}">${v}</button>`).join('')}</div>
@@ -1023,7 +1030,7 @@ function almanac(now){
   <p class="src">だれにとっても同じ、今日の暦。太陽と月の位置はこのスマホの時計から計算しています（おおよその時刻）。七十二候は略本暦、13の月の暦はドリームスペルの数え方です。</p>`}
 let pm=null,pday=null;
 function drawPlans(d){
-  const now=new Date(TODAY+'T00:00');if(!pm)pm=[now.getFullYear(),now.getMonth()];if(!pday)pday=TODAY;
+  const now=new Date(TODAY+'T00:00');if(!pm)pm=[+AD.slice(0,4),+AD.slice(5,7)-1];if(!pday)pday=AD;
   const [y,m]=pm,p2=n=>String(n).padStart(2,'0'),ym=`${y}-${p2(m+1)}`;
   const plans=d.marks.filter(x=>x.kind==='plan'),by={};plans.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));
   const first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();let cells='';
@@ -1102,12 +1109,13 @@ function render(){
  $('.deco').style.color=css('--ink');
  const d=data();$('#flag').hidden=demo==='mine';$$('[data-demo]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.demo===demo)));
  const tab=view==='today'?'today':view==='sheet'?'health':'koyomi';$$('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));$$('[data-sw]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sw===view)));$('#swbar').hidden=!(view==='cal'||view==='rings');$$('.screen').forEach(s=>s.hidden=s.dataset.screen!==view);
- $('#alm').hidden=view!=='today';if(view==='today'){$('#alm').innerHTML=almanac(new Date());drawPlans(d)}
+ $('#alm').hidden=view!=='today';if(view==='today'){$('#alm').innerHTML=almanac(AD===RT?new Date():parse(AD));drawPlans(d)}
  $('#hero').hidden=view==='rings'||view==='sheet'||(view==='today'&&!(data().entries[TODAY]&&!editing));
  const last=cycleOf(d,TODAY);if(cycle===null&&sel)cycle=Math.max(0,cycleOf(d,sel));if(cycle===null||cycle>last)cycle=last;drawCal(d,cycle);
  const e=d.entries[TODAY],done=e&&!editing;$('#form').hidden=!!done;$('#done').hidden=!done;
- if(done){const filled=BODY.filter(b=>e.body?.[b.k]).length;$('#doneTitle').textContent=`今日のあなたは「${SKIES[e.sky].ja}」。今日の星がひとつ灯りました。`;
+ if(done){const filled=BODY.filter(b=>e.body?.[b.k]).length;$('#doneTitle').textContent=TODAY!==RT?`${mdw(TODAY)}のあなたは「${SKIES[e.sky].ja}」。`:`今日のあなたは「${SKIES[e.sky].ja}」。今日の星がひとつ灯りました。`;
   $('#doneText').textContent=filled?`からだの記録も、月の暦に重なりました。また明日。`:'また明日、次の星を置きにきてください。';
+  if(TODAY!==RT)$('#doneText').textContent='何度でも書き足したり、直したりできます。';
   const quiet=(e.note||'').length<10,lucky=[...TODAY].reduce((a,c)=>(a*31+c.charCodeAt(0))%1000003,7)%3===0;$('#thanks').hidden=!(quiet&&(demo!=='mine'||lucky));
   $('#edit').hidden=demo!=='mine';
   drawFortune(d);$('#reading').hidden=!nightRead();$('#waiting').hidden=nightRead();if(nightRead())$('#reading').innerHTML=reading(d);
@@ -1135,6 +1143,7 @@ document.addEventListener('click',ev=>{const t=ev.target;
  if(b=t.closest('[data-w]')){const k=b.dataset.w;form.work[k]=!form.work[k];drawForm();return}
  if(b=t.closest('[data-o]')){const k=b.dataset.o;form.opt[k]=!form.opt[k];drawForm();return}
  if(b=t.closest('[data-day]')){sel=b.dataset.day;if(view!=='cal'){view='cal'}render();$('#detail').scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'});return}
+ if(b=t.closest('[data-step]')){const k=add(dayShown,+b.dataset.step);if(k<=TODAY&&k>=startOf(data())){sel=k;cycle=null;render();$(`#detail [data-step="${b.dataset.step}"]`)?.focus({preventScroll:true})}return}
  if(b=t.closest('[data-cycle]')){cycle=+b.dataset.cycle;sel=null;view='cal';render();window.scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'});return}
  if(b=t.closest('[data-p]')){period=b.dataset.p;render();return}
  if(b=t.closest('[data-open-mark]')){if(demo!=='mine'){toast('見本では、できごとを保存しません');return}$('#markDate').value=b.dataset.openMark||TODAY;if(b.dataset.markkind)markKind=b.dataset.markkind;$('#markBox').hidden=false;drawKinds();$('#markBox').scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});return}
@@ -1146,9 +1155,16 @@ $('#note').addEventListener('input',e=>form.note=e.target.value);
 $('#memo').addEventListener('input',e=>form.memo=e.target.value);
 document.addEventListener('input',e=>{const k=e.target.dataset?.food;if(k)form.food[k]=e.target.value;const n=e.target.dataset?.num;if(n){form.num=form.num||{};form.num[n]=e.target.value}});
 $('#place').addEventListener('click',()=>{if(!form.sky)return;if(demo!=='mine'){demo='mine';cycle=null}
- mine.entries[TODAY]={sky:form.sky,body:Object.fromEntries(Object.entries(form.body).filter(([,v])=>v)),opt:Object.fromEntries(Object.entries(form.opt).filter(([,v])=>v)),work:Object.fromEntries(Object.entries(form.work||{}).filter(([,v])=>v)),cons:Object.fromEntries(Object.entries(form.cons||{}).filter(([,v])=>v)),num:cleanNum({h:lastH(),...Object.fromEntries(Object.entries(form.num||{}).filter(([k,v])=>k!=='h'||String(v).trim()!==''))}),note:form.note.trim().slice(0,120),memo:(form.memo||'').trim().slice(0,300),food:Object.fromEntries(Object.entries(form.food||{}).map(([k,v])=>[k,String(v).trim().slice(0,60)]).filter(([,v])=>v)),wx:wx.w?{...wx}:(mine.entries[TODAY]?.wx)};
- save();const wasEdit=editing;editing=false;form=blank();$('#note').value='';$('#memo').value='';setFood({});wx={w:null,t:'',auto:false};justPlaced=true;cycle=null;const btn=$('#place');render();sparks($('#done'));window.scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'});toast(wasEdit?'今日の記録を直しました':'今日の星がひとつ灯りました')});
-$('#edit').addEventListener('click',()=>{const e=mine.entries[TODAY];if(!e)return;editing=true;if(e.wx)wx={...e.wx,auto:false};form={sky:e.sky,body:{...e.body},opt:{...e.opt},work:{...(e.work||{})},cons:{...(e.cons||{})},food:{...(e.food||{})},num:{...(e.num||{})},note:e.note||'',memo:e.memo||''};$('#note').value=form.note;$('#memo').value=form.memo;setFood(form.food);render()});
+ mine.entries[TODAY]={...(mine.entries[TODAY]||{}),sky:form.sky,body:Object.fromEntries(Object.entries(form.body).filter(([,v])=>v)),opt:Object.fromEntries(Object.entries(form.opt).filter(([,v])=>v)),work:Object.fromEntries(Object.entries(form.work||{}).filter(([,v])=>v)),cons:Object.fromEntries(Object.entries(form.cons||{}).filter(([,v])=>v)),num:cleanNum({h:lastH(),...Object.fromEntries(Object.entries(form.num||{}).filter(([k,v])=>k!=='h'||String(v).trim()!==''))}),note:form.note.trim().slice(0,120),memo:(form.memo||'').trim().slice(0,2000),food:Object.fromEntries(Object.entries(form.food||{}).map(([k,v])=>[k,String(v).trim().slice(0,60)]).filter(([,v])=>v)),wx:wx.w?{...wx}:(mine.entries[TODAY]?.wx)};
+ save();try{const S=JSON.parse(localStorage.getItem('holos-star-01')||'null'),x=S&&(S.entries||[]).find(v=>v.date===TODAY);if(x&&x.sky!==form.sky){x.sky=form.sky;localStorage.setItem('holos-star-01',JSON.stringify(S))}}catch{}
+ dropDraft();const wasEdit=editing;editing=false;form=blank();$('#note').value='';$('#memo').value='';setFood({});wx={w:null,t:'',auto:false};justPlaced=true;cycle=null;const btn=$('#place');render();sparks($('#done'));window.scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'});toast(TODAY!==RT?(wasEdit?`${mdw(TODAY)}の記録を直しました`:`${mdw(TODAY)}を記録しました`):wasEdit?'今日の記録を直しました':'今日の星がひとつ灯りました')});
+// 書きかけ：日付を動かしたり画面を閉じたりしても、「記録する」を押す前の中身を残す。日ごとに1つ、保存したら消える
+const DK='holos-life-draft',rdD=()=>{try{return JSON.parse(localStorage.getItem(DK))||{}}catch{return{}}},wrD=o=>{try{Object.keys(o).length?localStorage.setItem(DK,JSON.stringify(o)):localStorage.removeItem(DK)}catch{}};
+function dropDraft(){const o=rdD();if(o[TODAY]){delete o[TODAY];wrD(o)}$('#draftNote').hidden=true}
+const keepDraft=()=>{if(PARTN!=='write'||demo!=='mine'||$('#form').hidden)return;const o=rdD();o[TODAY]={form,wx:wx.auto===false?wx:null,editing};Object.keys(o).sort().slice(0,-7).forEach(k=>delete o[k]);wrD(o)};
+$('#form').addEventListener('input',()=>setTimeout(keepDraft));$('#form').addEventListener('click',e=>{if(e.target.closest('[data-sky],[data-b],[data-con],[data-w],[data-o],[data-wx]'))setTimeout(keepDraft)});
+const grow=()=>{const t=$('#memo');t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,168)+'px'};$('#memo').addEventListener('input',grow);
+$('#edit').addEventListener('click',()=>{const e=mine.entries[TODAY];if(!e)return;setTimeout(grow);editing=true;if(e.wx)wx={...e.wx,auto:false};form={sky:e.sky,body:{...e.body},opt:{...e.opt},work:{...(e.work||{})},cons:{...(e.cons||{})},food:{...(e.food||{})},num:{...(e.num||{})},note:e.note||'',memo:e.memo||''};$('#note').value=form.note;$('#memo').value=form.memo;setFood(form.food);render()});
 $('#prev').addEventListener('click',()=>{cycle=Math.max(0,cycle-1);sel=null;render()});
 $('#next').addEventListener('click',()=>{cycle++;sel=null;render()});
 $('#dayNight').addEventListener('click',()=>{forceNight=!isDusk();render()});
@@ -1158,7 +1174,7 @@ $('#markSave').addEventListener('click',()=>{const date=$('#markDate').value,tex
  mine.marks.push({date,kind:markKind,text});mine.marks.sort((a,b)=>a.date<b.date?-1:1);save();$('#markText').value='';$('#markBox').hidden=true;sel=date;render();toast(`${KINDS[markKind]}を書きました`)});
 $('#withMemo').addEventListener('change',e=>{withMemo=e.target.checked;render()});
 $('#withFood').addEventListener('change',e=>{withFood=e.target.checked;render()});
-$('#copy').addEventListener('click',async()=>{const tsv=sheetRows.map(r=>r.join('\t')).join('\n');try{await navigator.clipboard.writeText(tsv);toast('表をコピーしました')}catch{toast('この画面ではコピーできませんでした')}});
+$('#copy').addEventListener('click',async()=>{const tsv=sheetRows.map(r=>r.map(c=>String(c??'').replace(/\s*[\n\t]\s*/g,' ')).join('\t')).join('\n');try{await navigator.clipboard.writeText(tsv);toast('表をコピーしました')}catch{toast('この画面ではコピーできませんでした')}});
 $('#backup').addEventListener('click',()=>{const more={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^holos-/.test(k)&&k!=='holos-life-01'&&!/-(sample|tab|nudged)$/.test(k))more[k]=localStorage.getItem(k)}}catch{}const blob=new Blob([JSON.stringify({app:'holos-life-01',version:2,saved:new Date().toISOString(),...(demo==='mine'?mine:data()),more},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`holos-life-${TODAY}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('控えを書き出しました')});
 $('#restore').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(v.app!=='holos-life-01'||typeof v.entries!=='object'||!Array.isArray(v.marks))throw 0;
  const ok=Object.entries(v.entries).filter(([k,x])=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&SKIES[x?.sky]);mine={entries:Object.fromEntries(ok),marks:v.marks.filter(m=>/^\d{4}-\d{2}-\d{2}$/.test(m?.date)&&KINDS[m.kind]).map(m=>Object.assign({date:m.date,kind:m.kind,text:String(m.text||'').slice(0,80)},/^\d{2}:\d{2}$/.test(m.time||'')?{time:m.time}:{},m.from==='ics'?{from:'ics'}:{}))};
@@ -1166,6 +1182,7 @@ $('#restore').addEventListener('change',async e=>{const f=e.target.files[0];if(!
 document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('paused',document.hidden));
 const st=document.createElement('style');st.textContent='@keyframes starIn{0%{transform:scale(0);opacity:0}40%{transform:scale(2.2);opacity:1}100%{transform:scale(1);opacity:1}}';document.head.appendChild(st);
 const q=new URLSearchParams(location.search);if(q.get('demo'))demo=q.get('demo');if(q.get('night'))forceNight=q.get('night')==='1';if(q.get('view'))view=q.get('view');if(q.get('period'))period=q.get('period');if(q.get('sel'))sel=q.get('sel');if(q.get('bg'))bg=q.get('bg')==='black'?'black':'paper';
+if(PARTN==='write'&&demo==='mine'){const x=rdD()[TODAY];if(x&&x.form&&(!mine.entries[TODAY]||x.editing)){form={...blank(),...x.form};editing=!!x.editing&&!!mine.entries[TODAY];if(x.wx)wx={...x.wx};$('#note').value=form.note||'';$('#memo').value=form.memo||'';setFood(form.food||{});$('#draftNote').hidden=false;setTimeout(grow)}}
 render();
 })();
 </script>
@@ -1216,8 +1233,12 @@ render();
 details.p-more{margin-top:8px}
 .p-elw{margin:6px 0 4px;font-size:13px}.p-elw summary{cursor:pointer;color:var(--soft)}.p-elw p{font-size:14px;line-height:1.9;margin:6px 0 0}
 .rr{position:relative;display:inline-block}.rr i{position:absolute;left:50%;top:-.78em;transform:translateX(-50%);font:400 .5em/1 sans-serif;font-style:normal;letter-spacing:0;white-space:nowrap;opacity:.85}
-.p-day{font-size:13.5px;color:var(--soft);margin:14px 0 6px;padding:8px 12px;border:1px dashed var(--line);border-radius:12px}
-.p-day b{color:var(--ink);font-weight:400}
+.diary{min-height:168px;line-height:1.95!important;font-size:16px!important}
+.p-words{margin:12px 0 4px;font-size:15px;line-height:1.9}.p-words p{margin:0 0 8px}
+.p-words .dia{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 14px;border-left:3px solid var(--water);background:color-mix(in srgb,var(--water) 7%,transparent);border-radius:0 10px 10px 0}
+.p-words .dia b{display:block;font-weight:400;font-size:12.5px;color:var(--soft)}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.dhead h3{margin:0!important}
+.dhead button{border:1px solid var(--line);background:transparent;color:var(--ink);width:44px;height:44px;border-radius:50%;font:20px/1 var(--serif);flex:none}.dhead button:disabled{opacity:.25}
 .p-link{border:0;background:none;color:var(--ink);font:13.5px var(--jp);text-decoration:underline;padding:4px 2px;margin-left:4px;min-height:32px}
 .p-done{margin:0 0 8px;font-size:14px;color:var(--soft)}
 .p-done b{color:var(--mark);font-weight:400;font-size:16px}
@@ -1253,11 +1274,10 @@ details.p-more input{width:100%;border:0;border-bottom:1px solid var(--ink);back
 /* 見本（タブ5つ）v2：画面の一部に、ほかのタブへの道と、新しい欄を足す */
 (()=>{const P=document.documentElement.dataset.part;if(!P)return;
 const $=s=>document.querySelector(s);
-const go=t=>{try{parent.postMessage({holos:'go',tab:t},'*')}catch{}};
+const go=(t,day)=>{try{parent.postMessage({holos:'go',tab:t,day},'*')}catch{}};
 const mk=h=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild};
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
-const pad=n=>String(n).padStart(2,'0'),dk=n=>`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`,_n=new Date(),YDAY=dk(new Date(_n.getFullYear(),_n.getMonth(),_n.getDate()-1)),ISY=P==='write'&&new URLSearchParams(location.search).get('day')===YDAY,dkey=()=>ISY?YDAY:dk(new Date());
-const toDay=y=>{const q=new URLSearchParams(location.search);if(y)q.set('day',YDAY);else q.delete('day');location.search=q.toString()};
+const pad=n=>String(n).padStart(2,'0'),dk=n=>`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`,_n=new Date(),RT=dk(_n),PD=(v=>P==='write'||P==='today'?(/^\d{4}-\d{2}-\d{2}$/.test(v||'')&&v<RT?v:null):null)(new URLSearchParams(location.search).get('day')),dkey=()=>PD||dk(new Date());
 const md=d=>`${+d.slice(5,7)}月${+d.slice(8,10)}日`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SK={sun:['火','外へ向かう','--fire'],wind:['風','動きたい','--air'],fog:['地','落ち着きたい','--earth'],rain:['水','浸りたい','--water']};
@@ -1266,7 +1286,7 @@ const COLORS=[['red','赤','#b8402f'],['yellow','黄','#e0b32a'],['green','緑',
 const MEALS=[['m','朝'],['l','昼'],['d','夜'],['s','間食']];
 const OTHER=[['sweet','お菓子'],['salty','しょっぱいもの'],['drink','飲みもの'],['alcohol','お酒']];
 const OTHER_IN={s:['sweet','salty','drink','alcohol'],d:['alcohol']};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-p-go]');if(b)go(b.dataset.pGo)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p-go]');if(b)go(b.dataset.pGo,b.dataset.pDay)});
 // ---- 栄養をくわしく（12/20 ECHO：8つ＋糖分） ----
 const NUTRI=()=>localStorage.getItem('holos-ui-nutri')==='on';
 const BANDS={a:['1,400〜2,000kcal','活動量の低い女性、70歳以上の女性など',{g1:[4,5],g2:[5,6],g3:[3,4],g4:[2,2],g5:[2,2]}],b:['2,200±200kcal（基本形）','活動量ふつう以上の女性、活動量の低い男性など',{g1:[5,7],g2:[5,6],g3:[3,5],g4:[2,2],g5:[2,2]}],c:['2,400〜3,000kcal','活動量ふつう以上の男性など',{g1:[6,8],g2:[6,7],g3:[4,6],g4:[2,3],g5:[2,3]}]};
@@ -1280,14 +1300,14 @@ const NOVA=[['home','手づくり・ほぼ素材'],['mix','手づくり＋市販
 
 if(P==='today'){
  const e=(rd('holos-life-01')||{}).entries?.[dkey()],s=e&&SK[e.sky];
- const c=mk(s?`<div class="p-band is-done" style="--c:var(${s[2]})"><p><span class="el">${s[0]}</span>今日は「${s[1]}」を記録しました。</p><button class="p-btn" type="button" data-p-go="read">今日のことばへ</button></div>`
-  :`<div class="p-band"><h3>今日のあなたは？</h3><div class="p-four">${Object.entries(SK).map(([k,v])=>`<button type="button" data-pick="${k}" style="--c:var(${v[2]})"><b>${v[0]}</b>${v[1]}</button>`).join('')}</div><small>押すと「<span class="rr">記<i>しる</i></span>す」がひらきます。</small></div>`);
+ const c=mk(s?`<div class="p-band is-done" style="--c:var(${s[2]})"><p><span class="el">${s[0]}</span>${PD?md(PD):'今日'}は「${s[1]}」を記録しました。</p><button class="p-btn" type="button" data-p-go="read">${PD?'この日':'今日'}のことばへ</button></div>`
+  :`<div class="p-band"><h3>${PD?md(PD):'今日'}のあなたは？</h3><div class="p-four">${Object.entries(SK).map(([k,v])=>`<button type="button" data-pick="${k}" style="--c:var(${v[2]})"><b>${v[0]}</b>${v[1]}</button>`).join('')}</div><small>押すと「<span class="rr">記<i>しる</i></span>す」がひらきます。</small></div>`);
  $('#alm').before(c);
  document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;localStorage.setItem('holos-ui-pick',b.dataset.pick);go('write')});
 }
 
 if(P==='write'){
- const acts=$('#done .actions');if(acts)acts.append(mk('<button class="p-btn" type="button" data-p-go="read">今日のことばへ</button>'));
+ const acts=$('#done .actions');if(acts)acts.append(mk(`<button class="p-btn" type="button" data-p-go="read">${PD?'この日':'今日'}のことばへ</button>`));
  const X=rd('holos-ui-extra')||{},k=dkey(),cur=X[k]||{};
  if(Array.isArray(cur.sq))cur.sq={n:cur.sq};cur.sq=cur.sq||{};cur.food=cur.food||{};
  const save=()=>{X[k]=cur;try{localStorage.setItem('holos-ui-extra',JSON.stringify(X))}catch{}};
@@ -1299,7 +1319,7 @@ if(P==='write'){
   <div class="p-slot" id="pSlot"></div>
   <div class="p-sq"><span class="lb t">火　外へ向かう</span><span class="lb b">水　浸りたい</span><span class="lb l">地　落ち着きたい</span><span class="lb r">風　動きたい</span><svg id="pSq" viewBox="0 0 400 400" role="img" aria-label="4つのあいだの、いまの場所"></svg></div>
   <button type="button" class="p-clear" id="pClear">この時間の点を消す</button></div>
-  <div class="step" style="--sc:var(--fire)"><h2>だれと過ごしましたか <span class="tag">With whom</span></h2><p class="sub" style="margin:0">今日、いちばん長く一緒にいた人を1つ。もう一度押すと消えます。ほかの人は「くわしく」に書き足せます。</p><div class="opts" id="pWho"></div>${more('pWhoT','例：母と、仕事の仲間と、馬たちと',cur.whoText)}</div></div>`);
+  <div class="step" style="--sc:var(--fire)"><h2>だれと過ごしましたか <span class="tag">With whom</span></h2><p class="sub" style="margin:0">${PD?'この日':'今日'}、いちばん長く一緒にいた人を1つ。もう一度押すと消えます。ほかの人は「くわしく」に書き足せます。</p><div class="opts" id="pWho"></div>${more('pWhoT','例：母と、仕事の仲間と、馬たちと',cur.whoText)}</div></div>`);
  $('#form .plate-src').after(box);
  // 気になっていること・仕事のくわしく
  $('#cons').after(mk(`<div>${more('pConsT','例：来月の更新のこと、母の通院',cur.consText)}</div>`));
@@ -1363,12 +1383,9 @@ if(P==='write'){
  $('#opts').after(mk(`<details class="p-more"${cur.bodyPlaces.length||cur.bodyText?' open':''}><summary>くわしく ＋</summary><div class="p-chips"><small>気になる場所</small>${BP.map(b=>`<button type="button" data-bp="${b}" aria-pressed="${cur.bodyPlaces.includes(b)}">${b}</button>`).join('')}</div><input id="pBodyT" maxlength="80" placeholder="例：夕方から頭が重い、右の肩がこる" value="${esc(cur.bodyText)}"></details>`));
  document.addEventListener('click',e=>{const b=e.target.closest('[data-bp]');if(!b)return;const v=b.dataset.bp;cur.bodyPlaces=cur.bodyPlaces.includes(v)?cur.bodyPlaces.filter(x=>x!==v):[...cur.bodyPlaces,v];b.setAttribute('aria-pressed',String(cur.bodyPlaces.includes(v)));save()});
  document.addEventListener('input',e=>{if(e.target.id==='pBodyT'){cur.bodyText=e.target.value.trim();save()}});
- // 昨日の分：翌日まで
- const yb=mk(ISY?`<div class="p-day"><b>昨日（${md(YDAY)}）の記録</b>を直しています。<button type="button" class="p-link" id="pToday">今日の記録へ</button></div>`
-  :`<div class="p-day">昨日（${md(YDAY)}）の分も、今日のうちなら直したり足したりできます。<button type="button" class="p-link" id="pYday">昨日の記録へ</button></div>`);
- const placeY=()=>{if(ISY){$('#form').before(yb);return}const dn=$('#done');(dn.hidden?$('#form'):dn).append(yb)};placeY();new MutationObserver(placeY).observe($('#done'),{attributes:true,attributeFilter:['hidden']});
+ // 前の日を書くとき：問いとボタンの言葉をその日に
+ if(PD){$('#form h1.q').textContent=`${md(PD)}のあなたは？`;$('#form .sub').textContent='その日の気持ちに近いものを、ひとつ。思い出せるところだけで大丈夫です。';$('#place').textContent=`${md(PD)}を記録する`;$('#memo').placeholder='その日あったこと、考えたこと、覚えておきたいことを、好きなだけ。'}
  const pk=localStorage.getItem('holos-ui-pick');if(pk){localStorage.removeItem('holos-ui-pick');const b=$(`[data-sky="${pk}"]`);if(b&&!$('#form').closest('[hidden]')&&!$('#form').hidden){b.click()}}
- document.addEventListener('click',e=>{if(e.target.id==='pYday')toDay(true);if(e.target.id==='pToday')toDay(false)});
  // 記録した手ごたえ：記録のカードを輪より上に、選んだものを短く
  const hero=$('#hero');$('#done').after(hero);
  const sumUp=()=>{const d=$('#done');if(d.hidden)return;const e=(rd('holos-life-01')||{}).entries?.[dkey()];if(!e)return;const x=(rd('holos-ui-extra')||{})[dkey()]||{},sk=SK[e.sky];
@@ -1376,8 +1393,9 @@ if(P==='write'){
   const parts=[sk?`${sk[0]}・${sk[1]}`:'',...Object.entries(BL).filter(([k])=>e.body?.[k]).map(([k,v])=>`${v[0]} ${v[1][e.body[k]-1]}`),e.food?.m?`朝 ${e.food.m}`:'',x.whoText||'',x.bodyText||''].filter(Boolean);
   let c=$('#pDone');if(!c){c=mk('<p class="p-done" id="pDone"></p>');$('#doneTitle').before(c)}
   c.innerHTML=`<b>✓ 記録しました</b>　${md(dkey())}<br><span>${esc(parts.join('／'))}</span>`;
-  if(ISY)$('#doneTitle').textContent=`昨日（${md(YDAY)}）の記録です。`;
-  const ed=$('#edit');if(ed)ed.textContent=ISY?'昨日の記録を直す':'今日の記録を直す';};
+  let w=$('#pWords');if(!w){w=mk('<div class="p-words" id="pWords"></div>');$('#doneText').after(w)}
+  const dia=document.documentElement.dataset.saku?'':e.memo;w.innerHTML=(e.note?`<p>${esc(e.note)}</p>`:'')+(dia?`<div class="dia"><b>日記</b>${esc(dia)}</div>`:'');w.hidden=!w.innerHTML;
+  const ed=$('#edit');if(ed)ed.textContent=PD?'この日の記録を直す・書き足す':'今日の記録を直す・書き足す';};
  new MutationObserver(sumUp).observe($('#done'),{attributes:true,attributeFilter:['hidden']});sumUp();
  draw();
 }
