@@ -2487,6 +2487,38 @@
       },
       "note": "公開の準備（12/26 分）。ECHO が原稿を読んで直し、2026-12-25「ではこれで進めて。」",
       "updated": "2026-12-25T20:00:00+09:00"
+    },
+    {
+      "file": "pages/watch-the-now-2026-12-27.html",
+      "title": "WATCH THE NOW 12月27日号｜比例代表31議席減と、過去最大の予算 — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開の準備OK（ECHO 2026-12-26「確かめて公開準備して」「全て無料公開で」）。ISSUE 005。定数削減・予算と利子・自衛官の死・レアアース・今井記者。",
+      "updated": "2026-12-27T09:00:00+09:00"
+    },
+    {
+      "file": "pages/watch-the-now-2026-12-27-subscriber.html",
+      "title": "さらに深くWATCH 6本（無料）｜WATCH THE NOW 12月27日号 — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開の準備OK（ECHO 2026-12-26「確かめて公開準備して」「全て無料公開で」）。「さらに深くWATCH」6本を全部無料で公開。",
+      "updated": "2026-12-27T09:00:00+09:00"
     }
   ]
 }
