@@ -2535,6 +2535,22 @@
       },
       "note": "公開の準備（12/27 分）。ECHO が原稿を読んで直し、2026-12-26「ではこれで公開準備して。」",
       "updated": "2026-12-26T23:20:00+09:00"
+    },
+    {
+      "file": "pages/whole-earth-now-19.html",
+      "title": "別冊 WHOLE EARTH, NOW? 19　去る自由まで、共同体に含められるか　食べずにすごした1週間と、やめる自由 — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開の準備（12/28 分）。ECHO が原稿を読んで直し、2026-12-27「OK １９話、公開して」",
+      "updated": "2026-12-27T22:20:00+09:00"
     }
   ]
 }
