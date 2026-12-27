@@ -2519,6 +2519,22 @@
       },
       "note": "公開の準備OK（ECHO 2026-12-26「確かめて公開準備して」「全て無料公開で」）。「さらに深くWATCH」6本を全部無料で公開。",
       "updated": "2026-12-27T09:00:00+09:00"
+    },
+    {
+      "file": "pages/whole-earth-now-18.html",
+      "title": "別冊 WHOLE EARTH, NOW? 18　川を、判断の当事者にできるか　川の権利と、ウサギの裁判、アマゾンの森 — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開の準備（12/27 分）。ECHO が原稿を読んで直し、2026-12-26「ではこれで公開準備して。」",
+      "updated": "2026-12-26T23:20:00+09:00"
     }
   ]
 }
