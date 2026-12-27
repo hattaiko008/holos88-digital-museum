@@ -950,7 +950,7 @@ function drawForm(){
  $('#cons').innerHTML=`<h2>気になっていることは？<small>いくつでも。なくても大丈夫</small></h2><div class="chips">${CONS.map(c=>`<button type="button" data-con="${c.k}" aria-pressed="${!!form.cons[c.k]}">${c.ja}</button>`).join('')}</div>`;
  $('#work').innerHTML=WORK.map(w=>`<button type="button" data-w="${w.k}" aria-pressed="${!!form.work[w.k]}">${w.ja}</button>`).join('');
  $('#opts').innerHTML=OPT.map(o=>`<button type="button" data-o="${o.k}" aria-pressed="${!!form.opt[o.k]}">${o.ja}</button>`).join('');
- $('#place').disabled=!form.sky;$('#place').textContent=editing?'記録を直す':'今日を記録する';
+ $('#place').disabled=!form.sky;$('#place').textContent=editing?'記録を直す':TODAY!==RT?`${mdw(TODAY)}を記録する`:'今日を記録する';
 }
 
 // ---------- render ----------
