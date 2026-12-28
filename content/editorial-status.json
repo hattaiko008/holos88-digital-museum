@@ -2551,6 +2551,22 @@
       },
       "note": "公開の準備（12/28 分）。ECHO が原稿を読んで直し、2026-12-27「OK １９話、公開して」",
       "updated": "2026-12-27T22:20:00+09:00"
+    },
+    {
+      "file": "pages/whole-earth-now-20.html",
+      "title": "別冊 WHOLE EARTH, NOW? 20　長い未来には、今日の手入れがいる　1万年動く時計と式年遷宮、修理の話 — HOLOS 88",
+      "series": "HOLOS 88",
+      "stage": "approved",
+      "location": "",
+      "checks": {
+        "text": true,
+        "sources": true,
+        "visuals": true,
+        "layout": true,
+        "links": true
+      },
+      "note": "公開の準備（12/28 分）。ECHO が原稿を読んで直し、2026-12-28「両方GO」",
+      "updated": "2026-12-28T16:00:00+09:00"
     }
   ]
 }
