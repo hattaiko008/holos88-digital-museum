@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工房A 成長戦略の見立て 最終報告（見本・架空の例）— Mitate &amp; Shitate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--k:#111;--b:#d9a21b;--bl:#f3e2b3;--p:#d4447a;--g1:#5c5c5c;--g2:#9a9a9a;--g3:#d6d6d6;--g4:#f2f2f0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#2b2b2b;font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;color:var(--k)}
+.deck{max-width:1280px;margin:0 auto;padding:0 16px 60px}
+.sp{display:none}
+@media (max-width:760px){.wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.deck{width:820px;max-width:none}.sp{display:inline}}
+.slide{container-type:inline-size;width:100%;aspect-ratio:16/9;background:#fff;margin:0 0 22px;position:relative;overflow:hidden}
+.in{position:absolute;inset:0;padding:4.2cqw 4.6cqw 5.4cqw;display:flex;flex-direction:column;font-size:1.32cqw;line-height:1.65}
+.en{font-family:"Bodoni Moda",serif}
+.track{display:flex;gap:1.6cqw;font-size:.92cqw;color:var(--g2);letter-spacing:.04em;margin-bottom:1.1cqw}
+.track b{font-weight:400;color:var(--k);border-bottom:.18cqw solid var(--b)}
+h2{margin:0;font-weight:600;font-size:2.3cqw;line-height:1.42;letter-spacing:.01em;max-width:94%}
+.rule{height:.12cqw;background:var(--k);margin:1.4cqw 0 1.7cqw;flex:none}
+.body{flex:1;min-height:0;display:grid;gap:2.2cqw}
+.foot{position:absolute;left:4.6cqw;right:4.6cqw;bottom:1.9cqw;display:flex;justify-content:space-between;align-items:flex-end;font-size:.82cqw;color:var(--g2);line-height:1.5;gap:3cqw}
+.foot .src{max-width:80%}
+.foot .pg{white-space:nowrap}
+.fict{color:var(--p)}
+.hl{background:linear-gradient(transparent 60%,var(--bl) 60%)}
+.box{border:.1cqw solid var(--g3);padding:1.3cqw 1.6cqw}
+.so{background:var(--k);color:#fff;padding:1.1cqw 1.5cqw;font-size:1.28cqw;line-height:1.6}
+.so b{color:var(--b);font-weight:400;margin-right:.8cqw}
+.cap{font-size:1.02cqw;color:var(--g1);margin:0 0 .8cqw;font-weight:600}
+.num{font-family:"Bodoni Moda",serif;font-weight:600;line-height:1}
+table{width:100%;border-collapse:collapse;font-size:1.12cqw;line-height:1.5}
+th,td{padding:.7cqw .8cqw;border-bottom:.08cqw solid var(--g3);text-align:left;vertical-align:middle}
+thead th{font-weight:600;border-bottom:.14cqw solid var(--k);font-size:1.02cqw}
+td.c,th.c{text-align:center}
+tr.rec td{background:var(--bl)}
+.dot{display:inline-block;width:1.2cqw;height:1.2cqw;border-radius:50%;border:.14cqw solid var(--k);vertical-align:middle}
+.dot.f{background:var(--k)}.dot.h{background:linear-gradient(90deg,var(--k) 50%,#fff 50%)}
+.cover .in{padding:5cqw 5.4cqw;justify-content:space-between}
+.cover .top{display:flex;justify-content:space-between;font-size:1cqw;color:var(--g1);border-bottom:.12cqw solid var(--k);padding-bottom:.9cqw}
+.cover h1{margin:0;font-weight:600;font-size:3.4cqw;line-height:1.4;max-width:78%}
+.cover .sub{font-size:1.5cqw;color:var(--g1);margin-top:1.4cqw}
+.cover .bar{width:9cqw;height:.7cqw;background:var(--b);margin-bottom:2cqw}
+.cover .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;font-size:1.05cqw;border-top:.12cqw solid var(--k);padding-top:1.2cqw}
+.cover .meta b{display:block;font-weight:400;color:var(--g2);font-size:.88cqw}
+.stamp{position:absolute;right:5.4cqw;top:9cqw;border:.16cqw solid var(--p);color:var(--p);padding:.6cqw 1.2cqw;font-size:1.05cqw;transform:rotate(4deg);line-height:1.5;text-align:center}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}
+.pill{border-top:.35cqw solid var(--k);padding-top:1cqw}
+.pill .n{font-size:2.8cqw;color:var(--b)}
+.pill h3{margin:.4cqw 0 .6cqw;font-size:1.4cqw;line-height:1.5;font-weight:600}
+.pill p{margin:0;font-size:1.1cqw;color:#333;line-height:1.7}
+.impact{display:grid;grid-template-columns:repeat(3,1fr);border-top:.12cqw solid var(--k);border-bottom:.12cqw solid var(--k)}
+.impact div{padding:1cqw 1.4cqw}
+.impact div+div{border-left:.08cqw solid var(--g3)}
+.impact .num{font-size:2.6cqw;display:block;margin:.3cqw 0}
+.impact span{display:block;font-size:1cqw;color:var(--g1)}
+.impact small{font-size:1.2cqw}
+.bars{display:flex;align-items:flex-end;gap:1.4cqw;border-bottom:.12cqw solid var(--k);padding:0 .6cqw}
+.bars .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bars .v{font-size:1.05cqw;margin-bottom:.3cqw;font-family:"Bodoni Moda",serif;font-weight:600}
+.bars .bk{width:62%;background:var(--g3)}
+.bars .bk.on{background:var(--b)}
+.xl{display:flex;gap:1.4cqw;padding:.3cqw .6cqw 0;font-size:.98cqw;color:var(--g1)}
+.xl span{flex:1;text-align:center}
+.stack{display:flex;flex-direction:column-reverse;width:62%}
+.stack i{display:block}
+.hb{display:grid;grid-template-columns:12cqw 1fr 4.4cqw;align-items:center;gap:1cqw;margin:.55cqw 0;font-size:1.1cqw}
+.hb .t{height:1.6cqw;background:var(--g3)}
+.hb .t.on{background:var(--b)}
+.hb .pc{font-family:"Bodoni Moda",serif;font-weight:600;text-align:right}
+.legend{display:flex;gap:1.6cqw;font-size:.95cqw;color:var(--g1);margin-top:.7cqw;flex-wrap:wrap}
+.legend i{display:inline-block;width:1cqw;height:1cqw;margin-right:.4cqw;vertical-align:-.1cqw}
+.tree{display:grid;grid-template-columns:14cqw 2.6cqw 19cqw 2.6cqw 1fr;align-items:center;font-size:1.1cqw;line-height:1.5}
+.node{border:.12cqw solid var(--k);padding:.7cqw 1cqw;background:#fff}
+.node.root{background:var(--k);color:#fff;font-weight:600}
+.node.x{border-color:var(--p);box-shadow:inset .5cqw 0 0 var(--p)}
+.node small{display:block;color:var(--g1);font-size:.9cqw}
+.col{display:flex;flex-direction:column;gap:.9cqw}
+.ln{align-self:stretch;position:relative}
+.ln::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:.12cqw solid var(--g2)}
+.journey{display:grid;grid-template-columns:repeat(5,1fr);gap:.5cqw}
+.journey div{background:var(--g4);padding:1cqw 1.6cqw 1.1cqw 2cqw;font-size:1.02cqw;line-height:1.55;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%,8% 50%)}
+.journey div:first-child{clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%);padding-left:1.3cqw}
+.journey b{display:block;font-size:1.22cqw}
+.journey p{margin:.3cqw 0 0}
+.journey .new{color:var(--p);font-weight:600}
+.gantt{display:grid;grid-template-columns:18cqw repeat(13,1fr);font-size:1cqw;align-items:center;row-gap:.7cqw}
+.gantt .h{color:var(--g1);text-align:center;font-size:.9cqw;border-bottom:.12cqw solid var(--k);padding-bottom:.3cqw}
+.gantt .h.lab{text-align:left}
+.gantt .lab{font-weight:600;line-height:1.35}
+.gantt .lab small{display:block;font-weight:400;color:var(--g1);font-size:.88cqw}
+.gantt .gb{height:1.5cqw;background:var(--b)}
+.gantt .gb.g{background:var(--g3)}
+.gantt .ms{justify-self:center;width:1.2cqw;height:1.2cqw;background:var(--p);transform:rotate(45deg)}
+.kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2cqw}
+.kpi>div{border-top:.35cqw solid var(--k);padding-top:.9cqw}
+.kpi h4{margin:0 0 .5cqw;font-size:1.1cqw;font-weight:600;line-height:1.45;min-height:3.3cqw}
+.kpi .row{display:flex;justify-content:space-between;align-items:baseline;font-size:.98cqw;color:var(--g1);border-bottom:.08cqw solid var(--g3);padding:.35cqw 0}
+.kpi .row b{font-family:"Bodoni Moda",serif;color:var(--k);font-weight:600;font-size:1.25cqw}
+.kpi .row.t b{color:var(--p)}
+.dec{counter-reset:d;display:grid;gap:1.1cqw}
+.dec>div{counter-increment:d;display:grid;grid-template-columns:4cqw 1fr 14cqw;gap:1.4cqw;align-items:center;border-bottom:.08cqw solid var(--g3);padding-bottom:1cqw;font-size:1.25cqw}
+.dec>div::before{content:counter(d,decimal-leading-zero);font-family:"Bodoni Moda",serif;font-weight:600;font-size:2.4cqw;color:var(--b)}
+.dec small{display:block;color:var(--g1);font-size:1cqw}
+.dec .when{font-size:1.05cqw;text-align:right;color:var(--g1)}
+.note{color:#ddd;font-size:13px;line-height:1.8;max-width:1280px;margin:0 auto;padding:22px 16px 18px}
+.note b{color:var(--b);font-weight:400}
+@media print{
+ body{background:#fff}.deck{padding:0;max-width:none}.note{display:none}
+ .slide{margin:0;page-break-after:always}
+ @page{size:297mm 167mm;margin:0}
+}
+</style>
+</head>
+<body>
+<p class="note"><b>見本</b>　「見立てと仕立て」で最後にお渡しする報告書の見本です。工房A、会話、社内の数字はすべて架空です（各ページの下に、架空の値かどうかを書いています）。市場の数字（4ページ）だけは公的な統計です。<span class="sp">スマホでは横にすべらせるか、横向きにしてご覧ください。</span></p>
+<div class="wrap"><div class="deck">
+
+<section class="slide cover"><div class="in">
+ <div class="top"><span class="en">Mitate &amp; Shitate — HOLOS 88</span><span>最終報告｜見本</span></div>
+ <div>
+  <div class="bar"></div>
+  <h1>「手入れの知恵」を、海外のお客さまとの長い関係と、新しい売上の柱に変える</h1>
+  <p class="sub">工房A　成長戦略の見立て　最終報告</p>
+ </div>
+ <div class="stamp">見本<br>架空の例</div>
+ <div class="meta">
+  <div><b>ご依頼先</b>工房A（創業40年の型染め工房・架空）</div>
+  <div><b>期間</b>4週間（聞き取り3回・店頭観察2日）</div>
+  <div><b>見立て・まとめ</b>HOLOS 88　hachico</div>
+  <div><b>この資料の扱い</b>工房Aの社内のみ</div>
+ </div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="track"><b>01 要約</b><span>02 現状</span><span>03 原因</span><span>04 提案</span><span>05 計画と効果</span></div>
+ <h2>伸び悩みの原因は「客数」ではなく「買ったあとの関係」がないこと。手入れの知恵を日英で届ける仕組みに投資すれば、3年で売上を約1.4倍にできる</h2>
+ <div class="rule"></div>
+ <div class="body" style="grid-template-rows:1fr auto">
+  <div class="three">
+   <div class="pill"><div class="num n">1</div><h3>客は来ている。<br>来ても、二度目がない</h3><p>来店客の半分近くが海外からのお客さま。一方で、2年以内にもう一度買う人は<span class="hl">全体の8％</span>にとどまる。</p></div>
+   <div class="pill"><div class="num n">2</div><h3>いちばん聞かれるのは<br>「買ったあと」のこと</h3><p>購入前の質問の<span class="hl">64％</span>が、洗い方・色落ちなど使い始めてからのこと。答えは工房の中にあるが、言葉にも英語にもなっていない。</p></div>
+   <div class="pill"><div class="num n">3</div><h3>値下げや広告より、<br>手入れの知恵を商品にする</h3><p>4つの打ち手を比べた結果、費用が小さく、工房らしさを損なわず、再購入まで届くのはこの道だけ。</p></div>
+  </div>
+  <div class="impact">
+   <div><span>3年後の売上（基本シナリオ）</span><span class="num">4,800 → 6,700<small>万円</small></span></div>
+   <div><span>初年度の投資</span><span class="num">90<small>万円</small></span><span>制作と伴走 60万円＋印刷など 30万円</span></div>
+   <div><span>投資の回収</span><span class="num">約4<small>か月</small></span><span>基本シナリオ。保守シナリオでも8か月</span></div>
+  </div>
+ </div>
+ <div class="foot"><span class="src"><span class="fict">注：工房Aと社内の数値はすべて説明のための架空の値。</span>出典：工房A 販売記録（2021〜2025年）、店頭での聞き取り（n=120）。</span><span class="pg">Mitate &amp; Shitate｜2</span></div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="track"><span>01 要約</span><b>02 現状</b><span>03 原因</span><span>04 提案</span><span>05 計画と効果</span></div>
+ <h2>売上は5年間ほぼ横ばい。海外のお客さまの割合は2倍に増えたが、その分、国内の常連が減っている</h2>
+ <div class="rule"></div>
+ <div class="body" style="grid-template-columns:1.25fr 1fr">
+  <div style="display:flex;flex-direction:column;min-height:0">
+   <p class="cap">売上の内訳の推移（万円）</p>
+   <div class="bars" style="flex:1;min-height:0">
+    <div class="c"><span class="v">4,620</span><div class="stack" style="height:77%"><i style="height:16%;background:var(--g3)"></i><i style="height:22%;background:var(--b)"></i><i style="height:62%;background:var(--g2)"></i></div></div>
+    <div class="c"><span class="v">4,710</span><div class="stack" style="height:78.5%"><i style="height:15%;background:var(--g3)"></i><i style="height:28%;background:var(--b)"></i><i style="height:57%;background:var(--g2)"></i></div></div>
+    <div class="c"><span class="v">4,880</span><div class="stack" style="height:81.3%"><i style="height:14%;background:var(--g3)"></i><i style="height:36%;background:var(--b)"></i><i style="height:50%;background:var(--g2)"></i></div></div>
+    <div class="c"><span class="v">4,760</span><div class="stack" style="height:79.3%"><i style="height:14%;background:var(--g3)"></i><i style="height:42%;background:var(--b)"></i><i style="height:44%;background:var(--g2)"></i></div></div>
+    <div class="c"><span class="v">4,800</span><div class="stack" style="height:80%"><i style="height:15%;background:var(--g3)"></i><i style="height:46%;background:var(--b)"></i><i style="height:39%;background:var(--g2)"></i></div></div>
+   </div>
+   <div class="xl"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span></div>
+   <div class="legend"><span><i style="background:var(--g2)"></i>店頭・国内のお客さま</span><span><i style="background:var(--b)"></i>店頭・海外のお客さま</span><span><i style="background:var(--g3)"></i>通販・卸</span></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:1.2cqw">
+   <div class="box"><p class="cap">2年以内にもう一度買った人</p><span class="num" style="font-size:4cqw">8<small style="font-size:1.8cqw">%</small></span><p style="margin:.4cqw 0 0;font-size:1.02cqw;color:var(--g1)">国内 14％／海外 2％。海外のお客さまとは、買った日で関係が終わっている</p></div>
+   <div class="box"><p class="cap">海外のお客さまの割合</p><span class="num" style="font-size:4cqw">22→46<small style="font-size:1.8cqw">%</small></span><p style="margin:.4cqw 0 0;font-size:1.02cqw;color:var(--g1)">5年で2倍。客単価は国内の1.3倍</p></div>
+   <div class="so"><b>示唆</b>新しいお客さまは自然に増えている。足りないのは、そのお客さまと続く関係</div>
+  </div>
+ </div>
+ <div class="foot"><span class="src"><span class="fict">注：すべて説明のための架空の値。</span>出典：工房A 販売記録、レジの記録（2021〜2025年）。再購入は会員番号のある購入から集計。</span><span class="pg">Mitate &amp; Shitate｜3</span></div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="track"><span>01 要約</span><b>02 現状</b><span>03 原因</span><span>04 提案</span><span>05 計画と効果</span></div>
+ <h2>追い風は続いている。訪日客は2025年に4,268万人で過去最多、旅行中の買い物は年2.5兆円にのぼる</h2>
+ <div class="rule"></div>
+ <div class="body" style="grid-template-columns:1fr 1.1fr">
+  <div style="display:flex;flex-direction:column;min-height:0">
+   <p class="cap">訪日外国人旅行者数（万人）</p>
+   <div class="bars" style="flex:1;min-height:0">
+    <div class="c"><span class="v">3,188</span><div class="bk" style="height:68%"></div></div>
+    <div class="c"><span class="v">3,687</span><div class="bk" style="height:78.6%"></div></div>
+    <div class="c"><span class="v">4,268</span><div class="bk on" style="height:91%"></div></div>
+   </div>
+   <div class="xl"><span>2019</span><span>2024</span><span>2025</span></div>
+  </div>
+  <div style="display:flex;flex-direction:column">
+   <p class="cap">訪日外国人の旅行消費額の内訳（2025年・速報、億円）</p>
+   <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+    <div class="hb"><span>宿泊費</span><div class="t" style="width:100%"></div><span class="pc">34,617</span></div>
+    <div class="hb"><span>買物代</span><div class="t on" style="width:73.6%"></div><span class="pc">25,490</span></div>
+    <div class="hb"><span>飲食費</span><div class="t" style="width:59.8%"></div><span class="pc">20,711</span></div>
+    <div class="hb"><span>交通費</span><div class="t" style="width:27.3%"></div><span class="pc">9,465</span></div>
+    <div class="hb"><span>娯楽等サービス費</span><div class="t" style="width:12.2%"></div><span class="pc">4,218</span></div>
+   </div>
+   <div class="so" style="margin-top:1cqw"><b>示唆</b>旅行中の支出の約4分の1（27.0％）は買い物。持ち帰ったあとも使い続けてもらえる品ほど、次の注文につながる</div>
+  </div>
+ </div>
+ <div class="foot"><span class="src">出典：日本政府観光局（JNTO）「訪日外客数（2025年12月推計値）」2026年1月21日（2019・2024年は確定値、2025年は推計値）。観光庁「インバウンド消費動向調査 2025年暦年（速報）」2026年1月21日。このページの数値は公的な統計で、架空の値ではない。</span><span class="pg">Mitate &amp; Shitate｜4</span></div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="track"><span>01 要約</span><span>02 現状</span><b>03 原因</b><span>04 提案</span><span>05 計画と効果</span></div>
+ <h2>購入前の質問の64％は「買ったあと」のこと。お客さまは、長く使えるかどうかを確かめてから買っている</h2>
+ <div class="rule"></div>
+ <div class="body" style="grid-template-columns:1.3fr 1fr">
+  <div>
+   <p class="cap">購入前にいちばん多く聞かれたこと（店頭での聞き取り n=120、ひとつ選択）</p>
+   <div class="hb"><span>洗い方・手入れ</span><div class="t on" style="width:100%"></div><span class="pc">41%</span></div>
+   <div class="hb"><span>色落ち・色の変化</span><div class="t on" style="width:56%"></div><span class="pc">23%</span></div>
+   <div class="hb"><span>素材・染料</span><div class="t" style="width:34%"></div><span class="pc">14%</span></div>
+   <div class="hb"><span>贈りものの包み</span><div class="t" style="width:29%"></div><span class="pc">12%</span></div>
+   <div class="hb"><span>値段・送料</span><div class="t" style="width:24%"></div><span class="pc">10%</span></div>
+   <div class="legend"><span><i style="background:var(--b)"></i>買ったあとに関わる質問（合計64％）</span></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:1.2cqw">
+   <div class="box" style="font-size:1.12cqw;line-height:1.75">
+    <p class="cap">聞き取りで出た言葉（抜粋）</p>
+    <p style="margin:0 0 .7cqw">「洗い方を英語で書いた紙はありますか。国に帰ってから困るので」<br><span style="color:var(--g1);font-size:.92cqw">海外のお客さま（40代）</span></p>
+    <p style="margin:0">「あんなの、普通のことだけどね。うちは代々、水と灰で手入れしてきたから」<br><span style="color:var(--g1);font-size:.92cqw">工房A 代表</span></p>
+   </div>
+   <div class="so"><b>示唆</b>工房が「普通」と思っている手入れの知恵こそ、お客さまがお金を払う前に確かめたいこと</div>
+  </div>
+ </div>
+ <div class="foot"><span class="src"><span class="fict">注：聞き取りの結果と発言はすべて架空。</span>出典：工房A 店頭での聞き取り（平日・休日の2日間、n=120）。</span><span class="pg">Mitate &amp; Shitate｜5</span></div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="track"><span>01 要約</span><span>02 現状</span><b>03 原因</b><span>04 提案</span><span>05 計画と効果</span></div>
+ <h2>売上を分けると、問題は「もう一度買う人」に集中している。根っこにあるのは、手入れの知恵が言葉になっていないこと</h2>
+ <div class="rule"></div>
+ <div class="body" style="grid-template-rows:1fr auto">
+  <div class="tree">
+   <div class="node root">売上が5年間横ばい</div>
+   <div class="ln"></div>
+   <div class="col">
+    <div class="node">新しいお客さまの数<small>海外客が増え、合計は伸びている</small></div>
+    <div class="node">1回あたりの金額<small>海外は国内の1.3倍。大きな問題ではない</small></div>
+    <div class="node x">もう一度買う人<small>2年で8％。ここに問題が集中</small></div>
+   </div>
+   <div class="ln"></div>
+   <div class="col">
+    <div class="node x">① 手入れの知恵が、文章にも英語にもなっていない<small>聞かれるたびに、口と身ぶりで答えている</small></div>
+    <div class="node x">② 買ったあとに、お客さまとつながる手段がない<small>便りも、連絡先を受け取る仕組みもない</small></div>
+    <div class="node">③ 「色が育つ」という魅力を、だれも伝えていない<small>使い続ける楽しみが、買う理由になっていない</small></div>
+   </div>
+  </div>
+  <div class="so"><b>示唆</b>①を解けば②と③も動く。手入れの知恵を言葉にすることが、すべての打ち手の出発点になる</div>
+ </div>
+ <div class="foot"><span class="src"><span class="fict">注：工房Aの数値は架空。</span>出典：工房A 販売記録、聞き取り、店頭観察（2日間）。</span><span class="pg">Mitate &amp; Shitate｜6</span></div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="track"><span>01 要約</span><span>02 現状</span><b>03 原因</b><span>04 提案</span><span>05 計画と効果</span></div>
+ <h2>工房Aには、量産品にもほかの工房にもない強みが3つある。足りないのは「伝える力」と「つながる仕組み」の2つだけ</h2>
+ <div class="rule"></div>
+ <div class="body" style="grid-template-rows:auto auto;align-content:start">
+  <table>
+   <thead><tr><th style="width:31%">比べたこと</th><th class="c">工房A</th><th class="c">量産の染め製品</th><th class="c">ほかの染め工房（3軒）</th><th style="width:30%">見立て</th></tr></thead>
+   <tbody>
+    <tr><td>40年続く手入れの方法（水と灰）</td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot h"></span></td><td><b>強み</b>　ほかにまねできない</td></tr>
+    <tr><td>使うほど色がやわらかく育つ</td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot f"></span></td><td><b>強み</b>　ただし、だれも言葉にしていない</td></tr>
+    <tr><td>海外のお客さまが、すでに来ている</td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot h"></span></td><td class="c"><span class="dot h"></span></td><td><b>強み</b>　集める費用がかからない</td></tr>
+    <tr><td>手入れや由来を、英語で説明できる</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot h"></span></td><td style="color:var(--p)"><b>弱み</b>　量産品に負けている</td></tr>
+    <tr><td>買ったあとも、お客さまとつながっている</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot h"></span></td><td class="c"><span class="dot"></span></td><td style="color:var(--p)"><b>弱み</b>　先に整えた工房が選ばれる</td></tr>
+   </tbody>
+  </table>
+  <div class="legend"><span><span class="dot f"></span>　できている</span><span><span class="dot h"></span>　一部できている</span><span><span class="dot"></span>　できていない</span></div>
+ </div>
+ <div class="foot"><span class="src"><span class="fict">注：比較の結果は架空。</span>出典：工房Aと近隣の染め工房3軒の店頭・サイト・SNSの観察、量産品の販売ページ5件の確認。</span><span class="pg">Mitate &amp; Shitate｜7</span></div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="track"><span>01 要約</span><span>02 現状</span><span>03 原因</span><b>04 提案</b><span>05 計画と効果</span></div>
+ <h2>4つの打ち手を5つの基準で比べると、「手入れの知恵を軸にした関係づくり」だけが、効果・費用・工房らしさのすべてを満たす</h2>
+ <div class="rule"></div>
+ <div class="body" style="grid-template-rows:auto auto;align-content:start">
+  <table>
+   <thead><tr><th style="width:30%">打ち手</th><th class="c">再購入への効果</th><th class="c">費用の小ささ</th><th class="c">効果が出る速さ</th><th class="c">工房らしさ</th><th class="c">リスクの小ささ</th><th class="c">評価</th></tr></thead>
+   <tbody>
+    <tr><td>A　値下げ・まとめ買いの割引</td><td class="c"><span class="dot h"></span></td><td class="c"><span class="dot h"></span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td class="c">×</td></tr>
+    <tr><td>B　海外向けの広告</td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot h"></span></td><td class="c"><span class="dot h"></span></td><td class="c">△</td></tr>
+    <tr><td>C　海外向け通販サイトの新設</td><td class="c"><span class="dot h"></span></td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot"></span></td><td class="c"><span class="dot h"></span></td><td class="c"><span class="dot h"></span></td><td class="c">△</td></tr>
+    <tr class="rec"><td><b>D　手入れの知恵を軸にした関係づくり</b><br><span style="font-size:.92cqw;color:var(--g1)">日英の手引き・添える一枚・季節の便り</span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot h"></span></td><td class="c"><span class="dot f"></span></td><td class="c"><span class="dot f"></span></td><td class="c"><b>推奨</b></td></tr>
+   </tbody>
+  </table>
+  <div class="three" style="font-size:1.08cqw;line-height:1.7">
+   <div><b>Aを選ばない理由</b><br>値下げは国内の常連の信頼を損ない、海外客の再購入にもつながらない</div>
+   <div><b>B・Cをいま選ばない理由</b><br>客はすでに来ている。集客や通販は、お客さまとの関係ができてから（2年目に再検討）</div>
+   <div><b>Dを選ぶ理由</b><br>いま来ているお客さまに答えることから始められ、初年度の費用は90万円に収まる</div>
+  </div>
+ </div>
+ <div class="foot"><span class="src"><span class="fict">注：評価は架空の例。</span>評価の方法：工房Aの代表・職人2名との討議（2時間）をもとにHOLOSがまとめた。</span><span class="pg">Mitate &amp; Shitate｜8</span></div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="track"><span>01 要約</span><span>02 現状</span><span>03 原因</span><b>04 提案</b><span>05 計画と効果</span></div>
+ <h2>提案：お客さまの道のりの「買う・使う・育てる」に3つの接点を足し、買った日で終わっていた関係を、次の注文と贈りものにつなげる</h2>
+ <div class="rule"></div>
+ <div class="body" style="grid-template-rows:auto auto;align-content:start">
+  <div class="journey">
+   <div><b>知る</b><p>旅の途中、店の前を通る</p></div>
+   <div><b>買う</b><p>店頭で質問し、選ぶ</p><p class="new">＋ 手入れの手引き（日英）</p></div>
+   <div><b>使う</b><p>家で洗い、使い始める</p><p class="new">＋ 商品に添える一枚</p></div>
+   <div><b>育てる</b><p>色の変化を楽しむ</p><p class="new">＋ 季節の便り（年4回）</p></div>
+   <div><b>また買う・贈る</b><p>便りから注文し、友人に贈る</p></div>
+  </div>
+  <table>
+   <thead><tr><th style="width:20%">だれに</th><th style="width:30%">なにを</th><th>どの形で</th></tr></thead>
+   <tbody>
+    <tr><td>旅の途中で立ち寄る<br>海外のお客さま</td><td>40年の手入れの方法と、色が育っていく様子</td><td>① 日英の「手入れの手引き」（サイトに1本、店頭でQR）<br>② 商品に添える一枚（日英、二つ折り）<br>③ 季節の便り（年4回、手入れと新作。登録は添える一枚から）</td></tr>
+    <tr><td>国内の常連のお客さま</td><td>同じ手入れの知恵と、工房の季節の仕事</td><td>③ の日本語版を同時に。店頭で登録を案内</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <div class="foot"><span class="src"><span class="fict">注：工房Aは架空。</span>道のりは、店頭観察と聞き取りをもとに作成。</span><span class="pg">Mitate &amp; Shitate｜9</span></div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="track"><span>01 要約</span><span>02 現状</span><span>03 原因</span><span>04 提案</span><b>05 計画と効果</b></div>
+ <h2>最初の90日で3つの接点をすべて立ち上げる。工房の負担は週2時間以内、13週目に「続ける手順」を工房に引き渡す</h2>
+ <div class="rule"></div>
+ <div class="body" style="grid-template-rows:auto auto;align-content:start">
+  <div class="gantt">
+   <div class="h lab">取り組み（週）</div><div class="h">1</div><div class="h">2</div><div class="h">3</div><div class="h">4</div><div class="h">5</div><div class="h">6</div><div class="h">7</div><div class="h">8</div><div class="h">9</div><div class="h">10</div><div class="h">11</div><div class="h">12</div><div class="h">13</div>
+   <div class="lab">手入れの聞き取りと撮影<small>工房の負担：2回×90分</small></div><div class="gb" style="grid-column:2/4"></div><div style="grid-column:4/15"></div>
+   <div class="lab">手入れの手引き（日英）<small>サイトに1本、店頭にQR</small></div><div style="grid-column:2/3"></div><div class="gb" style="grid-column:3/7"></div><div class="ms" style="grid-column:7/8"></div><div style="grid-column:8/15"></div>
+   <div class="lab">商品に添える一枚（日英）<small>試し刷り→店頭で20人に渡す</small></div><div style="grid-column:2/6"></div><div class="gb" style="grid-column:6/9"></div><div class="ms" style="grid-column:9/10"></div><div style="grid-column:10/15"></div>
+   <div class="lab">便りの登録の仕組み<small>添える一枚から登録</small></div><div style="grid-column:2/7"></div><div class="gb" style="grid-column:7/10"></div><div style="grid-column:10/15"></div>
+   <div class="lab">季節の便り 1号（冬の手入れ）<small>日英で同時に</small></div><div style="grid-column:2/10"></div><div class="gb" style="grid-column:10/13"></div><div class="ms" style="grid-column:13/14"></div><div style="grid-column:14/15"></div>
+   <div class="lab">数字の確認と引き渡し<small>毎週の確認、続ける手順</small></div><div style="grid-column:2/4"></div><div class="gb g" style="grid-column:4/12"></div><div class="gb" style="grid-column:12/15"></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--b)"></i>作業</span><span><i style="background:var(--g3)"></i>毎週の数字の確認</span><span><i style="background:var(--p);transform:rotate(45deg)"></i>完成・公開</span></div>
+ </div>
+ <div class="foot"><span class="src"><span class="fict">注：工房Aは架空。</span>着手した週を1週目とする。</span><span class="pg">Mitate &amp; Shitate｜10</span></div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="track"><span>01 要約</span><span>02 現状</span><span>03 原因</span><span>04 提案</span><b>05 計画と効果</b></div>
+ <h2>初年度の投資90万円に対し、基本シナリオで3年後の売上は年6,700万円。保守的に見ても8か月で回収できる</h2>
+ <div class="rule"></div>
+ <div class="body" style="grid-template-columns:1.1fr 1fr">
+  <div style="display:flex;flex-direction:column;min-height:0">
+   <p class="cap">売上の見通し（万円・基本シナリオ）</p>
+   <div class="bars" style="flex:1;min-height:0">
+    <div class="c"><span class="v">4,800</span><div class="bk" style="height:63%"></div></div>
+    <div class="c"><span class="v">5,300</span><div class="bk on" style="height:69.6%"></div></div>
+    <div class="c"><span class="v">6,000</span><div class="bk on" style="height:78.8%"></div></div>
+    <div class="c"><span class="v">6,700</span><div class="bk on" style="height:88%"></div></div>
+   </div>
+   <div class="xl"><span>2025（いま）</span><span>1年目</span><span>2年目</span><span>3年目</span></div>
+   <p style="font-size:.92cqw;color:var(--g1);margin:.6cqw 0 0">再購入率を8％→20％、海外客の客単価を1割上げると置いた場合</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:1.2cqw">
+   <table>
+    <thead><tr><th>シナリオ</th><th class="c">再購入率</th><th class="c">3年後の売上</th><th class="c">回収</th></tr></thead>
+    <tbody>
+     <tr><td>保守</td><td class="c">8→14％</td><td class="c">5,600万円</td><td class="c">8か月</td></tr>
+     <tr class="rec"><td><b>基本</b></td><td class="c">8→20％</td><td class="c"><b>6,700万円</b></td><td class="c"><b>4か月</b></td></tr>
+     <tr><td>強気</td><td class="c">8→26％</td><td class="c">7,500万円</td><td class="c">3か月</td></tr>
+    </tbody>
+   </table>
+   <div class="box" style="font-size:1.08cqw;line-height:1.7"><p class="cap">初年度の投資 90万円の内訳</p>制作と伴走（見立て・手引き・添える一枚・便り・続ける手順）60万円／印刷・撮影など 30万円。2年目からは便りの仕上げのみ（月ごと）</div>
+  </div>
+ </div>
+ <div class="foot"><span class="src"><span class="fict">注：売上・投資・シナリオはすべて架空の値。</span>回収は、増えた売上の粗利（粗利率55％と置いた）で投資を割って算出。</span><span class="pg">Mitate &amp; Shitate｜11</span></div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="track"><span>01 要約</span><span>02 現状</span><span>03 原因</span><span>04 提案</span><b>05 計画と効果</b></div>
+ <h2>5つの数字を毎月見る。90日目に「便りの登録」と「手引きの読まれ方」を確かめ、2年目の打ち手を決める</h2>
+ <div class="rule"></div>
+ <div class="body" style="grid-template-rows:auto auto;align-content:start">
+  <div class="kpi">
+   <div><h4>手引きを読んだ人<br><span style="font-weight:400;color:var(--g1)">月あたり</span></h4><div class="row"><span>いま</span><b>0</b></div><div class="row"><span>90日</span><b>300</b></div><div class="row t"><span>1年</span><b>1,200</b></div></div>
+   <div><h4>便りの登録<br><span style="font-weight:400;color:var(--g1)">累計</span></h4><div class="row"><span>いま</span><b>0</b></div><div class="row"><span>90日</span><b>150</b></div><div class="row t"><span>1年</span><b>900</b></div></div>
+   <div><h4>便りからの注文<br><span style="font-weight:400;color:var(--g1)">1号あたり</span></h4><div class="row"><span>いま</span><b>—</b></div><div class="row"><span>90日</span><b>5件</b></div><div class="row t"><span>1年</span><b>30件</b></div></div>
+   <div><h4>2年以内の再購入率<br><span style="font-weight:400;color:var(--g1)">&nbsp;</span></h4><div class="row"><span>いま</span><b>8%</b></div><div class="row"><span>90日</span><b>—</b></div><div class="row t"><span>1年</span><b>14%</b></div></div>
+   <div><h4>手入れの質問に<br>かかる店頭の時間</h4><div class="row"><span>いま</span><b>100</b></div><div class="row"><span>90日</span><b>70</b></div><div class="row t"><span>1年</span><b>50</b></div></div>
+  </div>
+  <div class="so"><b>見方</b>はじめの3か月は「読まれたか・登録されたか」だけを見る。売上の変化は、便りが2号出たあと（6か月目）から判断する</div>
+ </div>
+ <div class="foot"><span class="src"><span class="fict">注：目標の値はすべて架空。</span>店頭の時間は、いまを100とした指数（店頭観察の記録から）。</span><span class="pg">Mitate &amp; Shitate｜12</span></div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="track"><span>01 要約</span><span>02 現状</span><span>03 原因</span><span>04 提案</span><b>05 計画と効果</b></div>
+ <h2>大きなリスクは4つ。いずれも始める前に手を打てる</h2>
+ <div class="rule"></div>
+ <div class="body" style="align-content:start">
+  <table>
+   <thead><tr><th style="width:30%">リスク</th><th class="c" style="width:11%">起こりやすさ</th><th class="c" style="width:8%">影響</th><th>対策</th></tr></thead>
+   <tbody>
+    <tr><td>工房が忙しく、便りが続かない</td><td class="c">中</td><td class="c">大</td><td>1号あたりの工房の作業を「メモ3行と写真3枚」に絞る。仕上げはHOLOSが引き受ける</td></tr>
+    <tr><td>代々の手入れの方法を、外に出したくない</td><td class="c">中</td><td class="c">中</td><td>公開するのは、お客さまが家でできる手入れだけ。工房の中の工程は書かない（見立ての段階で線を引いた）</td></tr>
+    <tr><td>英語の説明が、思ったより読まれない</td><td class="c">低</td><td class="c">中</td><td>8週目に店頭で20人に渡して反応を見る。読まれなければ、写真が中心の一枚に作り替える</td></tr>
+    <tr><td>訪日客の数が落ち込む</td><td class="c">低</td><td class="c">大</td><td>便りの登録者は国外にいても注文できる。国内の常連向けの日本語版を同時に出し、片寄りを避ける</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <div class="foot"><span class="src"><span class="fict">注：工房Aは架空。</span>起こりやすさと影響は、工房Aとの討議による見立て。</span><span class="pg">Mitate &amp; Shitate｜13</span></div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="track"><span>01 要約</span><span>02 現状</span><span>03 原因</span><span>04 提案</span><b>05 計画と効果</b></div>
+ <h2>次の一歩：今週、3つのことを決めていただければ、来週から聞き取りを始められる</h2>
+ <div class="rule"></div>
+ <div class="body" style="grid-template-rows:auto auto;align-content:start">
+  <div class="dec">
+   <div><span>提案D（手入れの知恵を軸にした関係づくり）で進めるか<small>4つの打ち手の比較は8ページ</small></span><span class="when">今週中</span></div>
+   <div><span>手入れの聞き取りの日（90分×2回）<small>代表と職人1名。撮影も同じ日に</small></span><span class="when">来週・再来週</span></div>
+   <div><span>外に出してよい手入れと、出さない工程の線引き<small>13ページのリスク2への対策</small></span><span class="when">聞き取りの前まで</span></div>
+  </div>
+  <div class="so"><b>進め方</b>この報告書だけで、工房の中で始めることもできます（直すところ・打ち手・90日の計画は6〜12ページ）。手を借りたいところだけ、HOLOSにご相談ください</div>
+ </div>
+ <div class="foot"><span class="src"><span class="fict">この資料は「見立てと仕立て」の進め方を伝えるための見本で、工房A・会話・社内の数値はすべて架空です。</span>市場の数値（4ページ）のみ公的な統計です。</span><span class="pg">Mitate &amp; Shitate｜14</span></div>
+</div></section>
+
+</div></div>
+</body>
+</html>

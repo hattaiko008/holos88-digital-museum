@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bさん 手織りの仕事の見立て（個人の作り手向け・見本・架空の例）— Mitate &amp; Shitate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--k:#111;--b:#d9a21b;--bl:#f3e2b3;--p:#d4447a;--g1:#5c5c5c;--g2:#9a9a9a;--g3:#d6d6d6;--g4:#f2f2f0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#2b2b2b;font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;color:var(--k)}
+.deck{max-width:1280px;margin:0 auto;padding:0 16px 60px}
+.sp{display:none}
+@media (max-width:760px){.wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.deck{width:820px;max-width:none}.sp{display:inline}}
+.slide{container-type:inline-size;width:100%;aspect-ratio:16/9;background:#fff;margin:0 0 22px;position:relative;overflow:hidden}
+.in{position:absolute;inset:0;padding:4.2cqw 4.6cqw 5.4cqw;display:flex;flex-direction:column;font-size:1.32cqw;line-height:1.65}
+.en{font-family:"Bodoni Moda",serif}
+.track{display:flex;gap:1.6cqw;font-size:.92cqw;color:var(--g2);letter-spacing:.04em;margin-bottom:1.1cqw}
+.track b{font-weight:400;color:var(--k);border-bottom:.18cqw solid var(--b)}
+h2{margin:0;font-weight:600;font-size:2.3cqw;line-height:1.42;letter-spacing:.01em;max-width:94%}
+.rule{height:.12cqw;background:var(--k);margin:1.4cqw 0 1.7cqw;flex:none}
+.body{flex:1;min-height:0;display:grid;gap:2.2cqw}
+.foot{position:absolute;left:4.6cqw;right:4.6cqw;bottom:1.9cqw;display:flex;justify-content:space-between;align-items:flex-end;font-size:.82cqw;color:var(--g2);line-height:1.5;gap:3cqw}
+.foot .src{max-width:80%}
+.foot .pg{white-space:nowrap}
+.fict{color:var(--p)}
+.hl{background:linear-gradient(transparent 60%,var(--bl) 60%)}
+.box{border:.1cqw solid var(--g3);padding:1.3cqw 1.6cqw}
+.so{background:var(--k);color:#fff;padding:1.1cqw 1.5cqw;font-size:1.28cqw;line-height:1.6}
+.so b{color:var(--b);font-weight:400;margin-right:.8cqw}
+.cap{font-size:1.02cqw;color:var(--g1);margin:0 0 .8cqw;font-weight:600}
+.num{font-family:"Bodoni Moda",serif;font-weight:600;line-height:1}
+table{width:100%;border-collapse:collapse;font-size:1.12cqw;line-height:1.5}
+th,td{padding:.7cqw .8cqw;border-bottom:.08cqw solid var(--g3);text-align:left;vertical-align:middle}
+thead th{font-weight:600;border-bottom:.14cqw solid var(--k);font-size:1.02cqw}
+td.c,th.c{text-align:center}
+tr.rec td{background:var(--bl)}
+.dot{display:inline-block;width:1.2cqw;height:1.2cqw;border-radius:50%;border:.14cqw solid var(--k);vertical-align:middle}
+.dot.f{background:var(--k)}.dot.h{background:linear-gradient(90deg,var(--k) 50%,#fff 50%)}
+.cover .in{padding:5cqw 5.4cqw;justify-content:space-between}
+.cover .top{display:flex;justify-content:space-between;font-size:1cqw;color:var(--g1);border-bottom:.12cqw solid var(--k);padding-bottom:.9cqw}
+.cover h1{margin:0;font-weight:600;font-size:3.4cqw;line-height:1.4;max-width:78%}
+.cover .sub{font-size:1.5cqw;color:var(--g1);margin-top:1.4cqw}
+.cover .bar{width:9cqw;height:.7cqw;background:var(--b);margin-bottom:2cqw}
+.cover .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;font-size:1.05cqw;border-top:.12cqw solid var(--k);padding-top:1.2cqw}
+.cover .meta b{display:block;font-weight:400;color:var(--g2);font-size:.88cqw}
+.stamp{position:absolute;right:5.4cqw;top:9cqw;border:.16cqw solid var(--p);color:var(--p);padding:.6cqw 1.2cqw;font-size:1.05cqw;transform:rotate(4deg);line-height:1.5;text-align:center}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}
+.pill{border-top:.35cqw solid var(--k);padding-top:1cqw}
+.pill .n{font-size:2.8cqw;color:var(--b)}
+.pill h3{margin:.4cqw 0 .6cqw;font-size:1.4cqw;line-height:1.5;font-weight:600}
+.pill p{margin:0;font-size:1.1cqw;color:#333;line-height:1.7}
+.impact{display:grid;grid-template-columns:repeat(3,1fr);border-top:.12cqw solid var(--k);border-bottom:.12cqw solid var(--k)}
+.impact div{padding:1cqw 1.4cqw}
+.impact div+div{border-left:.08cqw solid var(--g3)}
+.impact .num{font-size:2.6cqw;display:block;margin:.3cqw 0}
+.impact span{display:block;font-size:1cqw;color:var(--g1)}
+.impact small{font-size:1.2cqw}
+.bars{display:flex;align-items:flex-end;gap:1.4cqw;border-bottom:.12cqw solid var(--k);padding:0 .6cqw}
+.bars .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bars .v{font-size:1.05cqw;margin-bottom:.3cqw;font-family:"Bodoni Moda",serif;font-weight:600}
+.bars .bk{width:62%;background:var(--g3)}
+.bars .bk.on{background:var(--b)}
+.xl{display:flex;gap:1.4cqw;padding:.3cqw .6cqw 0;font-size:.98cqw;color:var(--g1)}
+.xl span{flex:1;text-align:center}
+.stack{display:flex;flex-direction:column-reverse;width:62%}
+.stack i{display:block}
+.hb{display:grid;grid-template-columns:12cqw 1fr 4.4cqw;align-items:center;gap:1cqw;margin:.55cqw 0;font-size:1.1cqw}
+.hb .t{height:1.6cqw;background:var(--g3)}
+.hb .t.on{background:var(--b)}
+.hb .pc{font-family:"Bodoni Moda",serif;font-weight:600;text-align:right}
+.legend{display:flex;gap:1.6cqw;font-size:.95cqw;color:var(--g1);margin-top:.7cqw;flex-wrap:wrap}
+.legend i{display:inline-block;width:1cqw;height:1cqw;margin-right:.4cqw;vertical-align:-.1cqw}
+.tree{display:grid;grid-template-columns:14cqw 2.6cqw 19cqw 2.6cqw 1fr;align-items:center;font-size:1.1cqw;line-height:1.5}
+.node{border:.12cqw solid var(--k);padding:.7cqw 1cqw;background:#fff}
+.node.root{background:var(--k);color:#fff;font-weight:600}
+.node.x{border-color:var(--p);box-shadow:inset .5cqw 0 0 var(--p)}
+.node small{display:block;color:var(--g1);font-size:.9cqw}
+.col{display:flex;flex-direction:column;gap:.9cqw}
+.ln{align-self:stretch;position:relative}
+.ln::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:.12cqw solid var(--g2)}
+.journey{display:grid;grid-template-columns:repeat(5,1fr);gap:.5cqw}
+.journey div{background:var(--g4);padding:1cqw 1.6cqw 1.1cqw 2cqw;font-size:1.02cqw;line-height:1.55;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%,8% 50%)}
+.journey div:first-child{clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%);padding-left:1.3cqw}
+.journey b{display:block;font-size:1.22cqw}
+.journey p{margin:.3cqw 0 0}
+.journey .new{color:var(--p);font-weight:600}
+.gantt{display:grid;grid-template-columns:18cqw repeat(13,1fr);font-size:1cqw;align-items:center;row-gap:.7cqw}
+.gantt .h{color:var(--g1);text-align:center;font-size:.9cqw;border-bottom:.12cqw solid var(--k);padding-bottom:.3cqw}
+.gantt .h.lab{text-align:left}
+.gantt .lab{font-weight:600;line-height:1.35}
+.gantt .lab small{display:block;font-weight:400;color:var(--g1);font-size:.88cqw}
+.gantt .gb{height:1.5cqw;background:var(--b)}
+.gantt .gb.g{background:var(--g3)}
+.gantt .ms{justify-self:center;width:1.2cqw;height:1.2cqw;background:var(--p);transform:rotate(45deg)}
+.kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2cqw}
+.kpi>div{border-top:.35cqw solid var(--k);padding-top:.9cqw}
+.kpi h4{margin:0 0 .5cqw;font-size:1.1cqw;font-weight:600;line-height:1.45;min-height:3.3cqw}
+.kpi .row{display:flex;justify-content:space-between;align-items:baseline;font-size:.98cqw;color:var(--g1);border-bottom:.08cqw solid var(--g3);padding:.35cqw 0}
+.kpi .row b{font-family:"Bodoni Moda",serif;color:var(--k);font-weight:600;font-size:1.25cqw}
+.kpi .row.t b{color:var(--p)}
+.dec{counter-reset:d;display:grid;gap:1.1cqw}
+.dec>div{counter-increment:d;display:grid;grid-template-columns:4cqw 1fr 14cqw;gap:1.4cqw;align-items:center;border-bottom:.08cqw solid var(--g3);padding-bottom:1cqw;font-size:1.25cqw}
+.dec>div::before{content:counter(d,decimal-leading-zero);font-family:"Bodoni Moda",serif;font-weight:600;font-size:2.4cqw;color:var(--b)}
+.dec small{display:block;color:var(--g1);font-size:1cqw}
+.dec .when{font-size:1.05cqw;text-align:right;color:var(--g1)}
+.note{color:#ddd;font-size:13px;line-height:1.8;max-width:1280px;margin:0 auto;padding:22px 16px 18px}
+.note b{color:var(--b);font-weight:400}
+@media print{
+ body{background:#fff}.deck{padding:0;max-width:none}.note{display:none}
+ .slide{margin:0;page-break-after:always}
+ @page{size:297mm 167mm;margin:0}
+}
+td.r,th.r{text-align:right;white-space:nowrap}
+td small{display:block;color:var(--g1);font-size:.88cqw;white-space:normal}
+</style>
+</head>
+<body>
+<p class="note"><b>見本</b>　個人の作り手向けの「見立て」でお渡しする報告書（8枚）の見本です。Bさん、会話、売上や時間の数字はすべて架空です。<span class="sp">スマホでは横にすべらせるか、横向きにしてご覧ください。</span></p>
+<div class="wrap"><div class="deck">
+
+<section class="slide cover"><div class="in">
+ <div class="top"><span class="en">Mitate &amp; Shitate — HOLOS 88</span><span>見立ての報告書｜個人の作り手向け｜見本</span></div>
+ <div>
+  <div class="bar"></div>
+  <h1>作る数を増やさずに、手取りを増やす。値段の付け直しと「手入れの言葉」から始める</h1>
+  <p class="sub">手織りのストール作家 Bさん　見立ての報告書</p>
+ </div>
+ <div class="stamp">見本<br>架空の例</div>
+ <div class="meta">
+  <div><b>ご依頼先</b>Bさん（手織りの作家・活動8年・架空）</div>
+  <div><b>期間</b>3週間（聞き取り2回・売り場の観察）</div>
+  <div><b>見立て・まとめ</b>HOLOS 88　hachico</div>
+  <div><b>この資料の扱い</b>Bさんご本人のみ</div>
+ </div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="track"><b>01 要約</b><span>02 いま</span><span>03 強み</span><span>04 打ち手</span><span>05 90日</span></div>
+ <h2>売れていないのではなく、安すぎる。作る時間を考えると、いまの値段では1時間あたり約900円しか残っていない</h2>
+ <div class="rule"></div>
+ <div class="body" style="grid-template-rows:1fr auto">
+  <div class="three">
+   <div class="pill"><div class="num n">1</div><h3>値段を、時間から<br>付け直す</h3><p>ストール1枚に約14時間。材料費を引くと、<span class="hl">1時間あたり約900円</span>。まずは1枚18,000円を22,000円に。</p></div>
+   <div class="pill"><div class="num n">2</div><h3>値上げの理由を、<br>言葉にして渡す</h3><p>お客さまに言われていちばん多いのは「洗っても大丈夫？」。手入れのカードと作品の話で、<span class="hl">値段の理由</span>が伝わる。</p></div>
+   <div class="pill"><div class="num n">3</div><h3>出店を減らして、<br>作る時間を守る</h3><p>年14回の出店のうち、売上の8割は5回から。<span class="hl">出店は半分</span>にして、その時間を作ることとネットの準備にあてる。</p></div>
+  </div>
+  <div class="impact">
+   <div><span>年間の売上（1年後の見込み）</span><span class="num">180 → 230<small>万円</small></span></div>
+   <div><span>1時間あたりに残る額</span><span class="num">900 → 1,400<small>円</small></span><span>作る枚数はほぼ同じ</span></div>
+   <div><span>この見立ての費用</span><span class="num">6<small>万円</small></span><span>値上げした分の、約15枚で戻る</span></div>
+  </div>
+ </div>
+ <div class="foot"><span class="src"><span class="fict">注：Bさんと数値はすべて説明のための架空の値。</span>出典：Bさんの売上の記録（2025年）、制作時間の記録（2週間）、聞き取り2回。</span><span class="pg">Mitate &amp; Shitate｜2</span></div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="track"><span>01 要約</span><b>02 いま</b><span>03 強み</span><span>04 打ち手</span><span>05 90日</span></div>
+ <h2>売上の6割は出店イベント。そのうち、売上の8割が5回の出店から生まれている</h2>
+ <div class="rule"></div>
+ <div class="body" style="grid-template-columns:1fr 1.15fr">
+  <div>
+   <p class="cap">売る場所ごとの売上（2025年、万円）</p>
+   <div class="hb"><span>出店イベント</span><div class="t on" style="width:100%"></div><span class="pc">108</span></div>
+   <div class="hb"><span>ネットショップ</span><div class="t" style="width:41.7%"></div><span class="pc">45</span></div>
+   <div class="hb"><span>お店への委託</span><div class="t" style="width:25%"></div><span class="pc">27</span></div>
+   <p style="font-size:1.02cqw;color:var(--g1);margin:1cqw 0 0">合計180万円。作った枚数は年に約100枚</p>
+   <div class="box" style="margin-top:2cqw;font-size:1.1cqw;line-height:1.75"><p class="cap">1回の出店にかかる時間</p><span class="num" style="font-size:3.4cqw">1.5<small style="font-size:1.4cqw">日</small></span><br>準備・移動・片づけを合わせた平均。14回で約21日、ストールなら約12枚分の時間</div>
+  </div>
+  <div style="display:flex;flex-direction:column;min-height:0">
+   <p class="cap">出店イベント14回の売上（多い順、万円）</p>
+   <div class="bars" style="flex:1;min-height:0;gap:.5cqw">
+    <div class="c"><span class="v">24</span><div class="bk on" style="height:88%"></div></div>
+    <div class="c"><span class="v">20</span><div class="bk on" style="height:73%"></div></div>
+    <div class="c"><span class="v">17</span><div class="bk on" style="height:62%"></div></div>
+    <div class="c"><span class="v">13</span><div class="bk on" style="height:48%"></div></div>
+    <div class="c"><span class="v">12</span><div class="bk on" style="height:44%"></div></div>
+    <div class="c"><span class="v">5</span><div class="bk" style="height:18%"></div></div>
+    <div class="c"><span class="v">4</span><div class="bk" style="height:15%"></div></div>
+    <div class="c"><span class="v">3</span><div class="bk" style="height:11%"></div></div>
+    <div class="c"><span class="v">3</span><div class="bk" style="height:11%"></div></div>
+    <div class="c"><span class="v">2</span><div class="bk" style="height:7%"></div></div>
+    <div class="c"><span class="v">2</span><div class="bk" style="height:7%"></div></div>
+    <div class="c"><span class="v">1</span><div class="bk" style="height:4%"></div></div>
+    <div class="c"><span class="v">1</span><div class="bk" style="height:4%"></div></div>
+    <div class="c"><span class="v">1</span><div class="bk" style="height:4%"></div></div>
+   </div>
+   <div class="so" style="margin-top:1cqw"><b>示唆</b>下の9回は、1回に1.5日かけて、売上は平均2.4万円。作る時間を削っている</div>
+  </div>
+ </div>
+ <div class="foot"><span class="src"><span class="fict">注：すべて説明のための架空の値。</span>出典：Bさんの売上の記録（2025年）。</span><span class="pg">Mitate &amp; Shitate｜3</span></div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="track"><span>01 要約</span><b>02 いま</b><span>03 強み</span><span>04 打ち手</span><span>05 90日</span></div>
+ <h2>ストール1枚に14時間。いまの値段では、材料費を引くと1時間あたり約900円しか残らない</h2>
+ <div class="rule"></div>
+ <div class="body" style="grid-template-columns:1.2fr 1fr">
+  <table>
+   <thead><tr><th>1枚あたり</th><th class="r">いま</th><th class="r">見直し後</th></tr></thead>
+   <tbody>
+    <tr><td>値段</td><td class="r">18,000円</td><td class="r"><b>22,000円</b></td></tr>
+    <tr><td>材料費（糸・染料）</td><td class="r">3,500円</td><td class="r">3,500円</td></tr>
+    <tr><td>売る場所の手数料など<small>出店料・委託の手数料・送料を平均したもの</small></td><td class="r">2,000円</td><td class="r">1,500円</td></tr>
+    <tr><td>残る額</td><td class="r">12,500円</td><td class="r"><b>17,000円</b></td></tr>
+    <tr><td>作る時間</td><td class="r">14時間</td><td class="r">12時間<small>糸の準備をまとめて</small></td></tr>
+    <tr class="rec"><td><b>1時間あたりに残る額</b></td><td class="r">約900円</td><td class="r"><b>約1,400円</b></td></tr>
+   </tbody>
+  </table>
+  <div style="display:flex;flex-direction:column;gap:1.2cqw">
+   <div class="box" style="font-size:1.1cqw;line-height:1.75"><p class="cap">近い作り手3人の値段（ストール1枚）</p>21,000円／24,000円／26,000円。Bさんの18,000円は、いちばん安い</div>
+   <div class="so"><b>示唆</b>値上げしても、近い作り手の中ではまだ安い側。値段の理由を言葉にして渡せば、22,000円は十分に届く</div>
+  </div>
+ </div>
+ <div class="foot"><span class="src"><span class="fict">注：すべて説明のための架空の値。</span>出典：Bさんの制作時間の記録（2週間）、材料の仕入れ記録、近い作り手3人の販売ページ。</span><span class="pg">Mitate &amp; Shitate｜4</span></div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="track"><span>01 要約</span><span>02 いま</span><b>03 強み</b><span>04 打ち手</span><span>05 90日</span></div>
+ <h2>Bさんの強みは3つ。どれも、まだお客さまに言葉で伝わっていない</h2>
+ <div class="rule"></div>
+ <div class="body" style="grid-template-rows:1fr auto">
+  <div class="three">
+   <div class="pill"><div class="num n">1</div><h3>洗うほど、やわらかくなる</h3><p>糸を一度煮てから織るので、家で手洗いでき、使うほど肌になじむ。お客さまからいちばん聞かれる「洗っても大丈夫？」への答えそのもの。</p></div>
+   <div class="pill"><div class="num n">2</div><h3>一枚ずつ、色が違う</h3><p>庭の草木で染めるので、同じ色は二度とできない。いまは「色違いあります」としか書いていない。</p></div>
+   <div class="pill"><div class="num n">3</div><h3>買った人が、また来る</h3><p>出店で声をかけてくる人の3人に1人は、前に買ってくれた人。けれど、連絡先を聞いていないので、次の出店を知らせられない。</p></div>
+  </div>
+  <div class="box" style="font-size:1.12cqw;line-height:1.75"><p class="cap">聞き取りで出た言葉（抜粋）</p>「煮てから織るのは、当たり前のことだと思ってました」（Bさん）　「去年のを毎日巻いてます。もう一枚ほしくて探してました」（出店でのお客さま）</div>
+ </div>
+ <div class="foot"><span class="src"><span class="fict">注：Bさんと会話はすべて架空。</span>出典：聞き取り2回、出店での観察（1日）。</span><span class="pg">Mitate &amp; Shitate｜5</span></div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="track"><span>01 要約</span><span>02 いま</span><span>03 強み</span><b>04 打ち手</b><span>05 90日</span></div>
+ <h2>打ち手は3つだけ。どれもBさん1人で、お金をほとんどかけずに始められる</h2>
+ <div class="rule"></div>
+ <div class="body" style="align-content:start">
+  <table>
+   <thead><tr><th style="width:24%">打ち手</th><th>やること</th><th class="c" style="width:12%">かかる費用</th><th class="c" style="width:12%">かかる時間</th></tr></thead>
+   <tbody>
+    <tr class="rec"><td><b>① 値段を付け直す</b></td><td>新しい作品から22,000円に。いまある在庫はそのままの値段で売り切る。値段の横に「煮てから織っています」の一行</td><td class="c">0円</td><td class="c">半日</td></tr>
+    <tr><td><b>② 手入れのカードと作品の話</b></td><td>洗い方と、色のもとになった草木の名前を書いたカードを1枚ずつ添える。ネットショップの説明も同じ言葉にそろえる</td><td class="c">印刷代<br>約3,000円</td><td class="c">2日</td></tr>
+    <tr><td><b>③ 出店を選び、次を知らせる</b></td><td>出店は売上の多い5回＋新しい1回に。お会計のときに「次の出店をお知らせしてもいいですか」と聞き、インスタかメールでつながる</td><td class="c">0円</td><td class="c">月1時間</td></tr>
+   </tbody>
+  </table>
+  <div class="three" style="font-size:1.08cqw;line-height:1.7">
+   <div><b>やらないこと</b><br>広告、新しい商品を増やすこと、値下げのセール</div>
+   <div><b>あとで考えること</b><br>英語の説明（海外のお客さまが増えてから）</div>
+   <div><b>手を借りたいとき</b><br>カードの文と作品の話は、HOLOSに頼むこともできる（2万円〜）</div>
+  </div>
+ </div>
+ <div class="foot"><span class="src"><span class="fict">注：Bさんは架空。</span>費用と時間は、見立てのときの見込み。</span><span class="pg">Mitate &amp; Shitate｜6</span></div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="track"><span>01 要約</span><span>02 いま</span><span>03 強み</span><span>04 打ち手</span><b>05 90日</b></div>
+ <h2>はじめの90日でやることは、週に2時間ほど。値段・カード・出店の順に始める</h2>
+ <div class="rule"></div>
+ <div class="body" style="grid-template-rows:auto auto;align-content:start">
+  <div class="gantt">
+   <div class="h lab">やること（週）</div><div class="h">1</div><div class="h">2</div><div class="h">3</div><div class="h">4</div><div class="h">5</div><div class="h">6</div><div class="h">7</div><div class="h">8</div><div class="h">9</div><div class="h">10</div><div class="h">11</div><div class="h">12</div><div class="h">13</div>
+   <div class="lab">値段の付け直し<small>新しい作品から</small></div><div class="gb" style="grid-column:2/3"></div><div class="ms" style="grid-column:3/4"></div><div style="grid-column:4/15"></div>
+   <div class="lab">手入れのカード<small>文を書いて、印刷</small></div><div style="grid-column:2/3"></div><div class="gb" style="grid-column:3/6"></div><div class="ms" style="grid-column:6/7"></div><div style="grid-column:7/15"></div>
+   <div class="lab">ネットショップの説明<small>カードと同じ言葉に</small></div><div style="grid-column:2/6"></div><div class="gb" style="grid-column:6/9"></div><div style="grid-column:9/15"></div>
+   <div class="lab">来年の出店を選ぶ<small>5回＋新しい1回</small></div><div style="grid-column:2/4"></div><div class="gb" style="grid-column:4/6"></div><div style="grid-column:6/15"></div>
+   <div class="lab">次の出店を知らせる<small>会計のときに一言</small></div><div style="grid-column:2/7"></div><div class="gb g" style="grid-column:7/14"></div><div class="ms" style="grid-column:14/15"></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--b)"></i>やること</span><span><i style="background:var(--g3)"></i>出店のたびに続ける</span><span><i style="background:var(--p);transform:rotate(45deg)"></i>できあがり・はじめての知らせ</span></div>
+ </div>
+ <div class="foot"><span class="src"><span class="fict">注：Bさんは架空。</span>報告書を受け取った週を1週目とする。</span><span class="pg">Mitate &amp; Shitate｜7</span></div>
+</div></section>
+
+<section class="slide"><div class="in">
+ <div class="track"><span>01 要約</span><span>02 いま</span><span>03 強み</span><span>04 打ち手</span><b>05 90日</b></div>
+ <h2>見る数字は3つだけ。3か月後に、値段と出店の数をもう一度見直す</h2>
+ <div class="rule"></div>
+ <div class="body" style="grid-template-rows:auto auto;align-content:start">
+  <div class="kpi" style="grid-template-columns:repeat(3,1fr)">
+   <div><h4>1時間あたりに残る額</h4><div class="row"><span>いま</span><b>900円</b></div><div class="row t"><span>3か月後</span><b>1,200円</b></div><div class="row t"><span>1年後</span><b>1,400円</b></div></div>
+   <div><h4>次の出店を知らせられる人</h4><div class="row"><span>いま</span><b>0人</b></div><div class="row t"><span>3か月後</span><b>40人</b></div><div class="row t"><span>1年後</span><b>150人</b></div></div>
+   <div><h4>出店1回あたりの売上</h4><div class="row"><span>いま</span><b>7.7万円</b></div><div class="row t"><span>3か月後</span><b>10万円</b></div><div class="row t"><span>1年後</span><b>14万円</b></div></div>
+  </div>
+  <div class="so"><b>次の一歩</b>この報告書だけで、Bさん1人で始められます。来週は、新しい作品の値札を22,000円にするところから。手を借りたいところだけ、HOLOSにご相談ください</div>
+ </div>
+ <div class="foot"><span class="src"><span class="fict">この資料は「見立てと仕立て」の進め方を伝えるための見本で、Bさん・会話・数値はすべて架空です。</span></span><span class="pg">Mitate &amp; Shitate｜8</span></div>
+</div></section>
+
+</div></div>
+</body>
+</html>
