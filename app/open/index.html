@@ -235,7 +235,7 @@ const mailAsk=(()=>{const day=()=>Math.floor(Date.now()/864e5);
   // sandbox に allow-popups を入れない：Substack の欄は「購読」で新しい画面をひらくので、止めてアプリの中で終わらせる（12/23 ECHO）
   // allow-modals も入れない：「確認のメールを送りました」の小窓を出さない（12/23 ECHO）。代わりに .chk の文で知らせる
   // 上のロゴと紹介文は隠し、入力欄から見せる。登録のあとに画面が変わったら、全体を見せる（Substack の紹介文の行数が変わったら TOP を直す）
-  const box=b.querySelector('.box'),f=box.firstChild,TOP=206;let n=0;
+  const box=b.querySelector('.box'),f=box.firstChild,TOP=216;let n=0;
   const fit=()=>{const m=b.querySelector('.mail').clientWidth,w=Math.min(366,m-24),k=w/366,all=n>1;box.style.width=w+'px';box.style.marginLeft=(m-44-w)/2+'px';box.style.height=(all?340:130)*k+'px';f.style.transform=`scale(${k}) translateY(${all?0:-TOP}px)`};
   f.addEventListener('load',()=>{n++;fit()});fit();addEventListener('resize',fit);b.querySelector('h3').focus();
   const end=v=>{ls('holos-mail',v);removeEventListener('resize',fit);removeEventListener('keydown',key);b.remove();next();if(back&&back.focus)back.focus()};
