@@ -2230,5 +2230,27 @@
       "別冊",
       "HOLOS 88"
     ]
+  },
+  "pages/watch-the-now-2027-01-03.html": {
+    "worlds": [
+      "human"
+    ],
+    "fields": [
+      "culture"
+    ],
+    "tags": [
+      "HOLOS 88"
+    ]
+  },
+  "pages/watch-the-now-2027-01-03-subscriber.html": {
+    "worlds": [
+      "human"
+    ],
+    "fields": [
+      "culture"
+    ],
+    "tags": [
+      "HOLOS 88"
+    ]
   }
 }
